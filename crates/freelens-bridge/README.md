@@ -107,7 +107,7 @@ shuts down. Slow subscribers that lag the broadcast buffer skip missed events.
 
 | Platform | Transport | Address | Peer check | Auth | Status |
 | --- | --- | --- | --- | --- | --- |
-| Unix (`cfg(unix)`) | Unix-domain socket (`UnixListener`/`UnixStream`) | `socket_path` (default `.../freelens/agent.sock`) | `SO_PEERCRED` (`peer_cred`) UID equals current UID; fails closed | Per-launch 64-hex bearer token | Built and tested |
+| Unix (`cfg(unix)`) | Unix-domain socket (`UnixListener`/`UnixStream`) | `socket_path` (default `.../freelens/agent.sock`) | Unix peer credentials (`peer_cred`) UID equals current UID; fails closed | Per-launch 64-hex bearer token | Built and tested |
 | Windows (`cfg(windows)`) | Loopback named pipe (`tokio::net::windows::named_pipe`) | `\\.\pipe\freelens-bridge-<fnv1a64(socket_path)>` | No peer UID check; token is the primary authentication | Same per-launch bearer token file | Implemented behind `cfg(windows)`, **untested** here |
 
 - Transport is selected by `src/transport.rs`. On Unix the socket parent
@@ -120,8 +120,8 @@ shuts down. Slow subscribers that lag the broadcast buffer skip missed events.
   and writes it to `bridge.token` next to the socket. Requests without a
   matching token (compared in constant time over the token bytes) are rejected
   with `unauthorized`. Tokens are never logged or echoed in responses.
-- On Linux, each accepted connection verifies `SO_PEERCRED` (`peer_cred`) UID
-  against the current process UID obtained from `/proc/self`; connections from
+- On Unix, each accepted connection verifies the peer credentials
+  (`peer_cred`) UID against the current effective process UID; connections from
   other users are rejected without emitting events. Windows named pipes do not
   expose Unix peer credentials, so no peer UID check is claimed there; the
   bearer token is checked on every request.
@@ -129,8 +129,8 @@ shuts down. Slow subscribers that lag the broadcast buffer skip missed events.
   (`<socket parent>/agent.lock`, overridable with
   `FREELENS_BRIDGE_LOCK_PATH`). `start_server` creates it exclusively
   (`create_new`, mode `0600`, JSON `{pid, started_at, socket_path}`). If it
-  already exists, the recorded PID is checked via `/proc/<pid>` on Unix (on
-  other platforms a parseable lock is conservatively treated as live); a dead
+  already exists, the recorded PID is checked with a process liveness probe on
+  Unix (on Windows a parseable lock is conservatively treated as live); a dead
   or malformed lock is removed as stale, while a live owner yields
   `BridgeError::AlreadyRunning` without touching the running bridge's lock,
   socket or token. Concurrent starts for the same path are serialized by this
@@ -183,12 +183,11 @@ handle.shutdown().await;
 
 ## Limitations
 
-- Windows named-pipe transport (`cfg(windows)`) is implemented but cannot be
-  compiled or tested in this Linux environment; it is untested on Windows.
-  Windows stale-lock detection does not inspect `/proc` and conservatively
-  treats parseable locks as live.
-- Peer UID verification depends on Linux `/proc/self` metadata and fails closed
-  when it cannot be read.
+- Windows named-pipe transport (`cfg(windows)`) uses loopback named pipes and
+  token authentication; Windows stale-lock detection conservatively treats
+  parseable locks as live.
+- Peer UID verification uses platform peer credentials (`SO_PEERCRED` on Linux,
+  `getpeereid` on macOS and BSD) and fails closed when unavailable.
 - Token/peer checks protect the local socket; Kubernetes RBAC remains the
   authority for cluster operations, and cluster-dependent methods require a
   reachable API server.

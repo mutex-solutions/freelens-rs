@@ -2,7 +2,7 @@
 //!
 //! The lock file is created atomically with `create_new` and contains the
 //! owning process id and start timestamp as JSON. A stale lock whose PID is no
-//! longer alive (checked through `/proc/<pid>` on Unix) is removed and
+//! longer alive (checked through a process liveness probe on Unix) is removed and
 //! recreated. The live owner's lock is never removed.
 
 use std::io::Write;
@@ -149,7 +149,16 @@ fn pid_is_alive(pid: u32) -> bool {
     if pid == 0 {
         return false;
     }
-    Path::new("/proc").join(pid.to_string()).exists()
+    let Ok(pid) = libc::pid_t::try_from(pid) else {
+        return false;
+    };
+    // SAFETY: signal 0 performs existence and permission checks without
+    // delivering a signal.
+    let rc = unsafe { libc::kill(pid, 0) };
+    if rc == 0 {
+        return true;
+    }
+    std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM)
 }
 
 #[cfg(not(unix))]
@@ -211,7 +220,7 @@ mod tests {
         let lock_path = dir.path().join("agent.lock");
         let socket_path = dir.path().join("agent.sock");
 
-        // A PID that is not alive on Unix (PID 0 is never a live /proc entry).
+        // A PID that is not alive on Unix (PID 0 is never a live process).
         std::fs::write(
             &lock_path,
             r#"{"pid":0,"started_at":"2020-01-01T00:00:00.000Z"}"#,

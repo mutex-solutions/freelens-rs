@@ -217,6 +217,7 @@ fn set_mode(path: &Path, mode: u32) -> Result<(), BridgeError> {
     }
 }
 
+#[cfg(unix)]
 async fn probe_existing(socket_path: &Path, token_path: &Path) -> bool {
     matches!(
         crate::client::request_with_timeout(
@@ -504,8 +505,8 @@ async fn stream_events(
 
 #[cfg(unix)]
 fn current_uid() -> Option<u32> {
-    use std::os::unix::fs::MetadataExt;
-    std::fs::metadata("/proc/self").ok().map(|meta| meta.uid())
+    // SAFETY: geteuid has no preconditions and cannot fail.
+    Some(unsafe { libc::geteuid() })
 }
 
 #[cfg(windows)]
