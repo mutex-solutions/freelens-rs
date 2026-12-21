@@ -586,6 +586,10 @@ pub async fn run_plugin(
         .kill_on_drop(true);
     #[cfg(unix)]
     command.process_group(0);
+    #[cfg(windows)]
+    {
+        command.creation_flags(0x0800_0000);
+    }
     if let Some(allowlist) = &manifest.env_allowlist {
         command.env_clear();
         for name in allowlist {

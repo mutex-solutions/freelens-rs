@@ -199,6 +199,7 @@ See `DECISIONS.md` and `GLOSSARY.md` for architecture decisions and terminology.
 - Desktop watch updates use two-second polling; CLI `get -w` uses the Kubernetes watch API with reconnect and relist.
 - Desktop logs cover a single pod; terminals, port-forwards, streams, and Helm repository actions require `kubectl`/`helm` on `PATH`.
 - Local YAML validation in the desktop editor is advisory; the API server remains authoritative.
+- On Windows, background `kubectl`/`helm`/plugin processes and kubeconfig exec credential plugins run hidden (`CREATE_NO_WINDOW`). The desktop app configures exec plugins as non-interactive (`interactiveMode: Never`) so console windows do not flash; browser-based SSO flows still open a browser, while plugins needing an interactive terminal must be run externally. Failed or unauthenticated contexts show an inline error/sign-in view with Retry and are not auto-polled.
 - Saved kubeconfigs in the desktop catalog are previewed by path until added to the host `KUBECONFIG`.
 - Desktop auto-updates are delivered from GitHub Releases (`latest.json`): Linux AppImage, macOS app bundle, and Windows NSIS builds. Other package formats (`.deb`, `.dmg`) are available for manual installation.
 - Interactive pod shells require explicit direct confirmation rather than per-keystroke plans.

@@ -105,6 +105,7 @@ impl ResourceCatalog {
             .await
         {
             Ok(discovery) => discovery,
+            Err(err) if crate::error::is_auth_kube_error(&err) => return Err(err.into()),
             Err(_) => Discovery::new(client.clone()).run().await?,
         };
 

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Freelens Rust">
+  <path fill="#637CF1" d="M4 61V26L24 6H39V21H30.25L19 32.25V46Z"/>
+  <path fill="#198CB9" d="M24 61V34.5L32.5 26H54V41H39V46Z"/>
+  <path fill="#CD6727" d="M44 6H59V21H44Z"/>
+</svg>

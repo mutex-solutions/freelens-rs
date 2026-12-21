@@ -31,6 +31,7 @@ import { DetailPanel } from "./components/DetailPanel";
 import { ApprovalModal } from "./components/ApprovalModal";
 import { ActionDialog } from "./components/ActionDialog";
 import { Toast } from "./components/Toast";
+import { ErrorState } from "./components/StateViews";
 
 export const App = observer(function App() {
   useEffect(() => {
@@ -50,7 +51,7 @@ export const App = observer(function App() {
     root.style.colorScheme = desk.light ? "light" : "dark";
   }, [desk.tokens, desk.light]);
 
-  const hasDetail = Boolean(
+  const hasDetail = !store.authFailure && Boolean(
     store.detailLoading ||
     store.detailError ||
     store.detail ||
@@ -126,6 +127,17 @@ export const App = observer(function App() {
       break;
     default:
       viewNode = <ResourceView />;
+  }
+
+  if (store.authFailure) {
+    viewNode = (
+      <ErrorState
+        message={store.authFailure.message}
+        onRetry={() => {
+          void store.retryContext();
+        }}
+      />
+    );
   }
 
   return (

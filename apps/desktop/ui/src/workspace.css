@@ -277,10 +277,12 @@
   color: var(--text);
   gap: 9px;
 }
-.home svg {
+.home .brand-mark {
   height: 26px;
   width: 26px;
-  color: var(--accent);
+  object-fit: contain;
+  flex: none;
+  display: block;
 }
 .picker {
   position: relative;

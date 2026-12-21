@@ -10,6 +10,8 @@ import {
   apiListResources,
   apiTopNodes,
   apiTopPods,
+  errorMessage,
+  isAuthError,
   type ResourceSummary as Row,
   type ResourceListResult,
 } from "../api";
@@ -54,6 +56,12 @@ function useWatch(kind: string, ready: boolean) {
         )
           return;
         if (msg.error || msg.event === "error") {
+          const message = msg.error || "Watch failed";
+          if (isAuthError(message)) {
+            clearTimeout(timer);
+            s.markWatchAuthFailure(message);
+            return;
+          }
           fallback();
           return;
         }
@@ -74,7 +82,14 @@ function useWatch(kind: string, ready: boolean) {
           d.watch = "Watching";
         });
       },
-      fallback,
+      (e) => {
+        if (isAuthError(e)) {
+          clearTimeout(timer);
+          s.markWatchAuthFailure(errorMessage(e));
+        } else {
+          fallback();
+        }
+      },
     );
     return () => {
       clearTimeout(timer);
@@ -172,7 +187,9 @@ const Grid = observer(function Grid({
   const rows = data?.items ?? [];
   const def = RESOURCE_VIEWS[kind as ViewId];
   const ctx = s.selectedContext;
+  const metricsReady = Boolean(data && !error && data.context.context === ctx);
   const metrics = useQuery(async () => {
+    if (!metricsReady) return new Map();
     const result =
       kind === "pods"
         ? await apiTopPods(ctx, s.namespace || null, s.allNamespaces)
@@ -180,7 +197,7 @@ const Grid = observer(function Grid({
           ? await apiTopNodes(ctx)
           : null;
     return new Map(result?.items.map((m) => [`${m.namespace || ""}/${m.name}`, m]));
-  }, [kind, ctx, s.namespace, s.allNamespaces, d.refresh]);
+  }, [kind, ctx, s.namespace, s.allNamespaces, d.refresh, metricsReady]);
   const custom = secret ? [] : [...new Set(rows.flatMap((x) => Object.keys(x.columns ?? {})))];
   const columns = [
     ...new Set([

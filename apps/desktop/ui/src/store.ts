@@ -130,6 +130,9 @@ export class AppStore {
   connection: ConnectionState = "idle";
   identity: ClusterIdentity | null = null;
 
+  // ---- auth / connection failure -------------------------------------------
+  authFailure: { context: string; message: string } | null = null;
+
   // ---- updates -------------------------------------------------------------
   updateState: "idle" | "checking" | "available" | "current" | "installing" | "installed" | "error" = "idle";
   updateInfo: api.UpdateInfo | null = null;
@@ -411,12 +414,29 @@ export class AppStore {
     }
   }
 
+  currentViewFailed(): boolean {
+    if (this.authFailure) return true;
+    if (this.view === "overview") return Boolean(this.overviewError);
+    if (this.view === "events" || this.view === "helm") return Boolean(this.resourceError);
+    if (this.view === "allkinds") return Boolean(this.resourceKindsError || this.resourceError);
+    if (this.view === "gitops") return Boolean(this.gitopsError);
+    if (this.view === "gateway") return Boolean(this.gatewayError);
+    if (this.view === "security") return Boolean(this.securityError);
+    if (this.view === "cost") return Boolean(this.costError);
+    return isResourceView(this.view) && Boolean(this.resourceError);
+  }
+
   async autoRefreshTick(): Promise<void> {
     if (!this.autoRefresh || this.autoRefreshBusy) return;
     this.autoRefreshBusy = true;
     try {
       const pending: Promise<unknown>[] = [];
-      if (desk.watch !== "Watching" && !this.resourceLoading && !this.overviewLoading)
+      if (
+        desk.watch !== "Watching" &&
+        !this.resourceLoading &&
+        !this.overviewLoading &&
+        !this.currentViewFailed()
+      )
         pending.push(this.refreshCurrentView({ silent: true }));
       if (this.view !== "approvals") pending.push(this.loadPlans(true));
       if (this.view !== "audit") pending.push(this.loadAudit(true));
@@ -450,6 +470,14 @@ export class AppStore {
 
   async refresh(): Promise<void> {
     desk.refresh++;
+    runInAction(() => {
+      this.authFailure = null;
+    });
+    try {
+      await api.apiClearClusterSessions();
+    } catch {
+      // Browser demo and older hosts may not have the command.
+    }
     try {
       await this.refreshContexts(true);
     } catch (err) {
@@ -466,11 +494,57 @@ export class AppStore {
     void this.refreshBridgeStatus();
   }
 
+  recordAuthFailure(err: unknown, context: string | null): boolean {
+    if (!api.isAuthError(err)) return false;
+    runInAction(() => {
+      this.authFailure = {
+        context: context ?? this.selectedContext,
+        message: errorMessage(err),
+      };
+    });
+    return true;
+  }
+
+  markWatchAuthFailure(message: string): void {
+    runInAction(() => {
+      this.authFailure = { context: this.selectedContext, message };
+      this.resourceError = message;
+      this.resource = null;
+      this.resourceLoading = false;
+      this.connection = "error";
+    });
+  }
+
+  async retryContext(): Promise<void> {
+    runInAction(() => {
+      this.authFailure = null;
+      this.overviewError = null;
+      this.resourceError = null;
+      this.resourceKindsError = null;
+      this.gitopsError = null;
+      this.gatewayError = null;
+      this.securityError = null;
+      this.costError = null;
+      this.connection = "connecting";
+    });
+    try {
+      await api.apiClearClusterSessions();
+    } catch {
+      // Browser demo and older hosts may not have the command.
+    }
+    await this.refreshCurrentView();
+  }
+
   async refreshCurrentView(options: { silent?: boolean } = {}): Promise<void> {
     const silent = options.silent ?? false;
     const seq = ++this.refreshSeq;
     const view = this.view;
     const context = this.selectedContext || null;
+    if (!silent) {
+      runInAction(() => {
+        this.authFailure = null;
+      });
+    }
 
     if (view === "overview") {
       if (!silent) {
@@ -492,10 +566,12 @@ export class AppStore {
         });
       } catch (err) {
         if (seq !== this.refreshSeq) return;
+        const auth = this.recordAuthFailure(err, context);
+        const message = errorMessage(err);
         runInAction(() => {
           this.overviewLoading = false;
-          if (!silent || !this.overview) this.overviewError = errorMessage(err);
-          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+          if (auth || !silent || !this.overview) this.overviewError = message;
+          if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
         });
       }
       return;
@@ -565,10 +641,12 @@ export class AppStore {
         });
       } catch (err) {
         if (seq !== this.refreshSeq) return;
+        const auth = this.recordAuthFailure(err, context);
+        const message = errorMessage(err);
         runInAction(() => {
-          if (!silent || !this.helmResult) this.resourceError = errorMessage(err);
+          if (auth || !silent || !this.helmResult) this.resourceError = message;
           this.resourceLoading = false;
-          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+          if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
         });
       }
       return;
@@ -598,10 +676,12 @@ export class AppStore {
         });
       } catch (err) {
         if (seq !== this.refreshSeq) return;
+        const auth = this.recordAuthFailure(err, context);
+        const message = errorMessage(err);
         runInAction(() => {
-          if (!silent || !this.eventsResult) this.resourceError = errorMessage(err);
+          if (auth || !silent || !this.eventsResult) this.resourceError = message;
           this.resourceLoading = false;
-          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+          if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
         });
       }
       return;
@@ -630,10 +710,12 @@ export class AppStore {
       });
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, context);
+      const message = errorMessage(err);
       runInAction(() => {
-        if (!silent || !this.resource) this.resourceError = errorMessage(err);
+        if (auth || !silent || !this.resource) this.resourceError = message;
         this.resourceLoading = false;
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -741,20 +823,24 @@ export class AppStore {
         });
       } catch (err) {
         if (seq !== this.refreshSeq) return;
+        const auth = this.recordAuthFailure(err, context);
+        const message = errorMessage(err);
         runInAction(() => {
-          if (!silent || !this.resource) this.resourceError = errorMessage(err);
+          if (auth || !silent || !this.resource) this.resourceError = message;
           this.resourceLoading = false;
-          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+          if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
         });
       }
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, context);
+      const message = errorMessage(err);
       runInAction(() => {
         this.resourceKindsLoading = false;
-        if (!silent || this.resourceKinds.length === 0) {
-          this.resourceKindsError = errorMessage(err);
+        if (auth || !silent || this.resourceKinds.length === 0) {
+          this.resourceKindsError = message;
         }
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -780,10 +866,12 @@ export class AppStore {
       });
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, this.selectedContext || null);
+      const message = errorMessage(err);
       runInAction(() => {
         this.gitopsLoading = false;
-        if (!silent || !this.gitopsStatus) this.gitopsError = errorMessage(err);
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || !silent || !this.gitopsStatus) this.gitopsError = message;
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -807,10 +895,12 @@ export class AppStore {
       });
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, this.selectedContext || null);
+      const message = errorMessage(err);
       runInAction(() => {
         this.gatewayLoading = false;
-        if (!silent || !this.gatewayStatus) this.gatewayError = errorMessage(err);
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || !silent || !this.gatewayStatus) this.gatewayError = message;
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -834,10 +924,12 @@ export class AppStore {
       });
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, this.selectedContext || null);
+      const message = errorMessage(err);
       runInAction(() => {
         this.securityLoading = false;
-        if (!silent || !this.securitySummary) this.securityError = errorMessage(err);
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || !silent || !this.securitySummary) this.securityError = message;
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -904,10 +996,12 @@ export class AppStore {
       });
     } catch (err) {
       if (seq !== this.refreshSeq) return;
+      const auth = this.recordAuthFailure(err, this.selectedContext || null);
+      const message = errorMessage(err);
       runInAction(() => {
         this.costLoading = false;
-        if (!silent || !this.costEstimate) this.costError = errorMessage(err);
-        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        if (auth || !silent || !this.costEstimate) this.costError = message;
+        if (auth || this.identity?.context !== this.selectedContext) this.connection = "error";
       });
     }
   }
@@ -1156,6 +1250,14 @@ export class AppStore {
     this.namespace = ctx?.namespace ?? "";
     this.identity = null;
     this.connection = "connecting";
+    this.authFailure = null;
+    this.overviewError = null;
+    this.resourceError = null;
+    this.resourceKindsError = null;
+    this.gitopsError = null;
+    this.gatewayError = null;
+    this.securityError = null;
+    this.costError = null;
     this.overview = null;
     this.resource = null;
     this.eventsResult = null;

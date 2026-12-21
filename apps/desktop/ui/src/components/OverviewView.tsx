@@ -132,7 +132,7 @@ function Alerts({ items }: { items: ResourceSummary[] }) {
 export const OverviewView = observer(function OverviewView() {
   const ctx = s.selectedContext;
   const summary = s.overview?.summary;
-  const deps = [ctx, summary];
+  const deps = [ctx, Boolean(summary), desk.refresh];
   const nodes = useQuery(
     async () => (summary ? apiListResources(ctx, "nodes", null, true) : undefined),
     deps,

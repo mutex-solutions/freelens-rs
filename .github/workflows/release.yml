@@ -203,6 +203,41 @@ jobs:
           prerelease: false
           uploadUpdaterJson: true
           updaterJsonPreferNsis: true
+      - name: Verify Windows executable and installer icon
+        if: matrix.platform == 'windows-latest'
+        shell: pwsh
+        run: |
+          $version = (Get-Content apps/desktop/src-tauri/tauri.conf.json | ConvertFrom-Json).version
+          $exe = (Resolve-Path "apps/desktop/src-tauri/target/release/freelens-desktop.exe").Path
+          $setup = Get-ChildItem "apps/desktop/src-tauri/target/release/bundle/nsis" -Filter "*-setup.exe" |
+            Where-Object { $_.Name -like "*${version}*" } |
+            Select-Object -First 1
+          if (-not $setup) { throw "NSIS setup executable for version $version not found" }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($file in @($exe, $setup.FullName)) {
+            $icon = [System.Drawing.Icon]::ExtractAssociatedIcon($file)
+            if (-not $icon) { throw "missing embedded icon: $file" }
+            $bmp = $icon.ToBitmap()
+            $brand = $false
+            for ($y = 0; $y -lt $bmp.Height -and -not $brand; $y++) {
+              for ($x = 0; $x -lt $bmp.Width; $x++) {
+                $c = $bmp.GetPixel($x, $y)
+                # Switchpoint amber (#FFB163), blue (#83A4FF) or cyan (#77E6FF).
+                if (($c.R -gt 220 -and $c.G -gt 140 -and $c.G -lt 205 -and $c.B -lt 130) -or
+                    ($c.B -gt 200 -and $c.R -gt 80 -and $c.R -lt 170 -and $c.G -gt 120 -and $c.G -lt 210)) {
+                  $brand = $true
+                  break
+                }
+              }
+            }
+            $bmp.Dispose()
+            $icon.Dispose()
+            if (-not $brand) { throw "embedded icon does not match brand palette: $file" }
+            Write-Host "verified brand icon: $file"
+          }
+          $vi = (Get-Item $exe).VersionInfo
+          if ($vi.ProductVersion -ne $version) { throw "ProductVersion $($vi.ProductVersion) != $version" }
+          if ($vi.ProductName -ne "Freelens Rust") { throw "ProductName $($vi.ProductName) != Freelens Rust" }
       - name: Clean up notarization key
         if: always() && matrix.platform == 'macos-latest'
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"
@@ -442,12 +477,11 @@ jobs:
                   entry["url"] = f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
               elif not entry["url"].startswith(f"https://github.com/{repo}/releases/download/{tag}/"):
                   raise SystemExit(f"{platform}: unexpected asset URL {entry['url']}")
-              if platform in expected_suffix:
-                  asset_name = entry["url"].rsplit("/", 1)[-1]
-                  if not asset_name.endswith(expected_suffix[platform]):
-                      raise SystemExit(f"{platform}: unexpected updater asset {asset_name}")
-                  if expected_suffix[platform] == "-setup.exe" and not asset_name.endswith("-setup.exe"):
-                      raise SystemExit(f"{platform}: expected NSIS setup executable")
+              asset_name = entry["url"].rsplit("/", 1)[-1]
+              if asset_name not in names:
+                  raise SystemExit(f"{platform}: updater asset {asset_name} is not in the release")
+              if platform in expected_suffix and not asset_name.endswith(expected_suffix[platform]):
+                  raise SystemExit(f"{platform}: unexpected updater asset {asset_name}")
               stripped = signature.split("trusted comment:", 1)[1]
               if f"file:" not in stripped:
                   raise SystemExit(f"{platform}: signature missing file metadata")

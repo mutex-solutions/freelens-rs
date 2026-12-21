@@ -60,6 +60,10 @@ pub async fn run_helm(
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .kill_on_drop(true);
+    #[cfg(windows)]
+    {
+        command.creation_flags(0x0800_0000);
+    }
     let fut = command.output();
     let output = match timeout {
         Some(timeout) => tokio::time::timeout(timeout, fut)

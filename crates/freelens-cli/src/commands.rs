@@ -127,6 +127,7 @@ pub(crate) fn connect_options(cli: &Cli) -> Result<ConnectOptions, CoreError> {
         as_user: cli.as_user.clone(),
         as_group: cli.as_group.clone(),
         as_uid: cli.as_uid.clone(),
+        non_interactive_exec: false,
     })
 }
 

@@ -202,10 +202,7 @@ fn map_metrics_error(err: kube::Error) -> CoreError {
                     .to_string(),
             )
         }
-        kube::Error::Api(status) if status.is_forbidden() || status.code == 403 => {
-            CoreError::Kube(err)
-        }
-        _ => CoreError::Kube(err),
+        _ => err.into(),
     }
 }
 

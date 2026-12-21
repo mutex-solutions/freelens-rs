@@ -626,6 +626,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       return null;
     case "set_interface_zoom":
       return null;
+    case "clear_cluster_sessions":
+      return null;
     default:
       throw Error(`Unavailable in demo: ${cmd}`);
   }

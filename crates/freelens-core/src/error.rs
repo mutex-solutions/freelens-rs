@@ -9,7 +9,10 @@ pub enum CoreError {
     Kubeconfig(#[from] kube::config::KubeconfigError),
 
     #[error("kubernetes error: {0}")]
-    Kube(#[from] kube::Error),
+    Kube(kube::Error),
+
+    #[error("authentication failed: {0}")]
+    Auth(String),
 
     #[error("not found: {0}")]
     NotFound(String),
@@ -53,6 +56,7 @@ impl CoreError {
     pub fn exit_code(&self) -> i32 {
         match self {
             Self::InvalidArgument(_) | Self::Kubeconfig(_) => 2,
+            Self::Auth(_) => 3,
             Self::NotFound(_) => 4,
             Self::Approval(_) => 6,
             Self::Conflict(_) => 5,
@@ -81,6 +85,7 @@ impl CoreError {
                 }
             }
             Self::Kube(_) => "KubernetesClientError".to_string(),
+            Self::Auth(_) => "AuthError".to_string(),
             Self::Io(_) => "IoError".to_string(),
             Self::Json(_) => "JsonError".to_string(),
             Self::Yaml(_) => "YamlError".to_string(),
@@ -108,4 +113,91 @@ fn status_exit_code(status: &kube::core::Status) -> i32 {
         return 2;
     }
     1
+}
+
+pub(crate) fn kube_error_auth_message(err: &kube::Error) -> Option<String> {
+    match err {
+        kube::Error::Auth(auth) => Some(format_auth_error(auth)),
+        kube::Error::Service(service) => service
+            .downcast_ref::<kube::client::AuthError>()
+            .map(format_auth_error),
+        _ => None,
+    }
+}
+
+pub(crate) fn is_auth_kube_error(err: &kube::Error) -> bool {
+    kube_error_auth_message(err).is_some()
+        || matches!(err, kube::Error::Api(status) if status.code == 401 || status.code == 403 || status.is_forbidden())
+}
+
+impl From<kube::Error> for CoreError {
+    fn from(err: kube::Error) -> Self {
+        if let Some(message) = kube_error_auth_message(&err) {
+            Self::Auth(message)
+        } else {
+            Self::Kube(err)
+        }
+    }
+}
+
+fn format_auth_error(err: &kube::client::AuthError) -> String {
+    use kube::client::AuthError;
+    match err {
+        AuthError::AuthExecRun { cmd, out } => {
+            // Never surface stdout or arbitrary stderr here: ExecCredential
+            // output can contain bearer tokens or private keys, and plugin
+            // diagnostics may carry sensitive data. The UI provides safe
+            // sign-in guidance instead.
+            format!("credentials command `{cmd}` failed ({})", out.status)
+        }
+        AuthError::AuthExecStart(err) => format!("cannot start credentials command: {err}"),
+        AuthError::MissingCommand => "kubeconfig exec credentials command is missing".to_string(),
+        AuthError::AuthExecParse(_) => "credentials command returned invalid output".to_string(),
+        other => other.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[cfg(unix)]
+    #[test]
+    fn auth_exec_failure_never_surfaces_either_stream() {
+        let out = std::process::Command::new("/bin/sh")
+            .args([
+                "-c",
+                "printf 'stdout-secret-token'; printf 'stderr-secret-token' >&2; exit 7",
+            ])
+            .output()
+            .expect("run helper");
+        let err = CoreError::from(kube::Error::Auth(kube::client::AuthError::AuthExecRun {
+            cmd: "login-plugin".to_string(),
+            out: Box::new(out),
+        }));
+        let text = err.to_string();
+        assert!(text.contains("login-plugin"));
+        assert!(!text.contains("stdout-secret-token"));
+        assert!(!text.contains("stderr-secret-token"));
+    }
+
+    #[test]
+    fn boxed_service_auth_errors_map_to_auth_error() {
+        let err = CoreError::from(kube::Error::Service(Box::new(
+            kube::client::AuthError::AuthExec("run aws sso login".to_string()),
+        )));
+        assert_eq!(err.exit_code(), 3);
+        assert_eq!(err.reason(), "AuthError");
+    }
+
+    #[test]
+    fn auth_errors_map_to_clean_auth_error() {
+        let err = CoreError::from(kube::Error::Auth(kube::client::AuthError::AuthExec(
+            "run `aws sso login`".to_string(),
+        )));
+        assert_eq!(err.exit_code(), 3);
+        assert_eq!(err.reason(), "AuthError");
+        assert!(!err.is_transient());
+        assert!(err.to_string().contains("run `aws sso login`"));
+    }
 }

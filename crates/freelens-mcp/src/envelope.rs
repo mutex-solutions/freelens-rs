@@ -128,6 +128,10 @@ impl ToolFailure {
                     )
                 }
             }
+            CoreError::Auth(_) => (
+                "AuthenticationRequired",
+                "Authentication failed for this context. Complete the SSO or exec-credential login (for example the browser prompt or `gcloud auth login` / `aws sso login` / `kubelogin`), then retry.",
+            ),
             CoreError::Kube(_) => (
                 "KubernetesClientError",
                 "Could not reach the Kubernetes API server. Check the context server URL, network, proxy and TLS settings, then retry.",

@@ -79,6 +79,14 @@ fn emit_watch(app: &AppHandle, payload: Value) {
     let _ = app.emit("watch-event", payload);
 }
 
+fn api_error_text(err: &ApiError) -> String {
+    if err.reason.is_empty() {
+        err.message.clone()
+    } else {
+        format!("{} [{}]", err.message, err.reason)
+    }
+}
+
 fn emit_watch_error(app: &AppHandle, watch_id: &str, message: &str) {
     emit_watch(
         app,
@@ -215,7 +223,11 @@ async fn run_watch(
                     backoff = Duration::from_secs(1);
                 }
                 Err(err) => {
-                    emit_watch_error(&app, &watch_id, &err.message);
+                    let api_error = err.clone();
+                    emit_watch_error(&app, &watch_id, &api_error_text(&api_error));
+                    if api_error.exit_code == 3 {
+                        break;
+                    }
                     if !sleep_with_stop(&stop, backoff).await {
                         break;
                     }
@@ -247,13 +259,16 @@ async fn run_watch(
                     }
                     Err(err) => {
                         let api: ApiError = err.into();
-                        emit_watch_error(&app, &watch_id, &api.message);
+                        emit_watch_error(&app, &watch_id, &api_error_text(&api));
                         break;
                     }
                 },
                 Err(err) => {
                     let api: ApiError = err.into();
-                    emit_watch_error(&app, &watch_id, &api.message);
+                    emit_watch_error(&app, &watch_id, &api_error_text(&api));
+                    if api.exit_code == 3 {
+                        break;
+                    }
                     session = None;
                     if !sleep_with_stop(&stop, backoff).await {
                         break;
@@ -350,7 +365,10 @@ async fn run_watch(
             }
             Err(err) => {
                 let api: ApiError = err.into();
-                emit_watch_error(&app, &watch_id, &api.message);
+                emit_watch_error(&app, &watch_id, &api_error_text(&api));
+                if api.exit_code == 3 {
+                    break;
+                }
                 session = None;
                 if !sleep_with_stop(&stop, backoff).await {
                     break;

@@ -658,3 +658,26 @@ export async function apiUpdateRestart(): Promise<void> {
 export async function apiSetInterfaceZoom(zoom: number): Promise<void> {
   return invoke<void>("set_interface_zoom", { zoom });
 }
+
+export function isAuthError(err: unknown): boolean {
+  const authPattern =
+    /\[(AuthError|Unauthorized|KubernetesStatus401|Forbidden|KubernetesStatus403)\]|^authentication failed:|credentials command `[^`]+` failed|cannot start credentials command|kubeconfig exec credentials command/i;
+  if (typeof err === "string") return authPattern.test(err);
+  if (err && typeof err === "object") {
+    const e = err as { exit_code?: unknown; reason?: unknown; message?: unknown };
+    if (
+      typeof e.reason === "string" &&
+      ["AuthError", "Unauthorized", "Forbidden", "KubernetesStatus401", "KubernetesStatus403"].includes(
+        e.reason,
+      )
+    )
+      return true;
+    if (e.exit_code === 3) return true;
+    if (typeof e.message === "string" && authPattern.test(e.message)) return true;
+  }
+  return false;
+}
+
+export async function apiClearClusterSessions(): Promise<void> {
+  return invoke<void>("clear_cluster_sessions");
+}

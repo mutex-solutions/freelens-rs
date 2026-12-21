@@ -437,6 +437,15 @@
   .app-shell {
     --nav: 190px;
   }
+  .home {
+    gap: 7px;
+    font-size: 14px;
+    letter-spacing: -0.3px;
+  }
+  .home .brand-mark {
+    height: 22px;
+    width: 22px;
+  }
   .wide,
   .bridge span,
   .quick kbd {

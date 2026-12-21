@@ -1645,11 +1645,26 @@ pub fn deny_plan(
     Ok(plan)
 }
 
+fn check_plan_context(plan: &ActionPlan, context: &str, server: &str) -> Result<()> {
+    if context != plan.context.context || server != plan.context.server {
+        return Err(CoreError::Conflict(format!(
+            "context/server changed: plan was for {} @ {}, current is {context} @ {server}",
+            plan.context.context, plan.context.server
+        )));
+    }
+    Ok(())
+}
+
 async fn verify_preconditions(
     session: &Session,
     catalog: &ResourceCatalog,
     plan: &ActionPlan,
 ) -> Result<()> {
+    check_plan_context(
+        plan,
+        &session.identity().context,
+        &session.identity().server,
+    )?;
     if let Some(expected_uid) = plan.context.cluster_uid.as_deref()
         && let Ok(Some(actual_uid)) = session.cluster_uid().await
         && actual_uid != expected_uid
@@ -1657,17 +1672,6 @@ async fn verify_preconditions(
         return Err(CoreError::Conflict(format!(
             "cluster UID changed (plan {} vs current {actual_uid})",
             expected_uid
-        )));
-    }
-    if session.identity().context != plan.context.context
-        || session.identity().server != plan.context.server
-    {
-        return Err(CoreError::Conflict(format!(
-            "context/server changed: plan was for {} @ {}, current is {} @ {}",
-            plan.context.context,
-            plan.context.server,
-            session.identity().context,
-            session.identity().server
         )));
     }
     for pre in &plan.preconditions {
@@ -2340,6 +2344,16 @@ mod tests {
         };
         plan.plan_hash = compute_plan_hash(&plan).expect("hash");
         plan
+    }
+
+    #[test]
+    fn same_context_name_with_different_server_conflicts() {
+        let plan = test_plan();
+        check_plan_context(&plan, "kind-test", "https://127.0.0.1:1").expect("same target");
+        let err = check_plan_context(&plan, "kind-test", "https://10.0.0.2:6443")
+            .expect_err("server drift must conflict");
+        assert!(matches!(err, CoreError::Conflict(_)));
+        assert!(err.to_string().contains("context/server changed"));
     }
 
     #[test]

@@ -10,7 +10,7 @@ The right inspector is transient. The lower dock holds long-lived tools: logs, t
 
 ## Visual language
 
-An outlined cube marks the workspace. The navigation rail and tab strip use a quiet surface, while selected items get a narrow accent edge. Status uses both text and color. Inter Variable, SVG icons, the Monaco editor worker and xterm are bundled locally. No font or editor CDN is required.
+The Switchpoint mark (two angular routing blocks forming an F plus an amber cluster node) marks the workspace. The navigation rail and tab strip use a quiet surface, while selected items get a narrow accent edge. Status uses both text and color. Inter Variable, SVG icons, the Monaco editor worker and xterm are bundled locally. No font or editor CDN is required.
 
 - `workspace.ts` defines the route groups, preference mapping, built-in palettes and workspace state. Freelens, Ayu, Ayu Mirage, Dracula, Graphite, Catppuccin, Solarized and High Contrast provide base, panel and hue values. Light mode uses neutral paper surfaces with a darker theme-derived accent. A custom accent overrides the theme hue. Import a `freelens.app/v1` Theme under **Preferences → Personalization**; Duplicate creates a YAML starting point. The renderer uses background, panel, foreground and accent; host-only fields may not affect the preview.
 - `workspace.css` derives text, secondary text, borders, hover, accent and status tokens. `styles.css` holds shared tables, forms, indicators, approval dialogs and detail rules. `panels.css` handles tools, overlays and responsive behavior. Use the semantic tokens rather than literal colors. The terminal has a fixed dark canvas for ANSI text.

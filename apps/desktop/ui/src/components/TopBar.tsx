@@ -31,6 +31,7 @@ import { store as s } from "../store";
 import { desk as d, label, routes } from "../workspace";
 import { icon } from "./Sidebar";
 import { isResourceView, type ViewId } from "../views";
+import markUrl from "../assets/mark.svg";
 
 function scope(namespace: string) {
   act(() => {
@@ -60,7 +61,9 @@ function go(id: ViewId) {
 export const TopBar = observer(function TopBar() {
   const context = s.selectedContext;
   useEffect(() => {
-    if (!context) return;
+    // Gate the namespace query on an established identity so switching to a
+    // failing/SSO context does not launch a second concurrent auth/command.
+    if (!context || s.connection !== "connected" || s.selectedContext !== context) return;
     let alive = true;
     apiListResources(context, "namespaces", null, true)
       .then((x) => {
@@ -73,7 +76,7 @@ export const TopBar = observer(function TopBar() {
     return () => {
       alive = false;
     };
-  }, [context, d.refresh]);
+  }, [context, d.refresh, s.connection, s.selectedContext]);
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {
       const input = (e.target as HTMLElement)?.closest(
@@ -144,17 +147,8 @@ export const TopBar = observer(function TopBar() {
       <header className="mast" inert={!!(s.actionDialog || s.approvalPlan || d.palette)}>
         <div className="wordmark">
           <button className="home" title="Cluster catalog" onClick={() => go("catalog")}>
-            <svg
-              viewBox="0 0 32 32"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              strokeLinejoin="round"
-            >
-              <path d="M16 2 29 9.5v13L16 30 3 22.5v-13Z" />
-              <path d="m3 9.5 13 7.6 13-7.6M16 30V17M10 13.5l13-7.6" />
-            </svg>
-            <strong>Freelens</strong>
+            <img className="brand-mark" src={markUrl} alt="" />
+            <strong>Freelens Rust</strong>
           </button>
           <button
             title="Toggle navigation"

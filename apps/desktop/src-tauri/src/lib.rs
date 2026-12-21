@@ -9,6 +9,13 @@ mod commands;
 
 /// Build and run the Tauri application.
 pub fn run() {
+    // The desktop app is a GUI process; keep kube-rs exec credential plugins
+    // from flashing console windows on Windows. Browser-based SSO prompts and
+    // the plugin's own stderr/stdout capture still work.
+    #[cfg(windows)]
+    unsafe {
+        std::env::set_var("KUBE_RS_UNSTABLE_CREATE_NO_WINDOW", "1");
+    }
     let builder = tauri::Builder::default()
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
@@ -86,6 +93,7 @@ pub fn run() {
             commands::update::update_install,
             commands::update::update_restart,
             commands::interface::set_interface_zoom,
+            commands::clear_cluster_sessions,
         ]);
     let app = match builder.build(tauri::generate_context!()) {
         Ok(app) => app,

@@ -12,7 +12,7 @@ apps/desktop/
 │   ├── build.rs                tauri_build::build()
 │   ├── tauri.conf.json         productName "Freelens Rust", identifier app.freelens.rust, strict CSP
 │   ├── capabilities/default.json   main window capability with core:default
-│   ├── icons/                  Freelens icon set
+│   ├── icons/                  Freelens Rust original icon set
 │   └── src/{main.rs,lib.rs,commands.rs,error.rs,commands/*.rs}
 └── ui/                         React 19 + MobX 7 + TypeScript + Vite
     ├── package.json            monaco-editor, @xterm/xterm + fit, lucide-react, yaml, Inter, Tauri API
@@ -63,7 +63,7 @@ cargo build            # -> target/debug/freelens-desktop
 xvfb-run -a timeout 8s ./target/debug/freelens-desktop
 ```
 
-`tauri.conf.json` has no `devUrl` and empty `beforeDevCommand`/`beforeBuildCommand`; packaging with `tauri build` is optional and requires the Tauri CLI. Plans, approvals, and audit live in the shared state directory (`$FREELENS_STATE_DIR`, else `$XDG_STATE_HOME/freelens`, else `~/.local/state/freelens`).
+On Windows, backend `kubectl`/`helm`/plugin commands and exec credential plugins run hidden, and the desktop configures exec plugins as non-interactive (`interactiveMode: Never`). Browser-based SSO flows still open a browser; plugins that require an interactive terminal must be run in a terminal first. Contexts that fail (including expired credentials) show an inline error or sign-in view with Retry and are not polled until retried. `tauri.conf.json` has no `devUrl` and empty `beforeDevCommand`/`beforeBuildCommand`; packaging with `tauri build` is optional and requires the Tauri CLI. Plans, approvals, and audit live in the shared state directory (`$FREELENS_STATE_DIR`, else `$XDG_STATE_HOME/freelens`, else `~/.local/state/freelens`).
 
 ## Architecture
 

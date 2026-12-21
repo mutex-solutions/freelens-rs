@@ -385,17 +385,89 @@ fn contexts_for(kubeconfig: Option<&str>) -> ApiResult<Vec<ContextInfo>> {
     Ok(core_list_contexts(&kubeconfig))
 }
 
+#[derive(Default)]
+struct SessionCache {
+    cells: std::collections::HashMap<String, std::sync::Arc<tokio::sync::OnceCell<Session>>>,
+}
+
+static SESSION_CACHE: std::sync::OnceLock<tokio::sync::Mutex<SessionCache>> =
+    std::sync::OnceLock::new();
+
+fn session_cache() -> &'static tokio::sync::Mutex<SessionCache> {
+    SESSION_CACHE.get_or_init(|| tokio::sync::Mutex::new(SessionCache::default()))
+}
+
+/// Drop cached active-context sessions so the next command rebuilds them
+/// (for example after completing an external SSO/CLI login or changing kubeconfig).
+/// Clearing does not wait for an in-flight initialization.
+#[tauri::command]
+pub async fn clear_cluster_sessions() {
+    session_cache().lock().await.cells.clear();
+}
+
+fn desktop_connect_options(context: Option<String>, kubeconfig: Option<String>) -> ConnectOptions {
+    ConnectOptions {
+        kubeconfig: non_empty(kubeconfig).map(PathBuf::from),
+        context: non_empty(context),
+        request_timeout: Some(REQUEST_TIMEOUT),
+        non_interactive_exec: true,
+        ..ConnectOptions::default()
+    }
+}
+
+/// Build a fresh session, bypassing the read-path session cache. Used for
+/// planning/execution so kubeconfig changes between approval and execution
+/// cannot reuse a stale cluster client and bypass drift preconditions.
+pub(crate) async fn connect_uncached(
+    context: Option<String>,
+    kubeconfig: Option<String>,
+) -> ApiResult<Session> {
+    let options = desktop_connect_options(context, kubeconfig);
+    Ok(Session::connect(&options).await?)
+}
+
 pub(crate) async fn connect(
     context: Option<String>,
     kubeconfig: Option<String>,
 ) -> ApiResult<Session> {
-    let options = ConnectOptions {
-        kubeconfig: non_empty(kubeconfig).map(Into::into),
-        context: non_empty(context),
-        request_timeout: Some(REQUEST_TIMEOUT),
-        ..ConnectOptions::default()
+    let context = non_empty(context);
+    let kubeconfig = non_empty(kubeconfig);
+    let key = format!(
+        "{}|{}",
+        kubeconfig.as_deref().unwrap_or_default(),
+        context.as_deref().unwrap_or_default()
+    );
+    let cell = {
+        let mut cache = session_cache().lock().await;
+        if let Some(existing) = cache.cells.get(&key) {
+            existing.clone()
+        } else {
+            // Keep only the active context cell; clearing does not wait for a
+            // stalled plugin initialization in another context.
+            cache.cells.clear();
+            let cell = std::sync::Arc::new(tokio::sync::OnceCell::new());
+            cache.cells.insert(key.clone(), cell.clone());
+            cell
+        }
     };
-    Ok(Session::connect(&options).await?)
+    let session = cell
+        .get_or_try_init(|| async {
+            let options = desktop_connect_options(context.clone(), kubeconfig.clone());
+            Session::connect(&options).await
+        })
+        .await;
+    match session {
+        Ok(session) => Ok(session.clone()),
+        Err(err) => {
+            let mut cache = session_cache().lock().await;
+            if let Some(existing) = cache.cells.get(&key)
+                && std::sync::Arc::ptr_eq(existing, &cell)
+            {
+                cache.cells.remove(&key);
+            }
+            Err(err.into())
+        }
+    }
 }
 
 /// List kubeconfig contexts (no connection and no secrets).
@@ -413,8 +485,10 @@ pub async fn cluster_overview(
     let kubeconfig = non_empty(kubeconfig);
     let contexts = contexts_for(kubeconfig.as_deref())?;
     let mut session = connect(context, kubeconfig).await?;
-    session.enrich_identity().await;
+    // Discover first so an authentication/exec-plugin failure stops after one
+    // attempt instead of repeating for every enrichment request.
     let catalog = ResourceCatalog::discover(session.client()).await?;
+    session.enrich_identity().await;
     let summary = cluster_summary(&session, &catalog).await?;
     Ok(json!({
         "identity": session.identity(),
@@ -662,7 +736,7 @@ pub async fn list_helm_releases(
 /// Create a persisted change plan (no cluster mutation) for desktop approval.
 #[tauri::command]
 pub async fn plan_change(context: Option<String>, request: ChangeRequest) -> ApiResult<ActionPlan> {
-    let session = connect(context, None).await?;
+    let session = connect_uncached(context, None).await?;
     let catalog = ResourceCatalog::discover(session.client()).await?;
     let plan = core_plan_change(
         &session,
@@ -696,7 +770,7 @@ pub async fn plan_apply_yaml(context: Option<String>, yaml: String) -> ApiResult
         )
         .into());
     }
-    let session = connect(context, None).await?;
+    let session = connect_uncached(context, None).await?;
     let catalog = ResourceCatalog::discover(session.client()).await?;
     let plan = core_plan_change(
         &session,
@@ -735,7 +809,7 @@ pub async fn deny_plan(plan_id: String, reason: Option<String>) -> ApiResult<Act
 pub async fn execute_plan(plan_id: String, approval_id: String) -> ApiResult<ActionExecution> {
     let paths = state_paths();
     let plan = load_plan(&paths, &plan_id)?;
-    let session = connect(Some(plan.context.context.clone()), None).await?;
+    let session = connect_uncached(Some(plan.context.context.clone()), None).await?;
     let catalog = ResourceCatalog::discover(session.client()).await?;
     let execution = core_execute_plan(
         &session,

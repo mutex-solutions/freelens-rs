@@ -164,6 +164,10 @@ async fn run_helm_cli(args: &[String]) -> HelmCliResult {
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .kill_on_drop(true);
+    #[cfg(windows)]
+    {
+        command.creation_flags(0x0800_0000);
+    }
     match tokio::time::timeout(HELM_TIMEOUT, command.output()).await {
         Ok(Ok(output)) => HelmCliResult {
             ok: output.status.success(),
