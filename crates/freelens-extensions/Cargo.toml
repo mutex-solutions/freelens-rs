@@ -23,7 +23,7 @@ tokio.workspace = true
 tracing.workspace = true
 ureq = { version = "2.12", default-features = false, features = ["tls"] }
 uuid.workspace = true
-wasmi = { version = "0.46", default-features = false, features = ["std"] }
+wasmi = { version = "0.47", default-features = false, features = ["std"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"
