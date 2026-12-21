@@ -56,7 +56,7 @@ jobs:
           workspaces: "apps/desktop/src-tauri -> target"
       - name: Install frontend dependencies
         working-directory: apps/desktop/ui
-        run: pnpm install --ignore-workspace --frozen-lockfile
+        run: pnpm install --frozen-lockfile
       - name: Build frontend
         working-directory: apps/desktop/ui
         run: pnpm build

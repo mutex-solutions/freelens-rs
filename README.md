@@ -33,7 +33,7 @@ cargo build --release -p freelens-cli
 
 # Desktop UI + shell
 cd apps/desktop/ui
-pnpm install --ignore-workspace
+pnpm install
 pnpm build                 # strict tsc + Vite -> dist/
 cd ../src-tauri
 cargo test                 # 46 tests

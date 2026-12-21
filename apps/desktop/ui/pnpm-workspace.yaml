@@ -1,0 +1,4 @@
+packages:
+  - "."
+overrides:
+  dompurify@3.4.17: 3.5.0

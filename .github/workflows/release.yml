@@ -135,7 +135,7 @@ jobs:
       - name: Build frontend
         working-directory: apps/desktop/ui
         run: |
-          pnpm install --ignore-workspace --frozen-lockfile
+          pnpm install --frozen-lockfile
           pnpm build
       - name: Prepare notarization key
         if: matrix.platform == 'macos-latest'
