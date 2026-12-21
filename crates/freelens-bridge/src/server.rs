@@ -14,7 +14,7 @@ use tokio::task::JoinHandle;
 
 use crate::PROTOCOL;
 use crate::config::{BridgeConfig, generate_token};
-use crate::lock::{LockGuard, acquire_lock};
+use crate::lock::acquire_lock;
 use crate::methods::dispatch;
 use crate::protocol::{
     BridgeError, BridgeEvent, ErrResponse, EventEnvelope, MAX_MESSAGE_BYTES, OkResponse,
@@ -32,7 +32,6 @@ pub struct BridgeHandle {
     events: broadcast::Sender<BridgeEvent>,
     shutdown_tx: Option<oneshot::Sender<()>>,
     join: Option<JoinHandle<()>>,
-    lock: LockGuard,
 }
 
 impl BridgeHandle {
@@ -52,7 +51,6 @@ impl BridgeHandle {
         }
         let _ = std::fs::remove_file(&self.socket_path);
         let _ = std::fs::remove_file(&self.token_path);
-        self.lock.release();
     }
 }
 
@@ -61,7 +59,6 @@ impl Drop for BridgeHandle {
         if let Some(tx) = self.shutdown_tx.take() {
             let _ = tx.send(());
         }
-        self.lock.release();
     }
 }
 
@@ -179,6 +176,7 @@ pub async fn start_server(config: BridgeConfig) -> Result<BridgeHandle, BridgeEr
         #[cfg(unix)]
         let _ = std::fs::remove_file(&loop_state.config.socket_path);
         let _ = std::fs::remove_file(&loop_state.config.token_path);
+        drop(lock);
         tracing::debug!("bridge server stopped");
     });
 
@@ -190,7 +188,6 @@ pub async fn start_server(config: BridgeConfig) -> Result<BridgeHandle, BridgeEr
         events: events_tx,
         shutdown_tx: Some(shutdown_tx),
         join: Some(join),
-        lock,
     })
 }
 

@@ -14,7 +14,7 @@ pub fn run() {
         .setup(|app| {
             let bridge = commands::init_bridge(app.handle());
             app.manage(bridge);
-            commands::init_phase4(app.handle());
+            commands::init_sessions(app.handle());
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -85,6 +85,7 @@ pub fn run() {
             commands::update::update_check,
             commands::update::update_install,
             commands::update::update_restart,
+            commands::interface::set_interface_zoom,
         ]);
     let app = match builder.build(tauri::generate_context!()) {
         Ok(app) => app,
@@ -96,7 +97,7 @@ pub fn run() {
     app.run(|app_handle, event| {
         if let tauri::RunEvent::Exit = event {
             commands::shutdown_bridge(app_handle);
-            commands::shutdown_phase4(app_handle);
+            commands::shutdown_sessions(app_handle);
         }
     });
 }

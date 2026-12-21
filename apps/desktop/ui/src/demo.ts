@@ -624,6 +624,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       return { installed: false, up_to_date: true };
     case "update_restart":
       return null;
+    case "set_interface_zoom":
+      return null;
     default:
       throw Error(`Unavailable in demo: ${cmd}`);
   }

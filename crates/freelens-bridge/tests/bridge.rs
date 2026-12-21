@@ -275,9 +275,8 @@ async fn dropping_bridge_handle_cleans_lock_socket_and_token() {
     let lock_path = freelens_bridge::lock_path_for_socket(&config.socket_path);
     assert!(lock_path.exists());
     drop(handle);
-    assert!(!lock_path.exists());
     let deadline = std::time::Instant::now() + Duration::from_secs(2);
-    while config.socket_path.exists() || config.token_path.exists() {
+    while lock_path.exists() || config.socket_path.exists() || config.token_path.exists() {
         assert!(
             std::time::Instant::now() < deadline,
             "files not cleaned on drop"

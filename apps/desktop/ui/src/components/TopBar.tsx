@@ -92,7 +92,7 @@ export const TopBar = observer(function TopBar() {
         else
           act(() => {
             d.minimized = true;
-            if (innerWidth <= 850) d.navOpen = false;
+            if (window.matchMedia("(max-width: 850px)").matches) d.navOpen = false;
           });
         return;
       }

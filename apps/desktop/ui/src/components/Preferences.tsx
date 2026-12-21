@@ -244,7 +244,7 @@ export const PreferencesView = observer(function PreferencesView() {
                 )}
                 <span>
                   Current version:{" "}
-                  {store.updateInfo?.current_version ?? "0.1.0"}
+                  {store.updateInfo?.current_version ?? "—"}
                 </span>
               </div>
               {store.updateState === "current" && <p>You are running the latest version.</p>}

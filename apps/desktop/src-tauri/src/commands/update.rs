@@ -23,6 +23,18 @@ fn updater_error(action: &str, err: UpdaterError) -> ApiError {
     util::other(format!("update {action} failed: {err}"))
 }
 
+fn updater_with_exit_cleanup(
+    app: &AppHandle,
+) -> Result<tauri_plugin_updater::Updater, UpdaterError> {
+    let handle = app.clone();
+    app.updater_builder()
+        .on_before_exit(move || {
+            crate::commands::prepare_for_exit(&handle);
+            handle.cleanup_before_exit();
+        })
+        .build()
+}
+
 /// Check the configured updater endpoint for a newer version.
 #[tauri::command]
 pub async fn update_check(app: AppHandle) -> ApiResult<UpdateInfo> {
@@ -51,8 +63,8 @@ pub async fn update_check(app: AppHandle) -> ApiResult<UpdateInfo> {
 
 /// Download, verify the signature, and install the pending update.
 #[tauri::command]
-pub async fn update_install(app: AppHandle) -> ApiResult<Value> {
-    let updater = app.updater().map_err(|err| updater_error("init", err))?;
+pub async fn update_install(app: AppHandle, expected_version: Option<String>) -> ApiResult<Value> {
+    let updater = updater_with_exit_cleanup(&app).map_err(|err| updater_error("init", err))?;
     let Some(update) = updater
         .check()
         .await
@@ -60,6 +72,17 @@ pub async fn update_install(app: AppHandle) -> ApiResult<Value> {
     else {
         return Ok(json!({"installed": false, "up_to_date": true}));
     };
+    if let Some(expected) = expected_version
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+        && update.version != expected
+    {
+        return Err(util::invalid_argument(format!(
+            "available update changed from {expected} to {}",
+            update.version
+        )));
+    }
     let version = update.version.clone();
     let previous_version = update.current_version.clone();
     update
@@ -77,5 +100,5 @@ pub async fn update_install(app: AppHandle) -> ApiResult<Value> {
 /// Restart the application to finish applying an installed update.
 #[tauri::command]
 pub fn update_restart(app: AppHandle) {
-    app.restart();
+    app.request_restart();
 }

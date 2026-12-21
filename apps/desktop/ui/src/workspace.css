@@ -5,7 +5,7 @@
 :root {
   --font-ui: "Inter Variable", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  background: #0e121a;
+  background: var(--base, #0e121a);
 }
 .app-shell {
   --bg: var(--base);
@@ -38,7 +38,9 @@
   background: var(--bg);
   color: var(--text);
   color-scheme: dark;
+  width: 100%;
   height: 100%;
+  min-width: 0;
   overflow: hidden;
   isolation: isolate;
   font-variant-numeric: tabular-nums;
@@ -586,6 +588,7 @@ h2 b {
 .page {
   overflow: auto;
   flex: 1;
+  min-width: 0;
   min-height: 0;
   padding: 20px 24px 35px;
 }
@@ -623,6 +626,9 @@ h2 b {
 .cards {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   margin: 15px 0;
+}
+.cards > * {
+  min-width: 0;
 }
 .cards .row {
   justify-content: flex-start;

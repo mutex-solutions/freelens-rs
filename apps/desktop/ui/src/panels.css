@@ -130,6 +130,9 @@
   background: #040b175c;
   backdrop-filter: blur(3px);
 }
+.navveil {
+  display: none;
+}
 .clear {
   background: none;
   backdrop-filter: none;
@@ -430,11 +433,6 @@
     flex-wrap: wrap;
   }
 }
-@media (min-width: 851px) {
-  .navveil {
-    display: none;
-  }
-}
 @media (max-width: 1160px) {
   .app-shell {
     --nav: 190px;
@@ -476,6 +474,9 @@
   }
 }
 @media (max-width: 850px) {
+  .navveil {
+    display: block;
+  }
   .wordmark {
     width: auto;
     padding: 0 6px;

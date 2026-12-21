@@ -39,6 +39,7 @@ use tokio::sync::broadcast;
 
 pub mod assistant;
 pub mod helm_ext;
+pub mod interface;
 pub mod kubeconfig_saved;
 pub mod logs_stream;
 pub mod marketplace;
@@ -161,6 +162,7 @@ struct BridgeRuntime {
     external: bool,
     socket_path: PathBuf,
     token_path: PathBuf,
+    state: StatePaths,
     error: Option<String>,
 }
 
@@ -180,6 +182,22 @@ impl BridgeState {
         };
         if let Some(handle) = handle {
             tauri::async_runtime::block_on(handle.shutdown());
+        }
+    }
+
+    /// Best-effort synchronous cleanup for exits outside the Tauri event loop
+    /// (for example the Windows updater before `std::process::exit`).
+    pub(crate) fn prepare_for_exit(&self) {
+        let handle = match self.inner.lock() {
+            Ok(mut guard) => guard.handle.take(),
+            Err(poisoned) => poisoned.into_inner().handle.take(),
+        };
+        if let Some(handle) = handle {
+            // Remove the socket/token while the lock is still held, then drop the handle
+            // last so another process cannot claim the lock and have its files deleted.
+            let _ = std::fs::remove_file(&handle.socket_path);
+            let _ = std::fs::remove_file(&handle.token_path);
+            drop(handle); // Drop signals the accept loop and releases the lock file.
         }
     }
 }
@@ -203,6 +221,7 @@ pub(crate) fn init_bridge(app: &AppHandle) -> BridgeState {
     let config = BridgeConfig::default_paths();
     let socket_path = config.socket_path.clone();
     let token_path = config.token_path.clone();
+    let state = config.state.clone();
     match tauri::async_runtime::block_on(freelens_bridge::start_server(config)) {
         Ok(handle) => {
             let receiver = handle.subscribe();
@@ -214,6 +233,7 @@ pub(crate) fn init_bridge(app: &AppHandle) -> BridgeState {
                     external: false,
                     socket_path,
                     token_path,
+                    state: state.clone(),
                     error: None,
                 }),
             }
@@ -224,6 +244,7 @@ pub(crate) fn init_bridge(app: &AppHandle) -> BridgeState {
                 external: true,
                 socket_path,
                 token_path,
+                state,
                 error: None,
             }),
         },
@@ -233,6 +254,7 @@ pub(crate) fn init_bridge(app: &AppHandle) -> BridgeState {
                 external: false,
                 socket_path,
                 token_path,
+                state,
                 error: Some(err.to_string()),
             }),
         },
@@ -244,8 +266,14 @@ pub(crate) fn shutdown_bridge(app: &AppHandle) {
     app.state::<BridgeState>().shutdown();
 }
 
+/// Synchronous exit cleanup for updater-driven exits that bypass RunEvent::Exit.
+pub(crate) fn prepare_for_exit(app: &AppHandle) {
+    app.state::<BridgeState>().prepare_for_exit();
+    shutdown_sessions(app);
+}
+
 /// Register managed state for streaming and session features.
-pub(crate) fn init_phase4(app: &AppHandle) {
+pub(crate) fn init_sessions(app: &AppHandle) {
     app.manage(watch::Watches::default());
     app.manage(logs_stream::LogStreams::default());
     app.manage(terminal::Terminals::default());
@@ -253,11 +281,22 @@ pub(crate) fn init_phase4(app: &AppHandle) {
 }
 
 /// Stop all background streaming and session work when the Tauri event loop exits.
-pub(crate) fn shutdown_phase4(app: &AppHandle) {
+pub(crate) fn shutdown_sessions(app: &AppHandle) {
     watch::shutdown_all(&app.state::<watch::Watches>());
     logs_stream::shutdown_all(&app.state::<logs_stream::LogStreams>());
     terminal::shutdown_all(&app.state::<terminal::Terminals>());
     port_forward::shutdown_all(&app.state::<port_forward::PortForwards>());
+}
+
+fn pending_approval_count(paths: &StatePaths) -> usize {
+    core_list_plans(paths, None)
+        .map(|plans| {
+            plans
+                .iter()
+                .filter(|plan| matches!(plan.status, PlanStatus::Pending))
+                .count()
+        })
+        .unwrap_or(0)
 }
 
 async fn bridge_status_payload(
@@ -265,44 +304,38 @@ async fn bridge_status_payload(
     external: bool,
     socket_path: &Path,
     token_path: &Path,
+    paths: &StatePaths,
     error: Option<String>,
 ) -> Value {
+    let mut pending = 0usize;
     let running = if owned {
+        // The in-process server is healthy by construction. Reading local plans avoids
+        // opening a health connection that would broadcast `client.connected` back to this
+        // process and could re-enter `handleBridgeEvent` in a loop.
+        pending = pending_approval_count(paths);
         true
     } else if external {
-        freelens_bridge::is_running(socket_path, token_path).await
-    } else {
-        false
-    };
-    let mut pending = 0usize;
-    if running {
         match freelens_bridge::request_with_timeout(
             socket_path,
             token_path,
             "health",
             json!({}),
-            Duration::from_millis(1000),
+            Duration::from_millis(1500),
         )
         .await
         {
-            Ok(health) => {
+            Ok(health) if health.get("ok").and_then(Value::as_bool) == Some(true) => {
                 pending = health
                     .get("pending_approvals")
                     .and_then(Value::as_u64)
                     .unwrap_or(0) as usize;
+                true
             }
-            Err(_) => {
-                pending = core_list_plans(&state_paths(), Some(200))
-                    .map(|plans| {
-                        plans
-                            .iter()
-                            .filter(|plan| matches!(plan.status, PlanStatus::Pending))
-                            .count()
-                    })
-                    .unwrap_or(0);
-            }
+            _ => false,
         }
-    }
+    } else {
+        false
+    };
     let error = match (error, external, running) {
         (Some(err), _, _) => Some(err),
         (None, true, false) => Some("external bridge is not responding".to_string()),
@@ -323,12 +356,13 @@ async fn bridge_status_payload(
 /// its socket/token paths and pending approval count.
 #[tauri::command]
 pub async fn bridge_status(state: State<'_, BridgeState>) -> ApiResult<Value> {
-    let (owned, external, socket_path, token_path, error) = match state.inner.lock() {
+    let (owned, external, socket_path, token_path, paths, error) = match state.inner.lock() {
         Ok(guard) => (
             guard.handle.is_some(),
             guard.external,
             guard.socket_path.clone(),
             guard.token_path.clone(),
+            guard.state.clone(),
             guard.error.clone(),
         ),
         Err(poisoned) => {
@@ -338,11 +372,12 @@ pub async fn bridge_status(state: State<'_, BridgeState>) -> ApiResult<Value> {
                 guard.external,
                 guard.socket_path.clone(),
                 guard.token_path.clone(),
+                guard.state.clone(),
                 guard.error.clone(),
             )
         }
     };
-    Ok(bridge_status_payload(owned, external, &socket_path, &token_path, error).await)
+    Ok(bridge_status_payload(owned, external, &socket_path, &token_path, &paths, error).await)
 }
 
 fn contexts_for(kubeconfig: Option<&str>) -> ApiResult<Vec<ContextInfo>> {
@@ -1402,8 +1437,22 @@ mod tests {
         let handle = freelens_bridge::start_server(config.clone())
             .await
             .expect("start bridge");
-        let value =
-            bridge_status_payload(true, false, &handle.socket_path, &handle.token_path, None).await;
+        let mut events = handle.subscribe();
+        let value = bridge_status_payload(
+            true,
+            false,
+            &handle.socket_path,
+            &handle.token_path,
+            &config.state,
+            None,
+        )
+        .await;
+        assert!(
+            tokio::time::timeout(Duration::from_millis(250), events.recv())
+                .await
+                .is_err(),
+            "status for an owned bridge must not probe the socket and emit client events"
+        );
         assert_eq!(value["running"], json!(true));
         assert_eq!(value["external"], json!(false));
         assert_eq!(value["protocol"], json!("freelens.bridge/v1"));
@@ -1421,14 +1470,28 @@ mod tests {
         let second = freelens_bridge::start_server(config.clone()).await;
         assert!(matches!(second, Err(BridgeError::AlreadyRunning(_))));
 
-        let external =
-            bridge_status_payload(false, true, &handle.socket_path, &handle.token_path, None).await;
+        let external = bridge_status_payload(
+            false,
+            true,
+            &handle.socket_path,
+            &handle.token_path,
+            &config.state,
+            None,
+        )
+        .await;
         assert_eq!(external["running"], json!(true));
         assert_eq!(external["external"], json!(true));
 
         handle.shutdown().await;
-        let offline =
-            bridge_status_payload(false, true, &config.socket_path, &config.token_path, None).await;
+        let offline = bridge_status_payload(
+            false,
+            true,
+            &config.socket_path,
+            &config.token_path,
+            &config.state,
+            None,
+        )
+        .await;
         assert_eq!(offline["running"], json!(false));
         assert_eq!(offline["external"], json!(false));
         assert!(offline["error"].as_str().is_some());

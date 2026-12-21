@@ -2,7 +2,7 @@
 //!
 //! The lock file is created atomically with `create_new` and contains the
 //! owning process id and start timestamp as JSON. A stale lock whose PID is no
-//! longer alive (checked through a process liveness probe on Unix) is removed and
+//! longer alive (checked through an OS process liveness probe) is removed and
 //! recreated. The live owner's lock is never removed.
 
 use std::io::Write;
@@ -161,10 +161,34 @@ fn pid_is_alive(pid: u32) -> bool {
     std::io::Error::last_os_error().raw_os_error() == Some(libc::EPERM)
 }
 
-#[cfg(not(unix))]
+#[cfg(windows)]
 fn pid_is_alive(pid: u32) -> bool {
-    // Windows/other platforms have no /proc; be conservative and treat a
-    // parseable lock as live so a running bridge is never displaced.
+    if pid == 0 {
+        return false;
+    }
+    use windows_sys::Win32::Foundation::{CloseHandle, STILL_ACTIVE};
+    use windows_sys::Win32::System::Threading::{
+        GetExitCodeProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
+    };
+    const ERROR_INVALID_PARAMETER: i32 = 87;
+    // SAFETY: OpenProcess/GetExitCodeProcess are plain Win32 queries and the
+    // handle is closed before returning. Only ERROR_INVALID_PARAMETER (the PID
+    // does not exist) is treated as dead; other errors stay conservative.
+    unsafe {
+        let handle = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+        if handle.is_null() {
+            return std::io::Error::last_os_error().raw_os_error() != Some(ERROR_INVALID_PARAMETER);
+        }
+        let mut code = 0u32;
+        let ok = GetExitCodeProcess(handle, &mut code);
+        CloseHandle(handle);
+        ok == 0 || code == STILL_ACTIVE as u32
+    }
+}
+
+#[cfg(not(any(unix, windows)))]
+fn pid_is_alive(pid: u32) -> bool {
+    // Other platforms have no liveness probe; never displace a live bridge.
     pid != 0
 }
 
@@ -196,6 +220,53 @@ mod tests {
         }
         drop(guard);
         assert!(!lock_path.exists());
+    }
+
+    #[test]
+    fn pid_liveness_detects_current_process() {
+        assert!(pid_is_alive(std::process::id()));
+        assert!(!pid_is_alive(0));
+    }
+
+    #[test]
+    fn nonzero_dead_pid_is_replaced() {
+        let mut child = {
+            #[cfg(windows)]
+            {
+                std::process::Command::new("cmd")
+                    .args(["/C", "exit", "7"])
+                    .spawn()
+                    .expect("spawn dead-pid helper")
+            }
+            #[cfg(unix)]
+            {
+                std::process::Command::new("/bin/sh")
+                    .args(["-c", "exit 7"])
+                    .spawn()
+                    .expect("spawn dead-pid helper")
+            }
+            #[cfg(not(any(unix, windows)))]
+            {
+                return;
+            }
+        };
+        let pid = child.id();
+        let _ = child.wait();
+        assert_ne!(pid, 0);
+        let dir = tempfile::tempdir().expect("tempdir");
+        let lock_path = dir.path().join("agent.lock");
+        let socket_path = dir.path().join("agent.sock");
+        std::fs::write(
+            &lock_path,
+            format!(r#"{{"pid":{pid},"started_at":"2020-01-01T00:00:00.000Z"}}"#),
+        )
+        .expect("write stale lock");
+        let guard = acquire_lock(&lock_path, &socket_path).expect("replace dead-pid lock");
+        let info: LockInfo =
+            serde_json::from_str(&std::fs::read_to_string(&lock_path).expect("read lock"))
+                .expect("parse lock");
+        assert_eq!(info.pid, std::process::id());
+        drop(guard);
     }
 
     #[test]

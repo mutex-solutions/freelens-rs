@@ -4,18 +4,12 @@ on:
   push:
     tags:
       - "v*"
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: "Release tag (vX.Y.Z)"
-        required: true
-        default: "v0.1.0"
 
 permissions:
   contents: write
 
 concurrency:
-  group: release-${{ github.ref_name }}-${{ inputs.tag || '' }}
+  group: release-${{ github.ref_name }}
   cancel-in-progress: false
 
 env:
@@ -33,27 +27,37 @@ jobs:
         with:
           fetch-depth: 0
       - name: Verify tag is on main and matches app version
-        if: github.event_name == 'push'
         run: |
           git fetch --no-tags origin main:refs/remotes/origin/main
           if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
             echo "::error::Tag $GITHUB_REF_NAME points to $GITHUB_SHA, which is not on main. Merge it first."
             exit 1
           fi
-          VERSION=$(python3 -c "import json; print(json.load(open('apps/desktop/src-tauri/tauri.conf.json'))['version'])")
+          VERSION=$(python3 - <<'PY'
+          import json, pathlib, re
+
+          def cargo_version(path, workspace=False):
+              text = pathlib.Path(path).read_text()
+              pattern = r'(?ms)^\[workspace\.package\].*?^version\s*=\s*"([^"]+)"' if workspace else r'(?m)^version\s*=\s*"([^"]+)"'
+              match = re.search(pattern, text)
+              if not match:
+                  raise SystemExit(f"cannot read version from {path}")
+              return match.group(1)
+
+          conf = json.load(open("apps/desktop/src-tauri/tauri.conf.json"))["version"]
+          ui = json.load(open("apps/desktop/ui/package.json"))["version"]
+          ws = cargo_version("Cargo.toml", True)
+          desktop = cargo_version("apps/desktop/src-tauri/Cargo.toml")
+          if len({conf, ui, ws, desktop}) != 1:
+              raise SystemExit(f"version mismatch: tauri={conf} ui={ui} workspace={ws} desktop={desktop}")
+          print(conf)
+          PY
+          )
           if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
             echo "::error::Tag ${GITHUB_REF_NAME} does not match app version v${VERSION}."
             exit 1
           fi
-      - name: Verify manual dispatch runs from main
-        if: github.event_name == 'workflow_dispatch'
-        run: |
-          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
-            echo "::error::Manual release dispatch must run from main."
-            exit 1
-          fi
       - name: Verify CI passed on tagged commit
-        if: github.event_name == 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -75,27 +79,30 @@ jobs:
     steps:
       - id: tag
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            TAG="${{ inputs.tag }}"
-          else
-            TAG="${GITHUB_REF_NAME}"
-          fi
+          TAG="${GITHUB_REF_NAME}"
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
       - id: release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG="${{ steps.tag.outputs.tag }}"
-          id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId 2>/dev/null || true)
-          if [ -z "$id" ]; then
-            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+          existing=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId,isDraft --jq '[.databaseId, (.isDraft|tostring)] | @tsv' 2>/dev/null || true)
+          if [ -n "$existing" ]; then
+            id=$(printf '%s\n' "$existing" | cut -f1)
+            draft=$(printf '%s\n' "$existing" | cut -f2)
+            if [ "$draft" != "true" ]; then
+              echo "::error::Release $TAG is already published; bump the version and push a new tag instead."
+              exit 1
+            fi
+          else
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft \
               --title "Freelens Rust ${TAG#v}" \
               --notes "Freelens Rust ${TAG#v}. See the assets below for desktop installers, CLI archives, checksums, and the update manifest." \
               --target "$GITHUB_SHA"
             id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId)
           fi
           echo "id=${id}" >> "$GITHUB_OUTPUT"
-          echo "Release: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          echo "Draft release: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
 
   publish-tauri:
     name: Desktop (${{ matrix.platform }})
@@ -151,7 +158,8 @@ jobs:
               handle.write(base64.b64decode(os.environ["ASC_KEY_P8_BASE64"]))
           os.chmod(path, 0o600)
           PY
-      - name: Build and publish Tauri app
+      - name: Build and publish Tauri app (macOS)
+        if: matrix.platform == 'macos-latest'
         uses: tauri-apps/tauri-action@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -172,7 +180,26 @@ jobs:
           tagName: ${{ needs.create-release.outputs.tag }}
           releaseName: Freelens Rust ${{ needs.create-release.outputs.tag }}
           releaseBody: Freelens Rust ${{ needs.create-release.outputs.tag }}
-          releaseDraft: false
+          releaseDraft: true
+          prerelease: false
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+      - name: Build and publish Tauri app (Linux and Windows)
+        if: matrix.platform != 'macos-latest'
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: apps/desktop/src-tauri
+          tauriScript: pnpm dlx @tauri-apps/cli@2.13.1
+          args: ${{ matrix.args }}
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          tagName: ${{ needs.create-release.outputs.tag }}
+          releaseName: Freelens Rust ${{ needs.create-release.outputs.tag }}
+          releaseBody: Freelens Rust ${{ needs.create-release.outputs.tag }}
+          releaseDraft: true
           prerelease: false
           uploadUpdaterJson: true
           updaterJsonPreferNsis: true
@@ -283,7 +310,6 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN"
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
           rm -f "$RUNNER_TEMP/cert.p12"
-          echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> "$GITHUB_ENV"
       - name: Sign and notarize CLI
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -324,3 +350,118 @@ jobs:
           if security list-keychains -d user | grep -q "$RUNNER_TEMP/freelens-signing.keychain"; then
             security delete-keychain "$RUNNER_TEMP/freelens-signing.keychain" || true
           fi
+
+  publish-release:
+    name: Validate and publish release
+    needs: [create-release, publish-tauri, cli-linux, cli-windows, cli-macos]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate and rewrite updater manifest
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.create-release.outputs.tag }}
+          REL_ID: ${{ needs.create-release.outputs.release_id }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          rm -f dist/latest.json
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern latest.json --dir dist --clobber
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+
+          tag = os.environ["TAG"]
+          repo = os.environ["GITHUB_REPOSITORY"]
+          rel_id = os.environ["REL_ID"]
+          version = json.loads(pathlib.Path("apps/desktop/src-tauri/tauri.conf.json").read_text())["version"]
+          manifest = json.loads(pathlib.Path("dist/latest.json").read_text())
+          if manifest.get("version") != version:
+              raise SystemExit(f"manifest version {manifest.get('version')} != {version}")
+
+          assets_json = subprocess.check_output(
+              ["gh", "api", f"repos/{repo}/releases/{rel_id}/assets?per_page=100"], env=os.environ
+          )
+          assets = json.loads(assets_json)
+          id_to_name = {int(asset["id"]): asset["name"] for asset in assets}
+          names = {asset["name"] for asset in assets}
+
+          required_assets = [
+              f"Freelens.Rust_{version}_universal.dmg",
+              f"Freelens.Rust_{version}_universal.app.tar.gz",
+              f"Freelens.Rust_{version}_universal.app.tar.gz.sig",
+              f"Freelens.Rust_{version}_amd64.AppImage",
+              f"Freelens.Rust_{version}_amd64.AppImage.sig",
+              f"Freelens.Rust_{version}_amd64.deb",
+              f"Freelens.Rust_{version}_amd64.deb.sig",
+              f"Freelens.Rust_{version}_x64-setup.exe",
+              f"Freelens.Rust_{version}_x64-setup.exe.sig",
+          ]
+          for suffix in [
+              "darwin-universal.tar.gz",
+              "darwin-universal.tar.gz.sha256",
+              "linux-x86_64.tar.gz",
+              "linux-x86_64.tar.gz.sha256",
+              "windows-x86_64.zip",
+              "windows-x86_64.zip.sha256",
+          ]:
+              required_assets.append(f"freelens-{tag}-{suffix}")
+          missing_assets = [name for name in required_assets if name not in names]
+          if missing_assets:
+              raise SystemExit(f"missing release assets: {missing_assets}")
+
+          platforms = manifest.get("platforms", {})
+          required_platforms = ["darwin-aarch64", "darwin-x86_64", "linux-x86_64", "windows-x86_64"]
+          missing_platforms = [p for p in required_platforms if p not in platforms]
+          if missing_platforms:
+              raise SystemExit(f"missing updater platforms: {missing_platforms}")
+
+          expected_suffix = {
+              "darwin-aarch64": ".app.tar.gz",
+              "darwin-x86_64": ".app.tar.gz",
+              "linux-x86_64": ".AppImage",
+              "windows-x86_64": "-setup.exe",
+          }
+          for platform, entry in platforms.items():
+              signature = base64.b64decode(entry["signature"]).decode("utf-8")
+              if f"version:{version}" not in signature:
+                  raise SystemExit(f"{platform}: signature trusted comment missing version:{version}")
+              api_match = re.fullmatch(
+                  rf"https://api\.github\.com/repos/{re.escape(repo)}/releases/assets/(\d+)", entry["url"]
+              )
+              if api_match:
+                  asset_name = id_to_name.get(int(api_match.group(1)))
+                  if not asset_name:
+                      raise SystemExit(f"{platform}: referenced release asset is missing")
+                  entry["url"] = f"https://github.com/{repo}/releases/download/{tag}/{asset_name}"
+              elif not entry["url"].startswith(f"https://github.com/{repo}/releases/download/{tag}/"):
+                  raise SystemExit(f"{platform}: unexpected asset URL {entry['url']}")
+              if platform in expected_suffix:
+                  asset_name = entry["url"].rsplit("/", 1)[-1]
+                  if not asset_name.endswith(expected_suffix[platform]):
+                      raise SystemExit(f"{platform}: unexpected updater asset {asset_name}")
+                  if expected_suffix[platform] == "-setup.exe" and not asset_name.endswith("-setup.exe"):
+                      raise SystemExit(f"{platform}: expected NSIS setup executable")
+              stripped = signature.split("trusted comment:", 1)[1]
+              if f"file:" not in stripped:
+                  raise SystemExit(f"{platform}: signature missing file metadata")
+
+          pathlib.Path("dist/latest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+          print("validated platforms:", ", ".join(sorted(platforms)))
+          print("validated assets:", len(required_assets))
+          PY
+          gh release upload "$TAG" dist/latest.json --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.create-release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease,publishedAt,url --jq .

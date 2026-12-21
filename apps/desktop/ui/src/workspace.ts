@@ -183,7 +183,7 @@ class Workspace {
   themes: Theme[] = [];
   error = "";
   namespaces: string[] = [];
-  navOpen = window.innerWidth > 850;
+  navOpen = false;
   palette = false;
   notices = false;
   notifications: string[] = [];
@@ -198,6 +198,13 @@ class Workspace {
   assistantItem: ResourceSummary | null = null;
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
+    const narrow = window.matchMedia("(max-width: 850px)");
+    this.navOpen = !narrow.matches;
+    narrow.addEventListener("change", (event) => {
+      runInAction(() => {
+        this.navOpen = !event.matches;
+      });
+    });
   }
   async init() {
     try {
@@ -266,6 +273,9 @@ class Workspace {
   get light() {
     return this.prefs.variant === "light";
   }
+  get zoom() {
+    return Math.max(0.75, Math.min(1.5, this.prefs.zoom / 100));
+  }
   themeToggle() {
     this.set({ variant: this.light ? "dark" : "light" });
   }
@@ -281,7 +291,6 @@ class Workspace {
       "--surface": valid(custom.panel ?? custom.surface, panel),
       "--hue": a,
       "--ink": valid(custom.foreground, "#edf1f8"),
-      zoom: Math.max(0.75, Math.min(1.5, p.zoom / 100)),
     };
   }
   notify(text: string) {
@@ -289,7 +298,7 @@ class Workspace {
   }
   visit(id: ViewId) {
     if (!this.tabs.includes(id)) this.tabs.push(id);
-    if (window.innerWidth <= 850) this.navOpen = false;
+    if (window.matchMedia("(max-width: 850px)").matches) this.navOpen = false;
     this.watch = "";
   }
   remember(context: string) {

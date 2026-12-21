@@ -46,7 +46,8 @@ export const Dock = observer(function Dock() {
           if (e.currentTarget.hasPointerCapture(e.pointerId))
             act(() => {
               d.minimized = false;
-              d.dockHeight = Math.max(180, ((innerHeight - e.clientY) * 100) / d.prefs.zoom);
+              const dockBottom = e.currentTarget.parentElement?.getBoundingClientRect().bottom ?? innerHeight;
+              d.dockHeight = Math.max(180, dockBottom - e.clientY);
             });
         }}
       />

@@ -254,6 +254,7 @@ export class AppStore {
   toastTimer: ReturnType<typeof setTimeout> | null = null;
   initStarted = false;
   autoRefreshTimer: ReturnType<typeof setInterval> | null = null;
+  autoRefreshBusy = false;
   bridgeListenStarted = false;
   brokerSeq = 0;
   extensionUiSeq = 0;
@@ -269,6 +270,7 @@ export class AppStore {
         toastTimer: false,
         initStarted: false,
         autoRefreshTimer: false,
+        autoRefreshBusy: false,
         bridgeListenStarted: false,
         brokerSeq: false,
         extensionUiSeq: false,
@@ -385,11 +387,14 @@ export class AppStore {
 
   handleBridgeEvent(event: BridgeEvent): void {
     this.lastBridgeEvent = event;
-    desk.notify(`Bridge · ${event.kind}`);
     this.bridgeEventCount += 1;
+    if (event.kind === "client.connected" || event.kind === "client.disconnected") return;
+    desk.notify(`Bridge · ${event.kind}`);
     void this.loadPlans(true);
     void this.loadAudit(true);
-    void this.refreshBridgeStatus();
+    // Never probe bridge_status from here: the health request itself opens a bridge
+    // connection, which broadcasts client.connected and re-enters this handler.
+    // Status is refreshed by init, the periodic auto-refresh tick, and explicit refresh().
   }
 
   setAutoRefresh(value: boolean): void {
@@ -407,12 +412,19 @@ export class AppStore {
   }
 
   async autoRefreshTick(): Promise<void> {
-    if (!this.autoRefresh) return;
-    if (desk.watch !== "Watching" && !this.resourceLoading && !this.overviewLoading)
-      void this.refreshCurrentView({ silent: true });
-    if (this.view !== "approvals") void this.loadPlans(true);
-    if (this.view !== "audit") void this.loadAudit(true);
-    void this.refreshBridgeStatus();
+    if (!this.autoRefresh || this.autoRefreshBusy) return;
+    this.autoRefreshBusy = true;
+    try {
+      const pending: Promise<unknown>[] = [];
+      if (desk.watch !== "Watching" && !this.resourceLoading && !this.overviewLoading)
+        pending.push(this.refreshCurrentView({ silent: true }));
+      if (this.view !== "approvals") pending.push(this.loadPlans(true));
+      if (this.view !== "audit") pending.push(this.loadAudit(true));
+      pending.push(this.refreshBridgeStatus());
+      await Promise.all(pending);
+    } finally {
+      this.autoRefreshBusy = false;
+    }
   }
 
   async refreshContexts(preserveSelection: boolean): Promise<void> {
@@ -1694,7 +1706,7 @@ export class AppStore {
       this.updateError = null;
     });
     try {
-      const result = await api.apiUpdateInstall();
+      const result = await api.apiUpdateInstall(this.updateInfo?.version ?? null);
       runInAction(() => {
         this.updateState = result.installed ? "installed" : "current";
       });

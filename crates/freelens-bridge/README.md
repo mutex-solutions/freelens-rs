@@ -130,7 +130,7 @@ shuts down. Slow subscribers that lag the broadcast buffer skip missed events.
   `FREELENS_BRIDGE_LOCK_PATH`). `start_server` creates it exclusively
   (`create_new`, mode `0600`, JSON `{pid, started_at, socket_path}`). If it
   already exists, the recorded PID is checked with a process liveness probe on
-  Unix (on Windows a parseable lock is conservatively treated as live); a dead
+  Unix and Windows; a dead
   or malformed lock is removed as stale, while a live owner yields
   `BridgeError::AlreadyRunning` without touching the running bridge's lock,
   socket or token. Concurrent starts for the same path are serialized by this
@@ -138,10 +138,11 @@ shuts down. Slow subscribers that lag the broadcast buffer skip missed events.
 - If the Unix socket already exists at startup, the server probes `health`
   using the adjacent token file. A healthy bridge yields `AlreadyRunning`;
   otherwise the stale socket path is removed and rebound.
-- On shutdown the accept loop stops, signals event streams, and removes both
-  socket and token files plus `agent.lock`. Dropping `BridgeHandle` signals
-  the accept loop and removes the lock immediately (socket/token cleanup
-  follows as the loop exits).
+- On shutdown the accept loop stops, signals event streams, removes both
+  socket and token files, and releases `agent.lock` last so another process
+  cannot claim the lock and have its files removed. `shutdown().await` waits
+  for that cleanup; dropping `BridgeHandle` signals the accept loop, which
+  performs the same cleanup asynchronously.
 - Logging uses `tracing` only (no stdout output). Request validation and secret
   redaction for plans/audit live in `freelens-core`.
 - No generic exec or shell RPC is exposed; only the typed methods above.
@@ -184,8 +185,8 @@ handle.shutdown().await;
 ## Limitations
 
 - Windows named-pipe transport (`cfg(windows)`) uses loopback named pipes and
-  token authentication; Windows stale-lock detection conservatively treats
-  parseable locks as live.
+  token authentication; Windows process liveness uses `OpenProcess` and
+  `GetExitCodeProcess`.
 - Peer UID verification uses platform peer credentials (`SO_PEERCRED` on Linux,
   `getpeereid` on macOS and BSD) and fails closed when unavailable.
 - Token/peer checks protect the local socket; Kubernetes RBAC remains the

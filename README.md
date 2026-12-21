@@ -13,7 +13,7 @@ A Rust workspace for working with Kubernetes clusters from the terminal, from co
 | `crates/freelens-extensions` | Sandboxed extension registry, capability broker, WASM runtime, signing/catalog support, and shell-free CLI/TUI plugin runner. |
 | `crates/freelens-agent-install` | Registration of the MCP server and skills with Claude Code, Codex, and DSH. |
 | `crates/freelens-skills` | Canonical `SKILL.md` guides installed for coding agents. |
-| `apps/desktop` | Tauri 2 desktop application with a React 19 + MobX 7 + TypeScript UI and 64 Tauri commands over the shared core. |
+| `apps/desktop` | Tauri 2 desktop application with a React 19 + MobX 7 + TypeScript UI and typed Tauri commands over the shared core. |
 | `*-rs/` | Standalone napi-rs helper crates with their own `Cargo.toml`, unit tests, and input/case data. |
 
 ## Build and test
@@ -33,10 +33,10 @@ cargo build --release -p freelens-cli
 
 # Desktop UI + shell
 cd apps/desktop/ui
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build                 # strict tsc + Vite -> dist/
 cd ../src-tauri
-cargo test                 # 46 tests
+cargo test                 # desktop shell tests
 cargo build                # embeds ui/dist
 
 # Standalone helper crate example

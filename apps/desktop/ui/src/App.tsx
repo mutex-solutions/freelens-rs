@@ -3,9 +3,10 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { useEffect } from "react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { observer } from "mobx-react";
 import { store } from "./store";
+import { apiSetInterfaceZoom, isTauriRuntime } from "./api";
 import { TopBar, TabStrip, StatusBar } from "./components/TopBar";
 import { desk } from "./workspace";
 import { Dock } from "./components/Dock";
@@ -35,6 +36,19 @@ export const App = observer(function App() {
   useEffect(() => {
     void store.init();
   }, []);
+
+  const zoom = desk.zoom;
+  useEffect(() => {
+    if (!isTauriRuntime()) return;
+    void apiSetInterfaceZoom(zoom).catch((err) => desk.report(err));
+  }, [zoom]);
+  useEffect(() => {
+    const root = document.documentElement;
+    for (const [key, value] of Object.entries(desk.tokens)) {
+      root.style.setProperty(key, value);
+    }
+    root.style.colorScheme = desk.light ? "light" : "dark";
+  }, [desk.tokens, desk.light]);
 
   const hasDetail = Boolean(
     store.detailLoading ||
@@ -117,7 +131,7 @@ export const App = observer(function App() {
   return (
     <div
       className="app-shell"
-      style={desk.tokens}
+      style={desk.tokens as CSSProperties}
       data-mode={desk.light ? "light" : "dark"}
       data-theme={desk.prefs.theme}
     >

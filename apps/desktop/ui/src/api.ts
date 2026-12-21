@@ -647,10 +647,14 @@ export async function apiUpdateCheck(): Promise<UpdateInfo> {
   return invoke<UpdateInfo>("update_check");
 }
 
-export async function apiUpdateInstall(): Promise<UpdateInstallResult> {
-  return invoke<UpdateInstallResult>("update_install");
+export async function apiUpdateInstall(expectedVersion?: string | null): Promise<UpdateInstallResult> {
+  return invoke<UpdateInstallResult>("update_install", { expectedVersion: expectedVersion ?? null });
 }
 
 export async function apiUpdateRestart(): Promise<void> {
   return invoke<void>("update_restart");
+}
+
+export async function apiSetInterfaceZoom(zoom: number): Promise<void> {
+  return invoke<void>("set_interface_zoom", { zoom });
 }

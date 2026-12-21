@@ -10,7 +10,7 @@ apps/desktop/
 │   ├── Cargo.toml              tauri 2.13.1, portable-pty, serde, serde_json, tokio, chrono,
 │   │                           serde_yaml_ng, uuid; path deps on ../../../crates/{freelens-core,freelens-bridge,freelens-extensions}
 │   ├── build.rs                tauri_build::build()
-│   ├── tauri.conf.json         productName "Freelens", identifier app.freelens.rust, strict CSP
+│   ├── tauri.conf.json         productName "Freelens Rust", identifier app.freelens.rust, strict CSP
 │   ├── capabilities/default.json   main window capability with core:default
 │   ├── icons/                  Freelens icon set
 │   └── src/{main.rs,lib.rs,commands.rs,error.rs,commands/*.rs}
@@ -39,6 +39,8 @@ Backend command modules live in `src-tauri/src/commands/`:
 - `kubeconfig_saved.rs` — validated private kubeconfig copies under the state directory
 - `marketplace.rs` — extension catalog browsing/install and signature verification
 - `util.rs` — shared helpers and structured `ApiError` mapping
+- `update.rs` — auto-update checks/install/restart via `tauri-plugin-updater`
+- `interface.rs` — native webview interface zoom
 
 ## Build and run
 
@@ -52,7 +54,7 @@ pnpm build
 
 # 2. Tauri shell
 cd ../src-tauri
-cargo test             # 46 tests
+cargo test             # desktop shell tests
 cargo build            # -> target/debug/freelens-desktop
 
 # 3. Run
@@ -70,7 +72,7 @@ xvfb-run -a timeout 8s ./target/debug/freelens-desktop
 - **Frontend state:** a MobX `AppStore` owns connection, scope, view data, insights, extensions/plugins, detail/log/diagnosis state, dialogs, and plans. `api.ts` uses native Tauri IPC when `__TAURI_INTERNALS__` is present and never substitutes demo data for failed native calls; in an ordinary browser without Tauri, `demo.ts` provides a clearly labeled synthetic demonstration session.
 - **Safety:** mutations build plans and open a review modal with server diff, context, targets, expiry, and risk before approval and execution. Interactive pod shells and local terminals require explicit direct confirmation; extension iframes are opaque-origin sandboxed frames with source-checked postMessage broker calls; mutating plugins require consent.
 
-## Commands (64 total)
+## Commands
 
 Existing read/operation commands: `list_contexts`, `cluster_overview`, `list_resources`, `list_resource_kinds`, `get_resource`, `get_logs`, `list_events`, `diagnose_workload`, `list_helm_releases`, `plan_change`, `plan_apply_yaml`, `approve_plan`, `deny_plan`, `execute_plan`, `list_plans`, `audit_tail`, `top_pods`, `top_nodes`, `bridge_status`, `gitops_status`, `gateway_status`, `security_summary`, `cost_estimate`, `extension_*`, `plugin_*`.
 
@@ -96,7 +98,7 @@ Added desktop commands:
 ## Verification
 
 - `cd ui && pnpm build` — strict TypeScript + Vite build (Monaco and xterm bundled locally).
-- `cd src-tauri && cargo test` — 46 tests covering preferences defaults/merge and file permissions, theme parsing, watch diffs/payloads, log arguments, terminal argv/choices, port-forward arguments, templates validation/scanning, assistant prompt/redaction, kubeconfig save/list, Helm validators, marketplace paths, bridge/extension/plugin behavior.
+- `cd src-tauri && cargo test` — desktop shell tests covering preferences defaults/merge and file permissions, theme parsing, watch diffs/payloads, log arguments, terminal argv/choices, port-forward arguments, templates validation/scanning, assistant prompt/redaction, kubeconfig save/list, Helm validators, marketplace paths, bridge/extension/plugin behavior.
 - `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` pass.
 - Headless xvfb smoke plus embedded bridge socket/token/lock check; browser demonstration-mode smoke covers navigation, split tables, inspector, Monaco/diff/Helm views, logs, xterm, sandbox broker, plan/approval flow, theme persistence, and narrow viewport with no application console errors.
 
