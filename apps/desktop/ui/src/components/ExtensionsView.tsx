@@ -116,7 +116,7 @@ export const ExtensionsView = observer(function ExtensionsView() {
             {extensions.length}
             {extensions.length !== store.extensions.length ? ` / ${store.extensions.length}` : ""}
           </span>
-          <span className="scope-note">Sandboxed packages · capability broker</span>
+          <span className="scope-note">Local sandboxed UI packages · HTML only (WASM not executed here)</span>
           {store.extensionsLoading ? <span className="loading-inline">Loading…</span> : null}
         </div>
         <div className="view-tools">
@@ -179,9 +179,10 @@ export const ExtensionsView = observer(function ExtensionsView() {
           </div>
 
           <div className="hint-line extension-sandbox-note">
-            Extensions run as isolated frames with <code>sandbox="allow-scripts"</code> and a locked CSP (
-            <code>connect-src 'none'</code>). They never receive kubeconfig/network access; every cluster read
-            or plan goes through the host capability broker, enforcing manifest permissions.
+            Freelens Rust extensions use <code>freelens-extension.json</code> + checksummed sandboxed HTML. Lens/Freelens
+            npm/Electron extensions are not directly compatible and require porting. Extensions run in isolated frames
+            with a locked CSP (<code>connect-src 'none'</code>); cluster reads or plans go through the host capability
+            broker enforcing manifest permissions. WASM modules are not executed by the desktop host yet.
           </div>
 
           {store.extensionsError ? (
@@ -195,7 +196,7 @@ export const ExtensionsView = observer(function ExtensionsView() {
           {!store.extensionsLoading && !store.extensionsError && store.extensions.length === 0 ? (
             <EmptyState
               title="No extensions installed"
-              hint="Install a directory containing freelens-extension.json and checksummed UI files using the path input above."
+              hint="Install a local directory containing freelens-extension.json and checksummed HTML files. Lens/Freelens npm packages require porting."
             />
           ) : null}
           {!store.extensionsLoading && store.extensions.length > 0 && extensions.length === 0 ? (
@@ -267,7 +268,7 @@ export const ExtensionsView = observer(function ExtensionsView() {
                       <td>
                         <div className="badge-row">
                           {ext.has_ui ? <Badge tone="ok">UI</Badge> : null}
-                          {ext.has_wasm ? <Badge tone="warn">WASM</Badge> : null}
+                          {ext.has_wasm ? <Badge tone="warn" title="WASM module bundled; desktop host currently runs only sandboxed HTML UI">WASM present (UI only)</Badge> : null}
                           {!ext.has_ui && !ext.has_wasm ? <Badge tone="muted">metadata only</Badge> : null}
                         </div>
                       </td>

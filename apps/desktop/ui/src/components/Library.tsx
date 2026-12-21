@@ -88,40 +88,54 @@ export const Catalog = observer(function Catalog() {
           .sort((a, b) => order(a.name) - order(b.name))
           .map((c) => {
             const star = p.starred.includes(c.name);
+            const active = c.name === s.selectedContext;
+            const stateText = active
+              ? s.connection === "connected"
+                ? "Active · Connected"
+                : s.connection === "error"
+                  ? "Active · Error"
+                  : "Active · Connecting…"
+              : p.recent.includes(c.name)
+                ? "Recent"
+                : star
+                  ? "Pinned"
+                  : "";
             return (
-              <section className="panel" key={c.name}>
-                <div className="row">
-                  <Cloud />
-                  <h2>{c.name}</h2>
-                  <button
-                    title="Favorite context"
-                    onClick={() =>
-                      d.set({
-                        starred: star ? p.starred.filter((x) => x !== c.name) : [...p.starred, c.name],
-                      })
-                    }
-                  >
-                    <Star fill={star ? "currentColor" : "none"} />
-                  </button>
+              <section className={"panel context-card" + (active ? " active" : "")} key={c.name}>
+                <button
+                  className="context-card-hit"
+                  aria-label={`Open context ${c.name}`}
+                  onClick={() => s.openContext(c.name)}
+                />
+                <div className="context-card-body">
+                  <div className="row">
+                    <Cloud />
+                    <h2>{c.name}</h2>
+                  </div>
+                  <p>
+                    {c.user} · {c.namespace || "default"}
+                  </p>
+                  <small>{c.server || c.cluster}</small>
+                  <div className="row">
+                    <span className="link">
+                      Open context <ArrowUpRight />
+                    </span>
+                    <small>{stateText}</small>
+                  </div>
                 </div>
-                <p>
-                  {c.user} · {c.namespace || "default"}
-                </p>
-                <small>{c.server || c.cluster}</small>
-                <div className="row">
-                  <button
-                    className="link"
-                    onClick={() => {
-                      s.selectContext(c.name);
-                      s.setView("overview");
-                    }}
-                  >
-                    Open context <ArrowUpRight />
-                  </button>
-                  <small>
-                    {c.name === s.selectedContext ? "Selected" : p.recent.includes(c.name) ? "Recent" : ""}
-                  </small>
-                </div>
+                <button
+                  className="pin context-pin"
+                  aria-pressed={star}
+                  aria-label={star ? `Unpin ${c.name}` : `Pin ${c.name} to sidebar and context picker`}
+                  title={star ? "Unpin context" : "Pin context to sidebar and context picker"}
+                  onClick={() =>
+                    d.set({
+                      starred: star ? p.starred.filter((x) => x !== c.name) : [...p.starred, c.name],
+                    })
+                  }
+                >
+                  <Star fill={star ? "currentColor" : "none"} />
+                </button>
               </section>
             );
           })}
@@ -248,25 +262,25 @@ export const Assistant = observer(function Assistant() {
   const context = s.selectedContext;
   const list = useQuery(
     async () =>
-      kind.toLowerCase().startsWith("secret")
+      !d.prefs.assistant || kind.toLowerCase().startsWith("secret")
         ? []
         : (await apiListResources(context, kind, namespace, false)).items,
-    [context, namespace, kind],
+    [context, namespace, kind, d.prefs.assistant],
   );
   if (!d.prefs.assistant)
     return (
       <div className="page">
-        Local assistant disabled.{" "}
+        Local troubleshooting is disabled.{" "}
         <button className="link" onClick={() => s.setView("preferences")}>
-          Preferences
+          Enable in Preferences → App
         </button>
       </div>
     );
   return (
     <div className="page">
       <div className="heading">
-        <h1>Local assistant</h1>
-        <small>Uses cluster evidence only. No prompt is sent to an external model.</small>
+        <h1>Troubleshooting</h1>
+        <small>Local only — reads your cluster; no AI model connected.</small>
       </div>
       <form
         className="panel"
@@ -313,7 +327,10 @@ export const Assistant = observer(function Assistant() {
             ))}
           </datalist>
         </div>
-        <textarea className="full" value={question} onChange={(e) => ask(e.target.value)} />
+        <label>
+          Question to include in copied prompt
+          <textarea className="full" value={question} onChange={(e) => ask(e.target.value)} />
+        </label>
         <div className="tools">
           <button
             type="button"
@@ -323,7 +340,7 @@ export const Assistant = observer(function Assistant() {
             Diagnose failures
           </button>
           <button className="btn btn-primary" disabled={busy || kind.toLowerCase().startsWith("secret")}>
-            {busy ? "Collecting evidence…" : "Inspect locally"}
+            {busy ? "Collecting evidence…" : "Collect evidence"}
           </button>
         </div>
       </form>
@@ -359,8 +376,12 @@ export const Assistant = observer(function Assistant() {
           ))}
           <h3>Log excerpt</h3>
           <pre className="code-block">{answer.logs_excerpt || "No output"}</pre>
+          <p className="hint-line">
+            The copied prompt can contain cluster details such as server addresses, UIDs, labels, image names,
+            events or log excerpts. Review it before sharing.
+          </p>
           <button className="btn" onClick={() => copy(answer.prompt)}>
-            Copy prompt
+            Review &amp; copy prompt
           </button>
           <pre className="code-block">{answer.prompt}</pre>
         </section>

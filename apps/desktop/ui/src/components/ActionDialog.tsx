@@ -465,8 +465,8 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
                 />
               </Field>
               <div className="hint-line span-2">
-                Exec runs non-interactively as an approved ChangeRequest::Exec (timeout 45 s, max output 65536
-                bytes). Output is shown in the result stage after approval.
+                Run command executes one non-interactive command as an approved ChangeRequest::Exec (timeout 45 s,
+                max output 65536 bytes). Output appears after approval. For an interactive shell, use Shell instead.
               </div>
             </div>
           ) : null}

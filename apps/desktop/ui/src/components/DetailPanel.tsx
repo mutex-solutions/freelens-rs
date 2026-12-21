@@ -188,7 +188,8 @@ const ResourceDetail = observer(function ResourceDetail() {
           <div className="action-bar" aria-label="Change actions">
             {isPod && (
               <button
-                className="btn"
+                className="btn btn-primary"
+                title="Open an interactive shell in this pod (auto-detects the shell)"
                 onClick={() =>
                   desk.open({
                     type: "terminal",
@@ -244,9 +245,10 @@ const ResourceDetail = observer(function ResourceDetail() {
                 </button>
                 <button
                   className="btn"
+                  title="Run one non-interactive command with approval"
                   onClick={() => store.requestExec(detail.summary, store.detailContainers)}
                 >
-                  Exec…
+                  Run command…
                 </button>
               </>
             ) : null}

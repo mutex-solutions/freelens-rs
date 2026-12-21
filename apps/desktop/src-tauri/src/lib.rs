@@ -94,6 +94,7 @@ pub fn run() {
             commands::update::update_restart,
             commands::interface::set_interface_zoom,
             commands::clear_cluster_sessions,
+            commands::app_version,
         ]);
     let app = match builder.build(tauri::generate_context!()) {
         Ok(app) => app,

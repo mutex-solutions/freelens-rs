@@ -8,9 +8,7 @@ import {
   Box,
   Boxes,
   CheckCircle2,
-  Cpu,
   Layers,
-  MemoryStick,
   Server,
   TriangleAlert,
 } from "lucide-react";
@@ -21,6 +19,8 @@ import { useQuery } from "../live";
 import { statusTone } from "../format";
 import { Badge } from "./Badge";
 import { ErrorState, LoadingState } from "./StateViews";
+import { UsageChart } from "./UsageChart";
+import { useMetricHistory } from "../usage";
 import { KIND_QUERY_BY_KIND, type ViewId } from "../views";
 
 function Phases({ parts, total }: { parts: [string, number, string][]; total: number }) {
@@ -72,42 +72,6 @@ function Phases({ parts, total }: { parts: [string, number, string][]; total: nu
     </div>
   );
 }
-function Meter({ cpu, used, requested }: { cpu?: boolean; used?: number; requested?: number }) {
-  const Icon = cpu ? Cpu : MemoryStick;
-  const unit = cpu ? "cores" : "GiB";
-  const max = Math.max(used || 0, requested || 0, 0.01);
-  const color = cpu ? "var(--accent)" : "var(--violet)";
-  return (
-    <div className="meter">
-      <div className="row">
-        <Icon />
-        {cpu ? "CPU" : "Memory"}
-        <strong>
-          {used?.toFixed(2) ?? "—"} <small>{unit}</small>
-        </strong>
-      </div>
-      <svg viewBox="0 0 400 19" preserveAspectRatio="none" aria-hidden="true">
-        {[used, requested].map((n, i) => (
-          <g key={i}>
-            <rect x="0" y={i * 12} width="400" height="7" rx="3" fill="var(--border)" />
-            <rect
-              x="0"
-              y={i * 12}
-              width={(400 * (n || 0)) / max}
-              height="7"
-              rx="3"
-              fill={color}
-              opacity={i ? 0.53 : 1}
-            />
-          </g>
-        ))}
-      </svg>
-      <small>
-        Requested · {requested?.toFixed(2) ?? "unavailable"} {requested === undefined ? "" : unit}
-      </small>
-    </div>
-  );
-}
 function Alerts({ items }: { items: ResourceSummary[] }) {
   return (
     <>
@@ -146,6 +110,33 @@ export const OverviewView = observer(function OverviewView() {
     async () => (summary ? apiCostEstimate(ctx, null, null, null, null) : undefined),
     deps,
   );
+  const history = useMetricHistory(
+    async () => {
+      if (!summary) return null;
+      const [topData, cost] = await Promise.all([
+        apiTopNodes(ctx),
+        apiCostEstimate(ctx, null, null, null, null),
+      ]);
+      return { topData, cost };
+    },
+    (data) => {
+      const items = data.topData.items;
+      const cpu = items.length
+        ? items.reduce((sum, item) => sum + (Number(item["cpu_millicores"]) || 0), 0) / 1000
+        : null;
+      const memory = items.length
+        ? items.reduce((sum, item) => sum + (Number(item["memory_bytes"]) || 0), 0) / 2 ** 30
+        : null;
+      return {
+        cpu,
+        memory,
+        cpuRequested: data.cost.total_cpu_cores ?? null,
+        memoryRequested: data.cost.total_memory_gib ?? null,
+      };
+    },
+    [ctx, Boolean(summary)],
+    Boolean(summary),
+  );
   if (!summary)
     return s.overviewError ? (
       <ErrorState message={s.overviewError} onRetry={s.refresh} />
@@ -177,8 +168,6 @@ export const OverviewView = observer(function OverviewView() {
     ["Succeeded", summary.pods_succeeded, "var(--accent)"],
     ["Unknown", summary.pods_unknown, "var(--text-muted)"],
   ];
-  const sum = (key: string, unit: number) =>
-    top.data?.items.length ? top.data.items.reduce((n, x) => n + Number(x[key]), 0) / unit : undefined;
   return (
     <div className="page dashboard">
       <div className="row heading">
@@ -221,16 +210,30 @@ export const OverviewView = observer(function OverviewView() {
               Requests <ArrowUpRight />
             </button>
           </div>
-          <div className="meters">
-            <Meter cpu used={sum("cpu_millicores", 1000)} requested={requests.data?.total_cpu_cores} />
-            <Meter used={sum("memory_bytes", 2 ** 30)} requested={requests.data?.total_memory_gib} />
+          <div className="meters usage-grid">
+            <UsageChart
+              title="CPU"
+              unit="cores"
+              samples={history.cpu}
+              color="var(--accent)"
+              format={(value) => value.toFixed(2)}
+            />
+            <UsageChart
+              title="Memory"
+              unit="GiB"
+              samples={history.memory}
+              color="var(--violet)"
+              format={(value) => value.toFixed(2)}
+            />
           </div>
-          <small title={top.error || requests.error}>
+          <small title={top.error || requests.error || history.error}>
             {top.error
               ? "Node usage unavailable · check metrics-server"
-              : requests.error
-                ? "Requests unavailable"
-                : "Node usage vs. pod requests · relative to the larger value"}
+              : history.error
+                ? "History unavailable · retry with Refresh"
+                : requests.error
+                  ? "Requests unavailable"
+                  : "Live node usage every 15s vs. pod requests · this session"}
           </small>
         </section>
         <section className="panel">

@@ -3,10 +3,11 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { observer } from "mobx-react";
+import { UsageChart } from "./UsageChart";
+import { useMetricHistory } from "../usage";
 import { Fragment } from "react";
 import { apiTopNodes, apiTopPods, type ResourceDetailResult } from "../api";
 import { asRecord } from "../format";
-import { useQuery } from "../live";
 import { store } from "../store";
 export function Fields({ fields }: { fields: Record<string, unknown> }) {
   return (
@@ -82,21 +83,53 @@ export function Inspect({ detail }: { detail: ResourceDetailResult }) {
 export const Metrics = observer(function Metrics({ detail }: { detail: ResourceDetailResult }) {
   const { name, namespace, kind } = detail.summary;
   const ctx = store.selectedContext;
-  const { data, error, busy, reload } = useQuery(async () => {
-    const result = kind === "Node" ? await apiTopNodes(ctx) : await apiTopPods(ctx, namespace ?? null, false);
-    return result.items.find((x) => x.name === name);
-  }, [ctx, name, namespace, kind]);
+  const history = useMetricHistory(
+    async () => {
+      const result = kind === "Node" ? await apiTopNodes(ctx) : await apiTopPods(ctx, namespace ?? null, false);
+      return result.items.find((item) => item.name === name) ?? null;
+    },
+    (item) => {
+      const cpu = Number(item["cpu_millicores"]);
+      const memory = Number(item["memory_bytes"]);
+      return {
+        cpu: Number.isFinite(cpu) ? cpu / 1000 : null,
+        memory: Number.isFinite(memory) ? memory / 2 ** 30 : null,
+      };
+    },
+    [ctx, name, namespace, kind],
+  );
   return (
     <div className="tab-body">
-      <button className="btn" onClick={reload}>
-        Refresh metrics
-      </button>
-      {busy ? (
-        " Loading…"
-      ) : data ? (
-        <Fields fields={data} />
+      <div className="tools">
+        <button className="btn" onClick={history.reload}>
+          Refresh metrics
+        </button>
+        <small>Live 15s · this session</small>
+      </div>
+      {history.error ? (
+        <>
+          <p>{history.error}</p>
+          <p className="hint-line">Check metrics-server availability and RBAC for metrics.k8s.io, then refresh.</p>
+        </>
+      ) : history.cpu.length === 0 && history.memory.length === 0 ? (
+        <p>Collecting metrics from metrics-server…</p>
       ) : (
-        <p>{error || "No sample returned. Check metrics-server."}</p>
+        <div className="usage-grid">
+          <UsageChart
+            title="CPU"
+            unit="cores"
+            samples={history.cpu}
+            color="var(--accent)"
+            format={(value) => value.toFixed(3)}
+          />
+          <UsageChart
+            title="Memory"
+            unit="GiB"
+            samples={history.memory}
+            color="var(--violet)"
+            format={(value) => value.toFixed(2)}
+          />
+        </div>
       )}
     </div>
   );

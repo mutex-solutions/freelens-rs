@@ -237,6 +237,11 @@ export const Marketplace = observer(function Marketplace() {
   const [installing, install] = useState("");
   return (
     <div className="page">
+      <p className="hint-line">
+        Local Freelens Rust catalog (.json/.yaml) with folder or .tar.gz sources. Lens/Freelens npm/Electron
+        marketplace packages are not directly compatible and require porting; the desktop marketplace is not
+        connected to any online Lens/Freelens registry.
+      </p>
       <form
         className="tools"
         onSubmit={(e) => {
@@ -247,7 +252,7 @@ export const Marketplace = observer(function Marketplace() {
       >
         <input
           className="search-input"
-          placeholder="Local marketplace catalog path"
+          placeholder="Local Freelens Rust catalog path (.json/.yaml)"
           value={path}
           onChange={(e) => set(e.target.value)}
         />

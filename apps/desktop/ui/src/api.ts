@@ -681,3 +681,7 @@ export function isAuthError(err: unknown): boolean {
 export async function apiClearClusterSessions(): Promise<void> {
   return invoke<void>("clear_cluster_sessions");
 }
+
+export async function apiAppVersion(): Promise<string> {
+  return invoke<string>("app_version");
+}

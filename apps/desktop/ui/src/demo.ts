@@ -619,7 +619,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     case "plugin_run":
       return { stdout: JSON.stringify(a.args), stderr: "", exit_code: 0 };
     case "update_check":
-      return { available: false, current_version: "0.1.0" };
+      return { available: false, current_version: "0.1.3" };
+    case "app_version":
+      return "0.1.3";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

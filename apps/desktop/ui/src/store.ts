@@ -121,6 +121,21 @@ function sameAuditEvent(a: AuditEvent, b: AuditEvent): boolean {
   );
 }
 
+const CLUSTER_VIEW_IDS = new Set<ViewId>([
+  "overview",
+  "events",
+  "helm",
+  "allkinds",
+  "gitops",
+  "gateway",
+  "security",
+  "cost",
+]);
+
+function isClusterScopedView(view: ViewId): boolean {
+  return isResourceView(view) || CLUSTER_VIEW_IDS.has(view);
+}
+
 export class AppStore {
   // ---- connection / scope -------------------------------------------------
   contexts: ContextInfo[] = [];
@@ -129,6 +144,9 @@ export class AppStore {
   allNamespaces = true;
   connection: ConnectionState = "idle";
   identity: ClusterIdentity | null = null;
+
+  // ---- app / updates -------------------------------------------------------
+  appVersion = "";
 
   // ---- auth / connection failure -------------------------------------------
   authFailure: { context: string; message: string } | null = null;
@@ -327,6 +345,14 @@ export class AppStore {
     if (this.initStarted) return;
     this.initStarted = true;
     await desk.init();
+    void api
+      .apiAppVersion()
+      .then((version) =>
+        runInAction(() => {
+          this.appVersion = version;
+        }),
+      )
+      .catch(() => undefined);
     this.setAutoRefresh(desk.prefs.autoRefresh);
     void this.initBridgeEvents();
     void this.refreshBridgeStatus();
@@ -1268,7 +1294,40 @@ export class AppStore {
     this.costEstimate = null;
     this.clearSelection();
     this.forceResetApproval();
-    void this.refreshCurrentView();
+    if (isClusterScopedView(this.view)) {
+      void this.refreshCurrentView();
+    } else {
+      this.setView("overview");
+    }
+  }
+
+  openContext(name: string): void {
+    if (this.approvalPlan || this.actionDialog) {
+      this.showToast("Finish or cancel the current dialog before switching contexts.", "error");
+      return;
+    }
+    if (name !== this.selectedContext) {
+      if (desk.tools.length > 0) {
+        const shells = desk.tools.filter((tool) => tool.type === "terminal").length;
+        const drafts = desk.tools.filter((tool) => tool.type === "yaml" || tool.type === "helm").length;
+        const detailed = [
+          shells ? `${shells} shell${shells > 1 ? "s" : ""}` : "",
+          drafts ? `${drafts} draft${drafts > 1 ? "s" : ""}` : "",
+        ].filter(Boolean);
+        const lost = detailed.length
+          ? `Closes ${detailed.join(" and ")}.`
+          : `Closes ${desk.tools.length} open dock tool${desk.tools.length > 1 ? "s" : ""}.`;
+        if (
+          !window.confirm(
+            `Switch from ${this.selectedContext || "current context"} to ${name}? ${lost} Running port forwards keep running.`,
+          )
+        )
+          return;
+      }
+      this.selectContext(name);
+      return;
+    }
+    if (!isClusterScopedView(this.view)) this.setView("overview");
   }
 
   applyNamespace(namespace: string): void {
@@ -1545,7 +1604,7 @@ export class AppStore {
   requestExec(item: ResourceSummary, containers: string[]): void {
     this.openActionDialog({
       kind: "exec",
-      title: "Exec in pod",
+      title: "Run command in pod",
       resourceKind: "pods",
       resourceLabel: "Pod",
       targetName: item.name,
@@ -1785,10 +1844,11 @@ export class AppStore {
       const info = await api.apiUpdateCheck();
       runInAction(() => {
         this.updateInfo = info;
+        if (info.current_version) this.appVersion = info.current_version;
         this.updateState = info.available ? "available" : "current";
       });
       if (info.available && info.version) {
-        this.showToast(`Update ${info.version} is available. Open Preferences to install.`, "info");
+        this.showToast(`Update ${info.version} is available. Open Preferences → Updates to install.`, "info");
       } else if (!silent) {
         this.showToast("Freelens Rust is up to date.", "success");
       }

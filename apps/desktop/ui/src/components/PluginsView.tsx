@@ -106,7 +106,7 @@ export const PluginsView = observer(function PluginsView() {
             {filtered.length}
             {filtered.length !== plugins.length ? ` / ${plugins.length}` : ""}
           </span>
-          <span className="scope-note">
+          <span className="scope-note" title="Command plugins run local programs as your user; Lens/Freelens npm extensions require porting">
             Declarative CLI/TUI plugin manifests · shell-free argv execution with timeout
           </span>
           {store.pluginsLoading ? <span className="loading-inline">Loading…</span> : null}

@@ -470,6 +470,12 @@ pub(crate) async fn connect(
     }
 }
 
+/// The desktop application version compiled into this binary.
+#[tauri::command]
+pub fn app_version() -> String {
+    env!("CARGO_PKG_VERSION").to_string()
+}
+
 /// List kubeconfig contexts (no connection and no secrets).
 #[tauri::command]
 pub async fn list_contexts(kubeconfig: Option<String>) -> ApiResult<Vec<ContextInfo>> {

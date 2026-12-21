@@ -247,7 +247,7 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
   const [ns, setNs] = useState(item?.namespace || s.namespace || "default");
   const [pod, choose] = useState(item?.name || "");
   const [container, pick] = useState("");
-  const [shell, setShell] = useState(item ? "/bin/sh" : d.prefs.shell);
+  const [shell, setShell] = useState(item ? "" : d.prefs.shell);
   const [ok, confirm] = useState(false);
   const [session, set] = useState<Session>();
   const context = s.selectedContext;
@@ -273,7 +273,7 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
           className={remote ? "current" : ""}
           onClick={() => {
             setRemote(true);
-            setShell("/bin/sh");
+            setShell("");
           }}
         >
           Pod shell
@@ -289,8 +289,9 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
           if (!remote || ok)
             set({
               context,
-              shell: shell || undefined,
-              ...(remote ? { namespace: ns, pod, container: container || undefined } : {}),
+              ...(remote
+                ? { namespace: ns, pod, container: container || undefined }
+                : { shell: shell || undefined }),
             });
         }}
       >
@@ -331,7 +332,15 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
             </datalist>
           </>
         )}
-        <input placeholder="Default shell" value={shell} onChange={(e) => setShell(e.target.value)} />
+        {remote ? (
+          <span className="subtle">Shell: Auto (tries /bin/bash, /bin/sh, /bin/ash, /usr/bin/bash, sh)</span>
+        ) : (
+          <input
+            placeholder="Default shell (leave empty to auto-detect)"
+            value={shell}
+            onChange={(e) => setShell(e.target.value)}
+          />
+        )}
         {remote && (
           <label>
             <input type="checkbox" checked={ok} onChange={(e) => confirm(e.target.checked)} />
@@ -339,7 +348,7 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
           </label>
         )}
         <button className="btn btn-primary" disabled={remote && (!ok || !context || !pod)}>
-          Open terminal
+          {remote ? "Open shell" : "Open terminal"}
         </button>
       </form>
     </div>

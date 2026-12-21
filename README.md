@@ -215,3 +215,5 @@ See `DECISIONS.md` and `GLOSSARY.md` for architecture decisions and terminology.
 ## License
 
 MIT. See `LICENSE` and `NOTICE`. Freelens Rust is an independent project and is not affiliated with the Freelens project or its maintainers.
+
+- **v0.1.3 UX:** the Cluster catalog cards open contexts in one click and pinned contexts appear in the sidebar, context picker and command palette. Preferences has an **Updates** section (`About & updates`), the status bar shows the local version with a `Check updates` action, and the command palette includes `Check for updates`. Cluster overview and Pod/Node **Metrics** tabs show live 15-second CPU/memory history charts (last ~20 samples, this session). Pod **Shell** auto-detects a usable shell (`/bin/bash`, `/bin/sh`, `/bin/ash`, `/usr/bin/bash`, `sh`) while **Run command…** is the separate approval-gated one-off exec workflow. Assistant/Extensions copy now states local/porting boundaries honestly.

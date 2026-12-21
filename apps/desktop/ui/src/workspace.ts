@@ -185,6 +185,7 @@ class Workspace {
   namespaces: string[] = [];
   navOpen = false;
   palette = false;
+  prefsSection = "App";
   notices = false;
   notifications: string[] = [];
   tabs: ViewId[] = ["overview"];
@@ -252,6 +253,9 @@ class Workspace {
   report(e: unknown) {
     this.error = errorMessage(e);
     this.notify(this.error);
+  }
+  setPrefsSection(section: string) {
+    this.prefsSection = section;
   }
   set(patch: Partial<Preferences>) {
     Object.assign(this.prefs, patch);

@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 use std::io::{Read, Write};
+use std::process::Stdio;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -78,6 +79,99 @@ pub(crate) fn pod_exec_argv(
         .unwrap_or("sh");
     args.push(shell.to_string());
     args
+}
+
+pub(crate) const POD_SHELL_CANDIDATES: &[&str] =
+    &["/bin/bash", "/bin/sh", "/bin/ash", "/usr/bin/bash", "sh"];
+
+/// Build a bounded, non-interactive kubectl exec probe argv for one shell candidate.
+pub(crate) fn pod_probe_argv(
+    context: Option<&str>,
+    namespace: Option<&str>,
+    pod: &str,
+    container: Option<&str>,
+    candidate: &str,
+) -> Vec<String> {
+    let mut args = vec!["--request-timeout=8s".to_string()];
+    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("--context".to_string());
+        args.push(context.to_string());
+    }
+    if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
+        args.push("-n".to_string());
+        args.push(namespace.to_string());
+    }
+    args.push("exec".to_string());
+    args.push(pod.to_string());
+    if let Some(container) = container.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("-c".to_string());
+        args.push(container.to_string());
+    }
+    args.push("--".to_string());
+    args.push(candidate.to_string());
+    args.push("-c".to_string());
+    args.push("exit 0".to_string());
+    args
+}
+
+fn candidate_missing(stderr: &str) -> bool {
+    let lower = stderr.to_ascii_lowercase();
+    lower.contains("executable file not found")
+        || (lower.contains("exec: \"") && lower.contains("not found"))
+        || lower.contains("no such file or directory")
+        || lower.contains("command terminated with exit code 127")
+}
+
+/// Resolve the first usable shell in a pod using bounded probes. Only explicit
+/// "candidate executable missing" errors fall through; auth/RBAC/transport,
+/// missing pod/container and timeouts fail immediately.
+fn resolve_pod_shell(
+    binary: &str,
+    context: Option<&str>,
+    namespace: Option<&str>,
+    pod: &str,
+    container: Option<&str>,
+) -> ApiResult<String> {
+    for candidate in POD_SHELL_CANDIDATES {
+        let args = pod_probe_argv(context, namespace, pod, container, candidate);
+        let mut command = std::process::Command::new(binary);
+        command
+            .args(&args)
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped());
+        #[cfg(windows)]
+        {
+            use std::os::windows::process::CommandExt;
+            command.creation_flags(0x0800_0000);
+        }
+        let output = command.output().map_err(|err| {
+            if err.kind() == std::io::ErrorKind::NotFound {
+                util::command_not_found("kubectl", "KUBECTL_BIN")
+            } else {
+                util::other(format!("failed to probe pod shell: {err}"))
+            }
+        })?;
+        if output.status.success() {
+            return Ok((*candidate).to_string());
+        }
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        if candidate_missing(&stderr) {
+            continue;
+        }
+        let detail = stderr
+            .lines()
+            .map(str::trim)
+            .find(|line| !line.is_empty())
+            .unwrap_or("kubectl exec failed");
+        return Err(util::other(format!(
+            "could not start a shell in pod {pod}: {detail}"
+        )));
+    }
+    Err(util::other(format!(
+        "no supported shell found in pod {pod} (tried {}). The container may be distroless; use Run command or Debug pod instead.",
+        POD_SHELL_CANDIDATES.join(", ")
+    )))
 }
 
 fn terminal_payload(
@@ -162,8 +256,10 @@ fn spawn_reader_thread(
 }
 
 /// Create a PTY terminal (local shell, or kubectl exec into a pod).
+/// Pod shells default to Auto, probing common shells and using the first one
+/// that exists in the container.
 #[tauri::command]
-pub fn terminal_create(
+pub async fn terminal_create(
     app: AppHandle,
     state: State<'_, Terminals>,
     context: Option<String>,
@@ -188,11 +284,30 @@ pub fn terminal_create(
             .as_deref()
             .map(|name| util::validate_token_arg(name, "container"))
             .transpose()?;
-        let shell_token = match shell.as_deref() {
-            Some(shell) => util::validate_token_arg(shell, "shell")?,
-            None => "sh".to_string(),
-        };
         let binary = util::kubectl_binary();
+        let shell_token = match shell.as_deref() {
+            Some(shell) if !shell.eq_ignore_ascii_case("auto") => {
+                util::validate_token_arg(shell, "shell")?
+            }
+            _ => {
+                let probe_binary = binary.clone();
+                let probe_context = context.clone();
+                let probe_namespace = namespace_name.clone();
+                let probe_pod = pod_name.clone();
+                let probe_container = container_name.clone();
+                tokio::task::spawn_blocking(move || {
+                    resolve_pod_shell(
+                        &probe_binary,
+                        probe_context.as_deref(),
+                        probe_namespace.as_deref(),
+                        &probe_pod,
+                        probe_container.as_deref(),
+                    )
+                })
+                .await
+                .map_err(|err| util::other(format!("shell detection task failed: {err}")))??
+            }
+        };
         let args = pod_exec_argv(
             context.as_deref(),
             namespace_name.as_deref(),
@@ -369,6 +484,35 @@ mod tests {
         assert_eq!(choose_local_shell(None, None, true), "/bin/bash");
         assert_eq!(choose_local_shell(None, Some(""), true), "/bin/bash");
         assert_eq!(choose_local_shell(None, None, false), "/bin/sh");
+    }
+
+    #[test]
+    fn probe_argv_is_bounded_and_shell_free() {
+        let args = pod_probe_argv(Some("dev"), Some("shop"), "api-1", Some("app"), "/bin/bash");
+        assert_eq!(
+            args,
+            vec![
+                "--request-timeout=8s",
+                "--context",
+                "dev",
+                "-n",
+                "shop",
+                "exec",
+                "api-1",
+                "-c",
+                "app",
+                "--",
+                "/bin/bash",
+                "-c",
+                "exit 0"
+            ]
+        );
+        assert!(candidate_missing(
+            "OCI runtime exec failed: exec failed: unable to start container process: exec: \"/bin/bash\": executable file not found in $PATH"
+        ));
+        assert!(!candidate_missing(
+            "Error from server (Forbidden): pods \"api-1\" is forbidden"
+        ));
     }
 
     #[test]

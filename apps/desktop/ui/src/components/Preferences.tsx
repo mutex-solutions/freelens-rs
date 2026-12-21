@@ -10,6 +10,7 @@ import { store } from "../store";
 import { invoke } from "../api";
 import { fail, download } from "../live";
 const sections: Record<string, [keyof Preferences, string, number?, number?][]> = {
+  Updates: [],
   App: [
     ["zoom", "Interface zoom (%)", 75, 150],
     ["persistentSearch", "Keep search when changing views"],
@@ -145,7 +146,8 @@ const Themes = observer(function Themes() {
   );
 });
 export const PreferencesView = observer(function PreferencesView() {
-  const [section, choose] = useState("App");
+  const section = d.prefsSection;
+  const choose = (key: string) => d.setPrefsSection(key);
   const p = d.prefs;
   return (
     <div className="page">
@@ -222,10 +224,21 @@ export const PreferencesView = observer(function PreferencesView() {
                 </select>
               </div>
               <p>Ctrl/⌘ K opens commands. F5 refreshes the current scope.</p>
-              <h3>Software updates</h3>
+              <p>
+                <button className="link" onClick={() => choose("Updates")}>
+                  About &amp; updates · v{store.appVersion || store.updateInfo?.current_version || "—"}
+                </button>
+              </p>
+            </>
+          )}
+          {section === "Updates" && (
+            <>
+              <p>
+                Current version: <strong>v{store.appVersion || store.updateInfo?.current_version || "—"}</strong>
+              </p>
               <div className="tools">
                 <button
-                  className="btn"
+                  className="btn btn-primary"
                   disabled={store.updateState === "checking" || store.updateState === "installing"}
                   onClick={() => void store.checkForUpdates()}
                 >
@@ -242,10 +255,9 @@ export const PreferencesView = observer(function PreferencesView() {
                     Restart now
                   </button>
                 )}
-                <span>
-                  Current version:{" "}
-                  {store.updateInfo?.current_version ?? "—"}
-                </span>
+                {store.updateState === "available" && store.updateInfo?.version && (
+                  <span>Update v{store.updateInfo.version} ready</span>
+                )}
               </div>
               {store.updateState === "current" && <p>You are running the latest version.</p>}
               {store.updateState === "available" && store.updateInfo?.version && (
@@ -257,6 +269,10 @@ export const PreferencesView = observer(function PreferencesView() {
               )}
               {store.updateState === "installed" && <p>Update installed. Restart the app to finish applying it.</p>}
               {store.updateError && <p className="error-text">{store.updateError}</p>}
+              <p className="subtle">
+                Updates are checked once on startup from GitHub Releases and are signature-verified before
+                install. On Windows the installer may close the app; finish or save open dock drafts first.
+              </p>
             </>
           )}
           {section === "Proxy" && (

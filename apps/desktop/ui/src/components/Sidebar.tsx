@@ -113,9 +113,38 @@ export const Sidebar = observer(function Sidebar() {
       <aside className={"navigator " + (d.navOpen ? "expanded" : "collapsed")}>
         <nav aria-label="Cluster navigation">
           {item("catalog")}
+          {(() => {
+            const pinned = d.prefs.starred.filter((name) => s.contexts.some((c) => c.name === name));
+            return pinned.length > 0 ? (
+              <>
+                <h4>Pinned contexts</h4>
+                {pinned.map((name) => (
+                  <div
+                    className={"navline context-shortcut " + (name === s.selectedContext ? "current " : "")}
+                    key={name}
+                  >
+                    <button
+                      title={`Open context ${name}`}
+                      onClick={() => {
+                        s.openContext(name);
+                        if (window.matchMedia("(max-width: 850px)").matches)
+                          runInAction(() => {
+                            d.navOpen = false;
+                          });
+                      }}
+                    >
+                      <Cloud />
+                      <span>{name}</span>
+                      {name === s.selectedContext && <i className={"lamp " + s.connection} />}
+                    </button>
+                  </div>
+                ))}
+              </>
+            ) : null;
+          })()}
           {d.prefs.favorites.length > 0 && (
             <>
-              <h4>Favorites</h4>
+              <h4>Favorite views</h4>
               {d.prefs.favorites.map((id) => item(id))}
             </>
           )}

@@ -168,11 +168,42 @@ export const TopBar = observer(function TopBar() {
             .join(" · ")}
         >
           <i className={"lamp " + s.connection} />
-          <select aria-label="Context" value={context} onChange={(e) => s.selectContext(e.target.value)}>
+          <select aria-label="Context" value={context} onChange={(e) => s.openContext(e.target.value)}>
             {!context && <option value="">No context</option>}
-            {s.contexts.map((c) => (
-              <option key={c.name}>{c.name}</option>
-            ))}
+            {(() => {
+              const pinned = d.prefs.starred.filter((n) => s.contexts.some((c) => c.name === n));
+              const recent = d.prefs.recent.filter(
+                (n) => n !== s.selectedContext && !pinned.includes(n) && s.contexts.some((c) => c.name === n),
+              );
+              const others = s.contexts
+                .map((c) => c.name)
+                .filter((n) => !pinned.includes(n) && !recent.includes(n));
+              return (
+                <>
+                  {pinned.length > 0 && (
+                    <optgroup label="Pinned contexts">
+                      {pinned.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {recent.length > 0 && (
+                    <optgroup label="Recent">
+                      {recent.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </optgroup>
+                  )}
+                  {others.length > 0 && (
+                    <optgroup label={pinned.length || recent.length ? "All contexts" : "Contexts"}>
+                      {others.map((n) => (
+                        <option key={n}>{n}</option>
+                      ))}
+                    </optgroup>
+                  )}
+                </>
+              );
+            })()}
           </select>
           <ChevronsUpDown />
         </label>
@@ -212,6 +243,18 @@ export const TopBar = observer(function TopBar() {
         <button className="wide" title="Toggle light / dark" onClick={d.themeToggle}>
           {d.light ? <Moon /> : <Sun />}
         </button>
+        {s.updateState === "available" && s.updateInfo?.version && (
+          <button
+            className="btn btn-small update-chip"
+            title={`Update ${s.updateInfo.version} is available`}
+            onClick={() => {
+              d.setPrefsSection("Updates");
+              go("preferences");
+            }}
+          >
+            Update {s.updateInfo.version}
+          </button>
+        )}
         <button
           className="bell"
           title="Notifications"
@@ -347,6 +390,24 @@ export const StatusBar = observer(function StatusBar() {
       {s.resource && <span>{s.resource.items.length} items</span>}
       <button onClick={toggleLive}>{s.autoRefresh ? d.watch || "Auto · 5s" : "Paused"}</button>
       <button onClick={() => go("approvals")}>Bridge · {s.bridgeLabel}</button>
+      <button
+        title="Software updates"
+        onClick={() => {
+          d.setPrefsSection("Updates");
+          s.setView("preferences");
+          if (
+            s.updateState !== "available" &&
+            s.updateState !== "installed" &&
+            s.updateState !== "installing" &&
+            s.updateState !== "checking"
+          )
+            void s.checkForUpdates();
+        }}
+      >
+        {s.updateState === "available" && s.updateInfo?.version
+          ? `Update v${s.updateInfo.version}`
+          : `v${s.appVersion || s.updateInfo?.current_version || "…"} · Check updates`}
+      </button>
       <button title="Open terminal" onClick={terminal}>
         <SquareTerminal />
       </button>
@@ -381,11 +442,23 @@ const Palette = observer(function Palette() {
     ["All namespaces", () => scope("")],
     ["Pin / remove current view in hotbar", () => d.toggle("hotbar", s.view)],
     ["Toggle favorite", () => d.toggle("favorites", s.view)],
+    [
+      "Check for updates",
+      () => {
+        d.setPrefsSection("Updates");
+        go("preferences");
+        void s.checkForUpdates();
+      },
+    ],
   ];
   const entries = [
     ...routes.map((id) => ({ title: label(id), group: "View", run: () => go(id) })),
     ...actions.map(([title, run]) => ({ title, group: "Command", run })),
-    ...s.contexts.map((c) => ({ title: c.name, group: "Context", run: () => s.selectContext(c.name) })),
+    ...s.contexts.map((c) => ({
+      title: c.name,
+      group: d.prefs.starred.includes(c.name) ? "Pinned context" : "Context",
+      run: () => s.openContext(c.name),
+    })),
     ...d.namespaces.map((n) => ({ title: n, group: "Namespace", run: () => scope(n) })),
     ...s.extensions
       .filter((e) => e.enabled && e.has_ui)
