@@ -47,7 +47,7 @@ Prerequisites: Rust 1.92+, Node 24 + pnpm, Linux WebKitGTK 4.1 / GTK 3 developme
 ```sh
 # 1. Frontend assets -> ui/dist (embedded by Tauri)
 cd apps/desktop/ui
-pnpm install --ignore-workspace
+pnpm install --frozen-lockfile
 pnpm build
 
 # 2. Tauri shell

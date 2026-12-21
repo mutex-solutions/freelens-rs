@@ -44,6 +44,6 @@ Extensions render only in `sandbox="allow-scripts"` frames with opaque origins a
 
 ## Development checks
 
-From this package, run `pnpm install --ignore-workspace`, then `pnpm build` for strict TypeScript and Vite. `pnpm dev` or `pnpm preview` in an ordinary browser shows a labeled **DEMO** session. The simulator uses synthetic records and stores demo preferences locally. Its terminal echoes input without executing it. It does not model all API errors, command effects or streaming lifetimes. Do not enter real credentials.
+From this package, run `pnpm install --frozen-lockfile`, then `pnpm build` for strict TypeScript and Vite. `pnpm dev` or `pnpm preview` in an ordinary browser shows a labeled **DEMO** session. The simulator uses synthetic records and stores demo preferences locally. Its terminal echoes input without executing it. It does not model all API errors, command effects or streaming lifetimes. Do not enter real credentials.
 
 Smoke path: overview → Pods → inspect YAML and logs → move logs into dock → open a template and preview its diff → Deployments → Scale → review a **demo** plan → confirm an audit entry → open the demo extension and request contexts → toggle variant and reload. Verify a narrow viewport, an unavailable metrics source and a context change with dock tabs open. Native integration requires a separate Tauri-hosted run with a test cluster.
