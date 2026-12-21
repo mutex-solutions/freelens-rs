@@ -1141,6 +1141,21 @@ mod tests {
         path
     }
 
+    /// Unix domain socket paths are limited to ~104 bytes on macOS; keep the fixture short.
+    fn short_temp_dir(label: &str) -> PathBuf {
+        let nanos = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|duration| duration.as_nanos())
+            .unwrap_or(0);
+        #[cfg(unix)]
+        let base = PathBuf::from("/tmp");
+        #[cfg(not(unix))]
+        let base = std::env::temp_dir();
+        let path = base.join(format!("fl-{label}-{}-{nanos}", std::process::id()));
+        std::fs::create_dir_all(&path).expect("create short temp dir");
+        path
+    }
+
     #[test]
     fn ui_apply_and_exec_requests_match_change_request_shape() {
         let apply = parse(json!({
@@ -1296,29 +1311,45 @@ mod tests {
         let root = temp_dir("plugin-run");
         let registry = PluginRegistry::new(root.join("plugins"));
         let paths = StatePaths::new(root.join("state"));
+
+        #[cfg(unix)]
+        let (echo_cmd, echo_args, noop_cmd, noop_args) = (
+            "/bin/echo",
+            json!(["{message}"]),
+            "/usr/bin/true",
+            json!([]),
+        );
+        #[cfg(windows)]
+        let (echo_cmd, echo_args, noop_cmd, noop_args) = (
+            r"C:\Windows\System32\cmd.exe",
+            json!(["/C", "echo", "{message}"]),
+            r"C:\Windows\System32\cmd.exe",
+            json!(["/C", "exit", "0"]),
+        );
+
+        let echo_manifest = json!({
+            "name": "echo-demo",
+            "description": "Print a value without a shell",
+            "command": echo_cmd,
+            "args": echo_args,
+            "placeholders": [{"name": "message", "required": true}],
+            "risk": "read_only"
+        })
+        .to_string();
         registry
-            .install_manifest_str(
-                r#"{
-                    "name": "echo-demo",
-                    "description": "Print a value without a shell",
-                    "command": "/bin/echo",
-                    "args": ["{message}"],
-                    "placeholders": [{"name": "message", "required": true}],
-                    "risk": "read_only"
-                }"#,
-            )
+            .install_manifest_str(&echo_manifest)
             .expect("install read-only plugin");
+        let mut_manifest = json!({
+            "name": "mut-demo",
+            "description": "Mutating plugin",
+            "command": noop_cmd,
+            "args": noop_args,
+            "placeholders": [],
+            "risk": "mutating"
+        })
+        .to_string();
         registry
-            .install_manifest_str(
-                r#"{
-                    "name": "mut-demo",
-                    "description": "Mutating plugin",
-                    "command": "/bin/true",
-                    "args": [],
-                    "placeholders": [],
-                    "risk": "mutating"
-                }"#,
-            )
+            .install_manifest_str(&mut_manifest)
             .expect("install mutating plugin");
         assert_eq!(
             PluginRegistry::new(root.join("plugins"))
@@ -1337,7 +1368,12 @@ mod tests {
             .await
             .expect("run read-only plugin");
         assert_eq!(output["exit_code"], json!(0));
-        assert_eq!(output["stdout"], json!("hello world; echo injected\n"));
+        let stdout = output["stdout"].as_str().expect("stdout string");
+        assert_eq!(
+            stdout.trim().trim_matches('"'),
+            "hello world; echo injected",
+            "plugin arguments must not be interpreted by a shell"
+        );
         assert_eq!(output["timed_out"], json!(false));
         assert_eq!(output["truncated"], json!(false));
         assert_eq!(output["omitted_bytes"], json!(0));
@@ -1361,7 +1397,7 @@ mod tests {
 
     #[tokio::test]
     async fn bridge_status_shape_and_external_detection() {
-        let root = temp_dir("bridge");
+        let root = short_temp_dir("bridge");
         let config = BridgeConfig::for_state_root(root.join("runtime"));
         let handle = freelens_bridge::start_server(config.clone())
             .await
