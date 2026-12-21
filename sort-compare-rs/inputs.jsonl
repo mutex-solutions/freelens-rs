@@ -1,0 +1,25 @@
+{"fn":"sortBySemverVersion","args":[[]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.0.0"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.10.0"},{"version":"1.2.0"},{"version":"2.0.0"},{"version":"1.2.10"},{"version":"1.2.2"},{"version":"0.9.9"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.2.3"},{"version":"1.2.3"},{"version":"v1.2.3"},{"version":" 1.2.3 "}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.2.3-alpha"},{"version":"1.2.3-beta"},{"version":"1.2.3"},{"version":"1.2.3+build.5"},{"version":"1.2.3-rc.1+build.2"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"01.02.03"},{"version":"1.2.3"},{"version":"1.02.3"},{"version":"01.2.03"},{"version":"1.2.03"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.2"},{"version":"1"},{"version":"1.2.3.4"},{"version":"version 1.2.5 foo"},{"version":"v2.0"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.2.3","name":"a","extra":{"k":1}},{"version":"1.10.0","name":"b"},{"version":"0.1.0","name":"c","extra":[1,2]}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"abc"},{"version":"1.0.0"},{"version":"zzz"},{"version":"2.0.0"},{"version":"latest"},{"version":"0.5.0"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"name10"},{"version":"name2"},{"version":"name1"},{"version":"Name5"},{"version":"name01"},{"version":"NAME1"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"file2.txt"},{"version":"file10.txt"},{"version":"file02.txt"},{"version":"item-2"},{"version":"item-10"},{"version":"item2"},{"version":"item10"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"a"},{"version":"B"},{"version":"b"},{"version":"A"},{"version":""},{"version":" "},{"version":"-"},{"version":"_"},{"version":"["},{"version":"`"},{"version":"{"},{"version":"~"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"a01b"},{"version":"a1b"},{"version":"a001b"},{"version":"a2"},{"version":"a10"},{"version":"a1.5"},{"version":"a1.10"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"é"},{"version":"e"},{"version":"É"},{"version":"è"},{"version":"ê"},{"version":"z"},{"version":"ä"},{"version":"a"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"ß"},{"version":"ss"},{"version":"İ"},{"version":"ı"},{"version":"i"},{"version":"I"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"e\u0301"},{"version":"é"},{"version":"ø"},{"version":"o"},{"version":"œ"},{"version":"oe"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"中"},{"version":"あ"},{"version":"😀"},{"version":"Z"},{"version":"a"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"a12345678901234567"},{"version":"a1234567890123456"},{"version":"a9007199254740991"},{"version":"a9007199254740992"},{"version":"1.0.0"},{"version":"00000000000000001"},{"version":"0000000000000001"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"-1.2.3"},{"version":"+1.2.3"},{"version":"=1.2.3"},{"version":"v=1.2.3"},{"version":"1.2.3\n"},{"version":"1.2.3."},{"version":".1.2.3"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"9999999999999999.1.1"},{"version":"9007199254740991.9999999999999999.1"},{"version":"1.9999999999999999.1"},{"version":"1.2.9999999999999999"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"invalid"},{"version":"also-invalid"},{"version":"3.0.0"},{"version":"not-a-version"},{"version":"2.1.0"},{"version":"banana"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"item01"},{"version":"item1"},{"version":"item001"},{"version":"item0001"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"1.0.0-rc.1"},{"version":"1.0.0-rc.2"},{"version":"1.0.0-alpha"},{"version":"1.0.0"},{"version":"2.0.0-alpha"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"a1"},{"version":"a01"},{"version":"a001"},{"version":"a2"},{"version":"a02"},{"version":"a2a"},{"version":"a10a"}]]}
+{"fn":"sortBySemverVersion","args":[[{"version":"x y"},{"version":"xy"},{"version":"x-y"},{"version":"x_y"},{"version":"x.y"},{"version":"x/y"}]]}

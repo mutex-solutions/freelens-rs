@@ -1,0 +1,821 @@
+{"fn": "compileRoutePath", "args": [""]}
+{"fn": "compileRoutePath", "args": ["", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/"]}
+{"fn": "compileRoutePath", "args": ["/", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id"]}
+{"fn": "compileRoutePath", "args": ["/user/:id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?"]}
+{"fn": "compileRoutePath", "args": ["/user/:id?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id+"]}
+{"fn": "compileRoutePath", "args": ["/user/:id+", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id*"]}
+{"fn": "compileRoutePath", "args": ["/user/:id*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)"]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)?"]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)+"]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)+", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)*"]}
+{"fn": "compileRoutePath", "args": ["/user/:id(\\d+)*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:foo?/:bar?"]}
+{"fn": "compileRoutePath", "args": ["/:foo?/:bar?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar?baz"]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar?baz", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?"]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext(\\w+)"]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext(\\w+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:publisher(@[A-Za-z0-9_]+)?/:name"]}
+{"fn": "compileRoutePath", "args": ["/:publisher(@[A-Za-z0-9_]+)?/:name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/files/*"]}
+{"fn": "compileRoutePath", "args": ["/files/*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/files/*.json"]}
+{"fn": "compileRoutePath", "args": ["/files/*.json", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/*"]}
+{"fn": "compileRoutePath", "args": ["/*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["**"]}
+{"fn": "compileRoutePath", "args": ["**", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["*"]}
+{"fn": "compileRoutePath", "args": ["*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/a(bcd)"]}
+{"fn": "compileRoutePath", "args": ["/a(bcd)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/(\\d+)"]}
+{"fn": "compileRoutePath", "args": ["/(\\d+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(foo)"]}
+{"fn": "compileRoutePath", "args": ["(foo)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id?foo"]}
+{"fn": "compileRoutePath", "args": ["/:id?foo", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id?/bar"]}
+{"fn": "compileRoutePath", "args": ["/:id?/bar", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id??"]}
+{"fn": "compileRoutePath", "args": ["/:id??", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id++"]}
+{"fn": "compileRoutePath", "args": ["/:id++", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id**"]}
+{"fn": "compileRoutePath", "args": ["/:id**", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id+?"]}
+{"fn": "compileRoutePath", "args": ["/:id+?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:id*?"]}
+{"fn": "compileRoutePath", "args": ["/:id*?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar+"]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar+", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*"]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:a.:b?"]}
+{"fn": "compileRoutePath", "args": ["/:a.:b?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:a.:b"]}
+{"fn": "compileRoutePath", "args": ["/:a.:b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:a-:b"]}
+{"fn": "compileRoutePath", "args": ["/:a-:b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:b:c"]}
+{"fn": "compileRoutePath", "args": ["a:b:c", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a=b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a=b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a!b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a!b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a:b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a:b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a$b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a$b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\/b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\/b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d{2,4})"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d{2,4})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a|b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a|b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\\.)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\\.)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z]+)"]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z]+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{b})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{b})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(^a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(^a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a$)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a$)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/route(\\d+)"]}
+{"fn": "compileRoutePath", "args": ["/route(\\d+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/route(\\d+)?"]}
+{"fn": "compileRoutePath", "args": ["/route(\\d+)?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/route(.)"]}
+{"fn": "compileRoutePath", "args": ["/route(.)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/x/:id(foo)bar"]}
+{"fn": "compileRoutePath", "args": ["/x/:id(foo)bar", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/x/:id(foo)?bar"]}
+{"fn": "compileRoutePath", "args": ["/x/:id(foo)?bar", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\?a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\?a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\+a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\+a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\*a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\*a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\(a\\))"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\(a\\))", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\)b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\)b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["\\:id"]}
+{"fn": "compileRoutePath", "args": ["\\:id", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\:id", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\*"]}
+{"fn": "compileRoutePath", "args": ["\\*", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\*", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\."]}
+{"fn": "compileRoutePath", "args": ["\\.", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\.", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\a"]}
+{"fn": "compileRoutePath", "args": ["\\a", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\a", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\\\"]}
+{"fn": "compileRoutePath", "args": ["\\\\", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\\\", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\"]}
+{"fn": "compileRoutePath", "args": ["\\", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\\\n"]}
+{"fn": "compileRoutePath", "args": ["\\\n", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\\\n", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["/\\😀/:x"]}
+{"fn": "compileRoutePath", "args": ["/\\😀/:x", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/\\😀/:x", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["😀/:x"]}
+{"fn": "compileRoutePath", "args": ["😀/:x", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["😀/:x", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["a.b+c*d?e^f$g{h}i(j)k[l]m|n"]}
+{"fn": "compileRoutePath", "args": ["a.b+c*d?e^f$g{h}i(j)k[l]m|n", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["a.b+c*d?e^f$g{h}i(j)k[l]m|n", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["a/b\\c"]}
+{"fn": "compileRoutePath", "args": ["a/b\\c", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["a/b\\c", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\n"]}
+{"fn": "compileRoutePath", "args": ["\n", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\n", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\r"]}
+{"fn": "compileRoutePath", "args": ["\r", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\r", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\t"]}
+{"fn": "compileRoutePath", "args": ["\t", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\t", {"end": false}]}
+{"fn": "compileRoutePath", "args": [" "]}
+{"fn": "compileRoutePath", "args": [" ", {"strict": true}]}
+{"fn": "compileRoutePath", "args": [" ", {"end": false}]}
+{"fn": "compileRoutePath", "args": [" "]}
+{"fn": "compileRoutePath", "args": [" ", {"strict": true}]}
+{"fn": "compileRoutePath", "args": [" ", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["\u0000"]}
+{"fn": "compileRoutePath", "args": ["\u0000", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["\u0000", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["  padded  "]}
+{"fn": "compileRoutePath", "args": ["  padded  ", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["  padded  ", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["日本語/テスト/:名前?"]}
+{"fn": "compileRoutePath", "args": ["日本語/テスト/:名前?", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["日本語/テスト/:名前?", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["é"]}
+{"fn": "compileRoutePath", "args": ["é", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["é", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["a/b/c/"]}
+{"fn": "compileRoutePath", "args": ["a/b/c/", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["a/b/c/", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "\\."}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "\\.", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "\\."}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "+"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "+", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "+"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "?"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "?", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "?"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "="}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "=", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "="}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "^"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "^", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "^"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "!"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "!", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "!"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "$"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "$", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "$"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "{"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "{", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "{"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "}"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "}", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "}"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "("}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "(", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "("}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": ")"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": ")", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": ")"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "["}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "[", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "["}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "]"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "]", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "]"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": ""}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": ""}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "abc"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "abc", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "abc"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "\t"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "\t", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "\t"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "a\\b"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "a\\b", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "a\\b"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["/:a/:b?", {"delimiter": "  "}]}
+{"fn": "compileRoutePath", "args": ["/foo/:bar*", {"delimiter": "  ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/foo.:ext?", {"delimiter": "  "}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", null]}
+{"fn": "compileRoutePath", "args": ["", null]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {}]}
+{"fn": "compileRoutePath", "args": ["", {}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", true]}
+{"fn": "compileRoutePath", "args": ["", true]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", false]}
+{"fn": "compileRoutePath", "args": ["", false]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", 0]}
+{"fn": "compileRoutePath", "args": ["", 0]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", 1]}
+{"fn": "compileRoutePath", "args": ["", 1]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", -0.0]}
+{"fn": "compileRoutePath", "args": ["", -0.0]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", ""]}
+{"fn": "compileRoutePath", "args": ["", ""]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", "abc"]}
+{"fn": "compileRoutePath", "args": ["", "abc"]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", []]}
+{"fn": "compileRoutePath", "args": ["", []]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", ["x", 1]]}
+{"fn": "compileRoutePath", "args": ["", ["x", 1]]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"a": 1}]}
+{"fn": "compileRoutePath", "args": ["", {"a": 1}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": false}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": 1}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": 1}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": 0}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": 0}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": ""}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": ""}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": "x"}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": "x"}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"strict": null}]}
+{"fn": "compileRoutePath", "args": ["", {"strict": null}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"sensitive": true}]}
+{"fn": "compileRoutePath", "args": ["", {"sensitive": true}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"sensitive": false}]}
+{"fn": "compileRoutePath", "args": ["", {"sensitive": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"sensitive": 0}]}
+{"fn": "compileRoutePath", "args": ["", {"sensitive": 0}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"sensitive": "yes"}]}
+{"fn": "compileRoutePath", "args": ["", {"sensitive": "yes"}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"sensitive": []}]}
+{"fn": "compileRoutePath", "args": ["", {"sensitive": []}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": true}]}
+{"fn": "compileRoutePath", "args": ["", {"end": true}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["", {"end": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": 0}]}
+{"fn": "compileRoutePath", "args": ["", {"end": 0}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": 1}]}
+{"fn": "compileRoutePath", "args": ["", {"end": 1}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": null}]}
+{"fn": "compileRoutePath", "args": ["", {"end": null}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": "false"}]}
+{"fn": "compileRoutePath", "args": ["", {"end": "false"}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": ""}]}
+{"fn": "compileRoutePath", "args": ["", {"end": ""}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"end": false, "strict": true, "sensitive": true, "delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["", {"end": false, "strict": true, "sensitive": true, "delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": ""}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": ""}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": null}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": null}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": 0}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": 0}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": false}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": false}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": 5}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": 5}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": true}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": true}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": []}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": []}]}
+{"fn": "compileRoutePath", "args": ["/user/:id?/:name+", {"delimiter": {}}]}
+{"fn": "compileRoutePath", "args": ["", {"delimiter": {}}]}
+{"fn": "compileRoutePath", "args": ["/user/:id", []]}
+{"fn": "compileRoutePath", "args": ["/user/:id", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/user/:id", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/user/:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/a/:b?/:c*", []]}
+{"fn": "compileRoutePath", "args": ["/a/:b?/:c*", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/a/:b?/:c*", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/a/:b?/:c*", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d+)", []]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d+)", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d+)", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d+)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/literal", []]}
+{"fn": "compileRoutePath", "args": ["/literal", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/literal", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/literal", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/*", []]}
+{"fn": "compileRoutePath", "args": ["/*", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/*", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/*", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/:a.:b", []]}
+{"fn": "compileRoutePath", "args": ["/:a.:b", ["keep", 1, null]]}
+{"fn": "compileRoutePath", "args": ["/:a.:b", {"strict": true}]}
+{"fn": "compileRoutePath", "args": ["/:a.:b", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["/x/:id([abc)"]}
+{"fn": "compileRoutePath", "args": ["/x/:id(*a)"]}
+{"fn": "compileRoutePath", "args": ["/x/:id(a**)"]}
+{"fn": "compileRoutePath", "args": [":id"]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?"]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+"]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id*"]}
+{"fn": "compileRoutePath", "args": [":id*", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id*", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id"]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a.:id"]}
+{"fn": "compileRoutePath", "args": ["a.:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["a.:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["a.:id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":a.:b"]}
+{"fn": "compileRoutePath", "args": [":a.:b", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":a.:b", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":a.:b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":a-:b"]}
+{"fn": "compileRoutePath", "args": [":a-:b", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":a-:b", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":a-:b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["foo:id?bar"]}
+{"fn": "compileRoutePath", "args": ["foo:id?bar", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["foo:id?bar", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["foo:id?bar", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(:id)"]}
+{"fn": "compileRoutePath", "args": ["(:id)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["(:id)", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["(:id)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)"]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(foo)"]}
+{"fn": "compileRoutePath", "args": [":id(foo)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(foo)", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(foo)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:b"]}
+{"fn": "compileRoutePath", "args": ["a:b", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["a:b", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["a:b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id"]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id:x"]}
+{"fn": "compileRoutePath", "args": ["a:id:x", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["a:id:x", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["a:id:x", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id-:name"]}
+{"fn": "compileRoutePath", "args": [":id-:name", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id-:name", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id-:name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["::id"]}
+{"fn": "compileRoutePath", "args": ["::id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["::id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["::id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id:"]}
+{"fn": "compileRoutePath", "args": [":id:", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id:", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id:", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id::name"]}
+{"fn": "compileRoutePath", "args": [":id::name", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id::name", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id::name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["_:id"]}
+{"fn": "compileRoutePath", "args": ["_:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["_:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["_:id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":_id"]}
+{"fn": "compileRoutePath", "args": [":_id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":_id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":_id", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":1"]}
+{"fn": "compileRoutePath", "args": [":1", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":1", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":1", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id2"]}
+{"fn": "compileRoutePath", "args": [":id2", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id2", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id2", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id-name"]}
+{"fn": "compileRoutePath", "args": [":id-name", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id-name", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id-name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id@name"]}
+{"fn": "compileRoutePath", "args": [":id@name", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id@name", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id@name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id/a"]}
+{"fn": "compileRoutePath", "args": [":id/a", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id/a", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id/a", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id.a"]}
+{"fn": "compileRoutePath", "args": [":id.a", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id.a", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id.a", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(a)b"]}
+{"fn": "compileRoutePath", "args": [":id(a)b", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(a)b", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(a)b", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)?"]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)+"]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)+", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)+", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)+", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)*"]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)*", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)*", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(\\d+)*", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id.:name?"]}
+{"fn": "compileRoutePath", "args": [":id.:name?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id.:name?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id.:name?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id.:name"]}
+{"fn": "compileRoutePath", "args": [":id.:name", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id.:name", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id.:name", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id(a\\/b)"]}
+{"fn": "compileRoutePath", "args": [":id(a\\/b)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id(a\\/b)", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id(a\\/b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "."}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": ".", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "/"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "/", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "a"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "em"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "em", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "z-a"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "z-a", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "a-z"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "a-z", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "-"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "-", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "ab"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "ab", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "😀"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "😀", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "line1\nline2"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "line1\nline2", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\r"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\r", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": " "}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": " ", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\\"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\\", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\\d"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "\\d", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": ":"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": ":", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "|"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "|", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": [":id", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["a:id", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["b:id", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": [":id?", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": [":id+", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["ab:id", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "*"}]}
+{"fn": "compileRoutePath", "args": ["(\\d+)", {"delimiter": "*", "strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x()"]}
+{"fn": "compileRoutePath", "args": ["/:x()", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x()?"]}
+{"fn": "compileRoutePath", "args": ["/:x()?", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/()"]}
+{"fn": "compileRoutePath", "args": ["/()", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/x/:id(a)(b)"]}
+{"fn": "compileRoutePath", "args": ["/x/:id(a)(b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a\nb)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a\nb)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\😀)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\😀)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\😀b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\😀b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\n)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\n)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\\a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\\\a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\\\)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a\\\\)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z\\]])"]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z\\]])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z\\)])"]}
+{"fn": "compileRoutePath", "args": ["/:x([a-z\\)])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(?a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(?a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(+a)"]}
+{"fn": "compileRoutePath", "args": ["/:x(+a)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a?b)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a?b)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,3})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,3})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,1})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2,1})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{1}?)"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{1}?)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2}{3})"]}
+{"fn": "compileRoutePath", "args": ["/:x(a{2}{3})", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(^)"]}
+{"fn": "compileRoutePath", "args": ["/:x(^)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x($)"]}
+{"fn": "compileRoutePath", "args": ["/:x($)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d{2,4}?)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\d{2,4}?)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([\\d-a])"]}
+{"fn": "compileRoutePath", "args": ["/:x([\\d-a])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([z-a])"]}
+{"fn": "compileRoutePath", "args": ["/:x([z-a])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([])"]}
+{"fn": "compileRoutePath", "args": ["/:x([])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x([^])"]}
+{"fn": "compileRoutePath", "args": ["/:x([^])", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x(\\1)"]}
+{"fn": "compileRoutePath", "args": ["/:x(\\1)", {"strict": true, "end": false}]}
+{"fn": "compileRoutePath", "args": ["/:x((?:a))"]}
+{"fn": "compileRoutePath", "args": ["/:x((?:a))", {"strict": true, "end": false}]}

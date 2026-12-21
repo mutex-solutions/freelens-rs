@@ -1,0 +1,1745 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+import { makeAutoObservable, runInAction } from "mobx";
+import { listen } from "@tauri-apps/api/event";
+import { desk } from "./workspace";
+import * as api from "./api";
+import { errorMessage } from "./api";
+import type {
+  ActionExecution,
+  ActionPlan,
+  AuditEvent,
+  BridgeEvent,
+  BridgeStatus,
+  ClusterIdentity,
+  ClusterOverviewResult,
+  ContextInfo,
+  CostEstimate,
+  Diagnosis,
+  EventsResult,
+  GatewayStatus,
+  GitOpsStatus,
+  HelmReleasesResult,
+  InstalledExtension,
+  PlanApproval,
+  PluginManifest,
+  PluginRunResult,
+  ResourceDetailResult,
+  ResourceDescriptor,
+  ResourceListResult,
+  ResourceSummary,
+  SecuritySummary,
+} from "./api";
+import { asRecord, helmField } from "./format";
+import { DIAGNOSABLE_KINDS, descriptorQuery, isResourceView, type ViewId } from "./views";
+
+export type ConnectionState = "idle" | "connecting" | "connected" | "error";
+
+export type DetailTab = "overview" | "metrics" | "yaml" | "json" | "events" | "logs" | "diagnose";
+
+export type ActionKind =
+  | "delete"
+  | "scale"
+  | "restart"
+  | "cordon"
+  | "uncordon"
+  | "drain"
+  | "debug"
+  | "exec"
+  | "helm-install"
+  | "helm-upgrade"
+  | "helm-rollback"
+  | "helm-uninstall";
+
+export type HelmActionOperation = "install" | "upgrade" | "rollback" | "uninstall";
+
+export interface ActionDialogState {
+  kind: ActionKind;
+  title: string;
+  /** Plural resource query sent to the core (e.g. "deployments"); "helm" for Helm actions. */
+  resourceKind: string;
+  /** Display label for the resource kind (e.g. "Deployment"). */
+  resourceLabel: string;
+  targetName: string;
+  namespace?: string | null;
+  replicas?: number | null;
+  podContainers?: string[];
+  release?: Record<string, unknown> | null;
+  defaultNamespace?: string | null;
+  defaultRevision?: number | null;
+}
+
+export type ApprovalStage = "review" | "approving" | "executing" | "denying" | "done" | "error";
+
+export interface ToastMessage {
+  id: number;
+  kind: "info" | "success" | "error";
+  text: string;
+}
+
+export interface BrokerActivity {
+  id: number;
+  ts: string;
+  extension: string;
+  method: string;
+  ok: boolean;
+  duration_ms: number;
+  error?: string;
+}
+
+function extractContainerNames(object: unknown): string[] {
+  const spec = asRecord(asRecord(object).spec);
+  const names: string[] = [];
+  for (const key of ["containers", "initContainers"]) {
+    const list = spec[key];
+    if (Array.isArray(list)) {
+      for (const entry of list) {
+        const name = asRecord(entry).name;
+        if (typeof name === "string" && name !== "" && !names.includes(name)) names.push(name);
+      }
+    }
+  }
+  return names;
+}
+
+function parseDesiredReplicas(ready: string | null | undefined): number | null {
+  if (!ready) return null;
+  const parts = ready.split("/");
+  const desired = Number(parts[parts.length - 1]);
+  return Number.isInteger(desired) && desired >= 0 ? desired : null;
+}
+
+function sameAuditEvent(a: AuditEvent, b: AuditEvent): boolean {
+  return (
+    a.ts === b.ts &&
+    a.event === b.event &&
+    (a.plan_id ?? "") === (b.plan_id ?? "") &&
+    (a.approval_id ?? "") === (b.approval_id ?? "") &&
+    (a.outcome ?? "") === (b.outcome ?? "")
+  );
+}
+
+export class AppStore {
+  // ---- connection / scope -------------------------------------------------
+  contexts: ContextInfo[] = [];
+  selectedContext = "";
+  namespace = "";
+  allNamespaces = true;
+  connection: ConnectionState = "idle";
+  identity: ClusterIdentity | null = null;
+
+  // ---- updates -------------------------------------------------------------
+  updateState: "idle" | "checking" | "available" | "current" | "installing" | "installed" | "error" = "idle";
+  updateInfo: api.UpdateInfo | null = null;
+  updateError: string | null = null;
+
+  // ---- bridge daemon / background refresh ----------------------------------
+  bridgeStatus: BridgeStatus | null = null;
+  autoRefresh = false;
+  lastBridgeEvent: BridgeEvent | null = null;
+  bridgeEventCount = 0;
+
+  // ---- navigation ----------------------------------------------------------
+  view: ViewId = "overview";
+  search = "";
+  eventsWarningOnly = false;
+
+  // ---- data ----------------------------------------------------------------
+  overview: ClusterOverviewResult | null = null;
+  overviewLoading = false;
+  overviewError: string | null = null;
+
+  resource: ResourceListResult | null = null;
+  resourceLoading = false;
+  resourceError: string | null = null;
+
+  eventsResult: EventsResult | null = null;
+  helmResult: HelmReleasesResult | null = null;
+
+  resourceKinds: ResourceDescriptor[] = [];
+  resourceKindsLoading = false;
+  resourceKindsError: string | null = null;
+  allKindsQuery = "";
+
+  // ---- insights ------------------------------------------------------------
+  gitopsStatus: GitOpsStatus | null = null;
+  gitopsLoading = false;
+  gitopsError: string | null = null;
+
+  gatewayStatus: GatewayStatus | null = null;
+  gatewayLoading = false;
+  gatewayError: string | null = null;
+
+  securitySummary: SecuritySummary | null = null;
+  securityLoading = false;
+  securityError: string | null = null;
+
+  costEstimate: CostEstimate | null = null;
+  costLoading = false;
+  costError: string | null = null;
+  costNamespace = "";
+  costHours = "";
+  costCpuPrice = "";
+  costMemoryPrice = "";
+
+  // ---- extensions ----------------------------------------------------------
+  extensions: InstalledExtension[] = [];
+  extensionsLoading = false;
+  extensionsError: string | null = null;
+  extensionInstallPath = "";
+  extensionActionBusy: string | null = null;
+  extensionUiName: string | null = null;
+  extensionUiHtml: string | null = null;
+  extensionUiLoading = false;
+  extensionUiError: string | null = null;
+  brokerLogs: BrokerActivity[] = [];
+
+  // ---- plugins -------------------------------------------------------------
+  plugins: PluginManifest[] = [];
+  pluginsLoading = false;
+  pluginsError: string | null = null;
+  pluginRunning = false;
+  pluginError: string | null = null;
+  pluginResult: PluginRunResult | null = null;
+  pluginResultName: string | null = null;
+
+  plans: ActionPlan[] = [];
+  plansLoading = false;
+  plansError: string | null = null;
+
+  audit: AuditEvent[] = [];
+  auditLoading = false;
+  auditError: string | null = null;
+
+  // ---- detail panel --------------------------------------------------------
+  selectedSummary: ResourceSummary | null = null;
+  selectedKindQuery: string | null = null;
+  selectedRelease: Record<string, unknown> | null = null;
+  selectedPlan: ActionPlan | null = null;
+  selectedAudit: AuditEvent | null = null;
+
+  detail: ResourceDetailResult | null = null;
+  detailLoading = false;
+  detailError: string | null = null;
+  detailRefreshing = false;
+  detailTab: DetailTab = "yaml";
+
+  // ---- diagnosis -----------------------------------------------------------
+  diagnosis: Diagnosis | null = null;
+  diagnoseLoading = false;
+  diagnoseError: string | null = null;
+
+  // ---- approval modal ------------------------------------------------------
+  approvalPlan: ActionPlan | null = null;
+  approvalStage: ApprovalStage = "review";
+  approvalError: string | null = null;
+  approvalExecution: ActionExecution | null = null;
+  approvalResultPlan: ActionPlan | null = null;
+
+  // ---- action (plan creation) dialog ---------------------------------------
+  actionDialog: ActionDialogState | null = null;
+  actionCreating = false;
+  actionError: string | null = null;
+
+  // ---- toast ---------------------------------------------------------------
+  toast: ToastMessage | null = null;
+
+  // ---- non-observable internals --------------------------------------------
+  refreshSeq = 0;
+  detailSeq = 0;
+  diagSeq = 0;
+  toastSeq = 0;
+  toastTimer: ReturnType<typeof setTimeout> | null = null;
+  initStarted = false;
+  autoRefreshTimer: ReturnType<typeof setInterval> | null = null;
+  bridgeListenStarted = false;
+  brokerSeq = 0;
+  extensionUiSeq = 0;
+
+  constructor() {
+    makeAutoObservable(
+      this,
+      {
+        refreshSeq: false,
+        detailSeq: false,
+        diagSeq: false,
+        toastSeq: false,
+        toastTimer: false,
+        initStarted: false,
+        autoRefreshTimer: false,
+        bridgeListenStarted: false,
+        brokerSeq: false,
+        extensionUiSeq: false,
+      } as never,
+      { autoBind: true },
+    );
+  }
+
+  // ---- computed ------------------------------------------------------------
+
+  get pendingPlanCount(): number {
+    return this.plans.filter((p) => p.status === "pending").length;
+  }
+
+  get isPod(): boolean {
+    return (this.detail?.descriptor.kind ?? this.selectedSummary?.kind) === "Pod";
+  }
+
+  get canDiagnose(): boolean {
+    const kind = this.detail?.descriptor.kind ?? this.selectedSummary?.kind ?? "";
+    return DIAGNOSABLE_KINDS.has(kind);
+  }
+
+  get detailContainers(): string[] {
+    return extractContainerNames(this.detail?.object);
+  }
+
+  get connectionLabel(): string {
+    switch (this.connection) {
+      case "connected":
+        return this.identity ? `Connected · ${this.identity.context}` : "Connected";
+      case "connecting":
+        return "Connecting…";
+      case "error":
+        return "Disconnected";
+      default:
+        return "Idle";
+    }
+  }
+
+  get bridgeLabel(): string {
+    if (this.bridgeStatus?.running) {
+      return this.bridgeStatus.external ? "External" : "Listening";
+    }
+    return "Offline";
+  }
+
+  // ---- lifecycle -----------------------------------------------------------
+
+  async init(): Promise<void> {
+    if (this.initStarted) return;
+    this.initStarted = true;
+    await desk.init();
+    this.setAutoRefresh(desk.prefs.autoRefresh);
+    void this.initBridgeEvents();
+    void this.refreshBridgeStatus();
+    void this.loadPlans();
+    void this.loadAudit();
+    void this.checkForUpdates(true);
+    runInAction(() => {
+      this.connection = "connecting";
+      this.overviewError = null;
+    });
+    try {
+      await this.refreshContexts(false);
+    } catch (err) {
+      runInAction(() => {
+        this.connection = "error";
+        this.overviewError = errorMessage(err);
+        this.setView("catalog");
+      });
+      return;
+    }
+    if (!this.selectedContext) {
+      runInAction(() => {
+        this.connection = "error";
+        this.overviewError = "No kubeconfig contexts found. Check KUBECONFIG or ~/.kube/config.";
+        this.setView("catalog");
+      });
+      return;
+    }
+    desk.remember(this.selectedContext);
+    await this.refreshCurrentView();
+  }
+
+  // ---- bridge daemon / background refresh ---------------------------------
+
+  async refreshBridgeStatus(): Promise<void> {
+    try {
+      const status = await api.apiBridgeStatus();
+      runInAction(() => {
+        this.bridgeStatus = status;
+      });
+    } catch {
+      runInAction(() => {
+        this.bridgeStatus = null;
+      });
+    }
+  }
+
+  async initBridgeEvents(): Promise<void> {
+    if (this.bridgeListenStarted || !api.isTauriRuntime()) return;
+    this.bridgeListenStarted = true;
+    try {
+      await listen<BridgeEvent>("bridge-event", (event) => {
+        this.handleBridgeEvent(event.payload);
+      });
+    } catch {
+      runInAction(() => {
+        this.bridgeListenStarted = false;
+      });
+    }
+  }
+
+  handleBridgeEvent(event: BridgeEvent): void {
+    this.lastBridgeEvent = event;
+    desk.notify(`Bridge · ${event.kind}`);
+    this.bridgeEventCount += 1;
+    void this.loadPlans(true);
+    void this.loadAudit(true);
+    void this.refreshBridgeStatus();
+  }
+
+  setAutoRefresh(value: boolean): void {
+    if (this.autoRefresh === value) return;
+    this.autoRefresh = value;
+    if (this.autoRefreshTimer) {
+      clearInterval(this.autoRefreshTimer);
+      this.autoRefreshTimer = null;
+    }
+    if (value) {
+      this.autoRefreshTimer = setInterval(() => {
+        void this.autoRefreshTick();
+      }, 5000);
+    }
+  }
+
+  async autoRefreshTick(): Promise<void> {
+    if (!this.autoRefresh) return;
+    if (desk.watch !== "Watching" && !this.resourceLoading && !this.overviewLoading)
+      void this.refreshCurrentView({ silent: true });
+    if (this.view !== "approvals") void this.loadPlans(true);
+    if (this.view !== "audit") void this.loadAudit(true);
+    void this.refreshBridgeStatus();
+  }
+
+  async refreshContexts(preserveSelection: boolean): Promise<void> {
+    const contexts = await api.apiListContexts();
+    runInAction(() => {
+      this.contexts = contexts;
+      const stillValid = preserveSelection && contexts.some((c) => c.name === this.selectedContext);
+      if (!stillValid) {
+        const current = contexts.find((c) => c.current) ?? contexts[0];
+        if (preserveSelection && this.selectedContext !== current?.name) {
+          desk.reset();
+          this.clearSelection();
+          this.identity = null;
+          this.actionDialog = null;
+          this.setView("catalog");
+        }
+        this.selectedContext = current?.name ?? "";
+        this.namespace = current?.namespace ?? "";
+        if (!preserveSelection) this.allNamespaces = true;
+      }
+    });
+  }
+
+  async refresh(): Promise<void> {
+    desk.refresh++;
+    try {
+      await this.refreshContexts(true);
+    } catch (err) {
+      const message = errorMessage(err);
+      runInAction(() => {
+        if (this.view === "overview") this.overviewError = message;
+        if (!this.identity) this.connection = "error";
+        this.showToast(message, "error");
+      });
+    }
+    await this.refreshCurrentView();
+    if (this.selectedSummary) await this.refreshDetail();
+    void this.loadPlans();
+    void this.refreshBridgeStatus();
+  }
+
+  async refreshCurrentView(options: { silent?: boolean } = {}): Promise<void> {
+    const silent = options.silent ?? false;
+    const seq = ++this.refreshSeq;
+    const view = this.view;
+    const context = this.selectedContext || null;
+
+    if (view === "overview") {
+      if (!silent) {
+        this.overviewLoading = true;
+        this.overviewError = null;
+        this.overview = null;
+      }
+      if (!this.identity) this.connection = "connecting";
+      try {
+        const overview = await api.apiClusterOverview(context, null);
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          this.overview = overview;
+          this.identity = overview.identity;
+          this.contexts = overview.contexts;
+          this.connection = "connected";
+          this.overviewLoading = false;
+          this.overviewError = null;
+        });
+      } catch (err) {
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          this.overviewLoading = false;
+          if (!silent || !this.overview) this.overviewError = errorMessage(err);
+          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        });
+      }
+      return;
+    }
+
+    if (view === "approvals") {
+      await this.loadPlans(silent);
+      return;
+    }
+
+    if (view === "audit") {
+      await this.loadAudit(silent);
+      return;
+    }
+
+    if (view === "allkinds") {
+      await this.loadAllKinds(silent);
+      return;
+    }
+
+    if (view === "gitops") {
+      await this.loadGitops(silent);
+      return;
+    }
+
+    if (view === "gateway") {
+      await this.loadGateway(silent);
+      return;
+    }
+
+    if (view === "security") {
+      await this.loadSecurity(silent);
+      return;
+    }
+
+    if (view === "cost") {
+      await this.loadCost(silent);
+      return;
+    }
+
+    if (view === "extensions") {
+      await this.loadExtensions(silent);
+      return;
+    }
+
+    if (view === "plugins") {
+      await this.loadPlugins(silent);
+      return;
+    }
+
+    if (view === "helm") {
+      if (!silent) {
+        this.resourceLoading = true;
+        this.resourceError = null;
+        this.helmResult = null;
+      }
+      if (!this.identity) this.connection = "connecting";
+      try {
+        const result = await api.apiListHelmReleases(context, this.namespace || null, this.allNamespaces);
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          this.helmResult = result;
+          this.identity = result.context;
+          this.connection = "connected";
+          this.resourceLoading = false;
+          this.resourceError = null;
+        });
+      } catch (err) {
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          if (!silent || !this.helmResult) this.resourceError = errorMessage(err);
+          this.resourceLoading = false;
+          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        });
+      }
+      return;
+    }
+
+    if (view === "events") {
+      if (!silent) {
+        this.resourceLoading = true;
+        this.resourceError = null;
+        this.eventsResult = null;
+      }
+      if (!this.identity) this.connection = "connecting";
+      try {
+        const result = await api.apiListEvents(
+          context,
+          this.namespace || null,
+          this.allNamespaces,
+          this.eventsWarningOnly,
+        );
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          this.eventsResult = result;
+          this.identity = result.context;
+          this.connection = "connected";
+          this.resourceLoading = false;
+          this.resourceError = null;
+        });
+      } catch (err) {
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          if (!silent || !this.eventsResult) this.resourceError = errorMessage(err);
+          this.resourceLoading = false;
+          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        });
+      }
+      return;
+    }
+
+    // Generic resource kind view (pods, deployments, nodes, ...).
+    if (!isResourceView(view)) return;
+    const kind = view;
+    if (!silent) {
+      this.resourceLoading = true;
+      this.resourceError = null;
+      this.resource = null;
+      this.eventsResult = null;
+      this.helmResult = null;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const result = await api.apiListResources(context, kind, this.namespace || null, this.allNamespaces);
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.resource = result;
+        this.identity = result.context;
+        this.connection = "connected";
+        this.resourceLoading = false;
+        this.resourceError = null;
+      });
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        if (!silent || !this.resource) this.resourceError = errorMessage(err);
+        this.resourceLoading = false;
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  async loadPlans(silent = false): Promise<void> {
+    if (!silent) {
+      this.plansLoading = true;
+      this.plansError = null;
+    }
+    try {
+      const plans = await api.apiListPlans();
+      runInAction(() => {
+        this.plans = plans;
+        this.plansLoading = false;
+        this.plansError = null;
+        if (this.selectedPlan) {
+          const id = this.selectedPlan.plan_id;
+          this.selectedPlan = plans.find((p) => p.plan_id === id) ?? this.selectedPlan;
+        }
+      });
+    } catch (err) {
+      runInAction(() => {
+        if (!silent || this.plans.length === 0) this.plansError = errorMessage(err);
+        this.plansLoading = false;
+      });
+    }
+  }
+
+  async loadAudit(silent = false): Promise<void> {
+    if (!silent) {
+      this.auditLoading = true;
+      this.auditError = null;
+    }
+    try {
+      const audit = await api.apiAuditTail(300);
+      runInAction(() => {
+        this.audit = audit;
+        this.auditLoading = false;
+        this.auditError = null;
+        if (this.selectedAudit) {
+          const current = this.selectedAudit;
+          this.selectedAudit = audit.find((e) => sameAuditEvent(e, current)) ?? null;
+        }
+      });
+    } catch (err) {
+      runInAction(() => {
+        if (!silent || this.audit.length === 0) this.auditError = errorMessage(err);
+        this.auditLoading = false;
+      });
+    }
+  }
+
+  // ---- all kinds / CRDs ----------------------------------------------------
+
+  setAllKindsQuery(query: string): void {
+    if (this.allKindsQuery === query) return;
+    this.allKindsQuery = query;
+    this.clearSelection();
+    void this.refreshCurrentView();
+  }
+
+  async loadAllKinds(silent = false): Promise<void> {
+    const seq = this.refreshSeq;
+    const context = this.selectedContext || null;
+    if (!silent) {
+      this.resourceKindsLoading = true;
+      this.resourceKindsError = null;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const kinds = await api.apiListResourceKinds(context);
+      if (seq !== this.refreshSeq) return;
+      const listable = kinds.filter((kind) => kind.verbs.includes("list"));
+      const matches = kinds.some((kind) => descriptorQuery(kind) === this.allKindsQuery);
+      let query = this.allKindsQuery;
+      if (!matches) {
+        const preferred = listable.find((kind) => kind.group !== "") ?? listable[0] ?? kinds[0] ?? null;
+        query = preferred ? descriptorQuery(preferred) : "";
+      }
+      runInAction(() => {
+        this.resourceKinds = kinds;
+        this.resourceKindsLoading = false;
+        this.resourceKindsError = null;
+        this.allKindsQuery = query;
+        if (!query) {
+          this.resource = null;
+          this.resourceLoading = false;
+          this.resourceError = null;
+        } else if (!silent) {
+          this.resourceLoading = true;
+          this.resourceError = null;
+          this.resource = null;
+        }
+      });
+      if (!query) return;
+      try {
+        const result = await api.apiListResources(context, query, this.namespace || null, this.allNamespaces);
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          this.resource = result;
+          this.identity = result.context;
+          this.connection = "connected";
+          this.resourceLoading = false;
+          this.resourceError = null;
+        });
+      } catch (err) {
+        if (seq !== this.refreshSeq) return;
+        runInAction(() => {
+          if (!silent || !this.resource) this.resourceError = errorMessage(err);
+          this.resourceLoading = false;
+          if (this.identity?.context !== this.selectedContext) this.connection = "error";
+        });
+      }
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.resourceKindsLoading = false;
+        if (!silent || this.resourceKinds.length === 0) {
+          this.resourceKindsError = errorMessage(err);
+        }
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  // ---- Insights ----------------------------------------------------
+
+  async loadGitops(silent = false): Promise<void> {
+    const seq = this.refreshSeq;
+    if (!silent) {
+      this.gitopsLoading = true;
+      this.gitopsError = null;
+      this.gitopsStatus = null;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const status = await api.apiGitopsStatus(this.selectedContext || null);
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.gitopsStatus = status;
+        this.gitopsLoading = false;
+        this.gitopsError = null;
+        this.connection = "connected";
+      });
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.gitopsLoading = false;
+        if (!silent || !this.gitopsStatus) this.gitopsError = errorMessage(err);
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  async loadGateway(silent = false): Promise<void> {
+    const seq = this.refreshSeq;
+    if (!silent) {
+      this.gatewayLoading = true;
+      this.gatewayError = null;
+      this.gatewayStatus = null;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const status = await api.apiGatewayStatus(this.selectedContext || null);
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.gatewayStatus = status;
+        this.gatewayLoading = false;
+        this.gatewayError = null;
+        this.connection = "connected";
+      });
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.gatewayLoading = false;
+        if (!silent || !this.gatewayStatus) this.gatewayError = errorMessage(err);
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  async loadSecurity(silent = false): Promise<void> {
+    const seq = this.refreshSeq;
+    if (!silent) {
+      this.securityLoading = true;
+      this.securityError = null;
+      this.securitySummary = null;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const summary = await api.apiSecuritySummary(this.selectedContext || null);
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.securitySummary = summary;
+        this.securityLoading = false;
+        this.securityError = null;
+        this.connection = "connected";
+      });
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.securityLoading = false;
+        if (!silent || !this.securitySummary) this.securityError = errorMessage(err);
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  setCostInput(field: "namespace" | "hours" | "cpuPrice" | "memoryPrice", value: string): void {
+    switch (field) {
+      case "namespace":
+        this.costNamespace = value;
+        break;
+      case "hours":
+        this.costHours = value;
+        break;
+      case "cpuPrice":
+        this.costCpuPrice = value;
+        break;
+      case "memoryPrice":
+        this.costMemoryPrice = value;
+        break;
+    }
+  }
+
+  async loadCost(silent = false): Promise<void> {
+    const seq = this.refreshSeq;
+    if (!silent) {
+      this.costLoading = true;
+      this.costError = null;
+    }
+    const parseNumber = (raw: string, positive: boolean): { value: number | null; ok: boolean } => {
+      const trimmed = raw.trim();
+      if (trimmed === "") return { value: null, ok: true };
+      const value = Number(trimmed);
+      if (!Number.isFinite(value) || (positive ? value <= 0 : value < 0)) {
+        return { value: null, ok: false };
+      }
+      return { value, ok: true };
+    };
+    const hours = parseNumber(this.costHours, true);
+    const cpu = parseNumber(this.costCpuPrice, false);
+    const memory = parseNumber(this.costMemoryPrice, false);
+    if (!hours.ok || !cpu.ok || !memory.ok) {
+      this.costLoading = false;
+      this.costError = !hours.ok
+        ? "Hours must be a positive number."
+        : !cpu.ok
+          ? "CPU price must be a non-negative number."
+          : "Memory price must be a non-negative number.";
+      return;
+    }
+    if (!this.identity) this.connection = "connecting";
+    try {
+      const estimate = await api.apiCostEstimate(
+        this.selectedContext || null,
+        this.costNamespace.trim() || null,
+        hours.value,
+        cpu.value,
+        memory.value,
+      );
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.costEstimate = estimate;
+        this.costLoading = false;
+        this.costError = null;
+        this.connection = "connected";
+      });
+    } catch (err) {
+      if (seq !== this.refreshSeq) return;
+      runInAction(() => {
+        this.costLoading = false;
+        if (!silent || !this.costEstimate) this.costError = errorMessage(err);
+        if (this.identity?.context !== this.selectedContext) this.connection = "error";
+      });
+    }
+  }
+
+  // ---- extensions ----------------------------------------------------------
+
+  async loadExtensions(silent = false): Promise<void> {
+    if (!silent) {
+      this.extensionsLoading = true;
+      this.extensionsError = null;
+    }
+    try {
+      const list = await api.apiExtensionList();
+      runInAction(() => {
+        this.extensions = list;
+        this.extensionsLoading = false;
+        this.extensionsError = null;
+        if (this.extensionUiName) {
+          const active = list.find((ext) => ext.name === this.extensionUiName);
+          if (!active || !active.enabled) {
+            this.extensionUiSeq += 1;
+            this.extensionUiName = null;
+            this.extensionUiHtml = null;
+            this.extensionUiError = null;
+            this.extensionUiLoading = false;
+          }
+        }
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.extensionsLoading = false;
+        if (!silent || this.extensions.length === 0) {
+          this.extensionsError = errorMessage(err);
+        }
+      });
+    }
+  }
+
+  setExtensionInstallPath(value: string): void {
+    this.extensionInstallPath = value;
+  }
+
+  async installExtension(): Promise<void> {
+    const path = this.extensionInstallPath.trim();
+    if (!path || this.extensionActionBusy) return;
+    this.extensionActionBusy = "install";
+    this.extensionsError = null;
+    try {
+      const installed = await api.apiExtensionInstall(path);
+      runInAction(() => {
+        this.extensionInstallPath = "";
+        this.showToast(`Installed extension ${installed.name} ${installed.version}`, "success");
+      });
+      await this.loadExtensions();
+    } catch (err) {
+      runInAction(() => {
+        const message = errorMessage(err);
+        this.extensionsError = message;
+        this.showToast(message, "error");
+      });
+    } finally {
+      runInAction(() => {
+        this.extensionActionBusy = null;
+      });
+    }
+  }
+
+  async setExtensionEnabled(name: string, enabled: boolean): Promise<void> {
+    if (this.extensionActionBusy) return;
+    this.extensionActionBusy = name;
+    this.extensionsError = null;
+    try {
+      const updated = await api.apiExtensionSetEnabled(name, enabled);
+      runInAction(() => {
+        this.extensions = this.extensions.map((ext) => (ext.name === name ? updated : ext));
+        if (!enabled && this.extensionUiName === name) {
+          this.extensionUiSeq += 1;
+          this.extensionUiName = null;
+          this.extensionUiHtml = null;
+          this.extensionUiError = null;
+          this.extensionUiLoading = false;
+        }
+        this.showToast(`Extension ${name} ${enabled ? "enabled" : "disabled"}`, "success");
+      });
+    } catch (err) {
+      runInAction(() => {
+        const message = errorMessage(err);
+        this.extensionsError = message;
+        this.showToast(message, "error");
+      });
+    } finally {
+      runInAction(() => {
+        this.extensionActionBusy = null;
+      });
+    }
+  }
+
+  async removeExtension(name: string): Promise<void> {
+    if (this.extensionActionBusy) return;
+    this.extensionActionBusy = name;
+    this.extensionsError = null;
+    try {
+      await api.apiExtensionRemove(name);
+      runInAction(() => {
+        this.extensions = this.extensions.filter((ext) => ext.name !== name);
+        if (this.extensionUiName === name) {
+          this.extensionUiSeq += 1;
+          this.extensionUiName = null;
+          this.extensionUiHtml = null;
+          this.extensionUiError = null;
+          this.extensionUiLoading = false;
+        }
+        this.showToast(`Removed extension ${name}`, "info");
+      });
+    } catch (err) {
+      runInAction(() => {
+        const message = errorMessage(err);
+        this.extensionsError = message;
+        this.showToast(message, "error");
+      });
+    } finally {
+      runInAction(() => {
+        this.extensionActionBusy = null;
+      });
+    }
+  }
+
+  async openExtensionUi(name: string): Promise<void> {
+    if (this.extensionUiLoading) return;
+    const seq = ++this.extensionUiSeq;
+    this.extensionUiName = name;
+    this.extensionUiHtml = null;
+    this.extensionUiError = null;
+    this.extensionUiLoading = true;
+    try {
+      const html = await api.apiExtensionReadUi(name);
+      if (seq !== this.extensionUiSeq) return;
+      runInAction(() => {
+        this.extensionUiHtml = html;
+        this.extensionUiLoading = false;
+      });
+    } catch (err) {
+      if (seq !== this.extensionUiSeq) return;
+      runInAction(() => {
+        this.extensionUiError = errorMessage(err);
+        this.extensionUiLoading = false;
+        this.extensionUiHtml = null;
+      });
+    }
+  }
+
+  closeExtensionUi(): void {
+    this.extensionUiSeq += 1;
+    this.extensionUiName = null;
+    this.extensionUiHtml = null;
+    this.extensionUiError = null;
+    this.extensionUiLoading = false;
+  }
+
+  recordBrokerActivity(entry: Omit<BrokerActivity, "id" | "ts">): void {
+    this.brokerSeq += 1;
+    const full: BrokerActivity = {
+      id: this.brokerSeq,
+      ts: new Date().toISOString(),
+      ...entry,
+    };
+    this.brokerLogs = [full, ...this.brokerLogs].slice(0, 100);
+  }
+
+  // ---- plugins -------------------------------------------------------------
+
+  async loadPlugins(silent = false): Promise<void> {
+    if (!silent) {
+      this.pluginsLoading = true;
+      this.pluginsError = null;
+    }
+    try {
+      const plugins = await api.apiPluginList();
+      runInAction(() => {
+        this.plugins = plugins;
+        this.pluginsLoading = false;
+        this.pluginsError = null;
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.pluginsLoading = false;
+        if (!silent || this.plugins.length === 0) this.pluginsError = errorMessage(err);
+      });
+    }
+  }
+
+  async runPlugin(name: string, args: Record<string, string>, confirm: boolean): Promise<void> {
+    if (this.pluginRunning) return;
+    this.pluginRunning = true;
+    this.pluginError = null;
+    this.pluginResult = null;
+    this.pluginResultName = name;
+    try {
+      const result = await api.apiPluginRun(name, args, confirm);
+      runInAction(() => {
+        this.pluginResult = result;
+        this.pluginRunning = false;
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.pluginError = errorMessage(err);
+        this.pluginRunning = false;
+      });
+    }
+  }
+
+  clearPluginResult(): void {
+    this.pluginResult = null;
+    this.pluginError = null;
+    this.pluginResultName = null;
+  }
+
+  // ---- navigation / scope --------------------------------------------------
+
+  setView(view: ViewId): void {
+    if (this.view === view) return;
+    this.view = view;
+    desk.visit(view);
+    if (!desk.prefs.persistentSearch) this.search = "";
+    this.resourceLoading = false;
+    this.overviewLoading = false;
+    this.resource = null;
+    this.clearSelection();
+    this.actionDialog = null;
+    this.actionError = null;
+    void this.refreshCurrentView();
+  }
+
+  setSearch(value: string): void {
+    this.search = value;
+  }
+
+  selectContext(name: string): void {
+    if (name === this.selectedContext) return;
+    desk.reset();
+    desk.remember(name);
+    this.actionDialog = null;
+    this.resourceKinds = [];
+    const ctx = this.contexts.find((c) => c.name === name);
+    this.selectedContext = name;
+    this.namespace = ctx?.namespace ?? "";
+    this.identity = null;
+    this.connection = "connecting";
+    this.overview = null;
+    this.resource = null;
+    this.eventsResult = null;
+    this.helmResult = null;
+    this.gitopsStatus = null;
+    this.gatewayStatus = null;
+    this.securitySummary = null;
+    this.costEstimate = null;
+    this.clearSelection();
+    this.forceResetApproval();
+    void this.refreshCurrentView();
+  }
+
+  applyNamespace(namespace: string): void {
+    const next = namespace.trim();
+    if (next === this.namespace) return;
+    this.namespace = next;
+    this.clearSelection();
+    void this.refreshCurrentView();
+  }
+
+  setAllNamespaces(value: boolean): void {
+    if (this.allNamespaces === value) return;
+    this.allNamespaces = value;
+    this.clearSelection();
+    void this.refreshCurrentView();
+  }
+
+  setEventsWarningOnly(value: boolean): void {
+    if (this.eventsWarningOnly === value) return;
+    this.eventsWarningOnly = value;
+    this.clearSelection();
+    void this.refreshCurrentView();
+  }
+
+  // ---- selection / detail --------------------------------------------------
+
+  clearSelection(): void {
+    this.detailSeq += 1;
+    this.diagSeq += 1;
+    this.selectedSummary = null;
+    this.selectedKindQuery = null;
+    this.selectedRelease = null;
+    this.selectedPlan = null;
+    this.selectedAudit = null;
+    this.detail = null;
+    this.detailLoading = false;
+    this.detailError = null;
+    this.detailRefreshing = false;
+    this.detailTab = "overview";
+    this.diagnosis = null;
+    this.diagnoseLoading = false;
+    this.diagnoseError = null;
+  }
+
+  async openSummary(item: ResourceSummary, kindQuery: string): Promise<void> {
+    this.clearSelection();
+    const seq = ++this.detailSeq;
+    this.selectedSummary = item;
+    this.selectedKindQuery = kindQuery;
+    this.selectedRelease = null;
+    this.selectedPlan = null;
+    this.selectedAudit = null;
+    this.detail = null;
+    this.detailLoading = true;
+    this.detailError = null;
+    this.detailTab = "overview";
+    this.diagnosis = null;
+    this.diagnoseLoading = false;
+    this.diagnoseError = null;
+    if (item.kind === "Secret") {
+      this.detail = {
+        summary: item,
+        descriptor: {
+          kind: "Secret",
+          plural: "secrets",
+          namespaced: true,
+          group: "",
+          api_version: item.api_version,
+          version: "v1",
+          verbs: [],
+          short_names: [],
+        },
+        context: this.identity!,
+        object: {},
+        yaml: "",
+        events: [],
+      };
+      this.detailLoading = false;
+      return;
+    }
+    try {
+      const detail = await api.apiGetResource(
+        this.selectedContext || null,
+        kindQuery,
+        item.name,
+        item.namespace ?? null,
+      );
+      if (seq !== this.detailSeq) return;
+      runInAction(() => {
+        this.detail = detail;
+        this.detailLoading = false;
+      });
+    } catch (err) {
+      if (seq !== this.detailSeq) return;
+      runInAction(() => {
+        this.detailError = errorMessage(err);
+        this.detailLoading = false;
+      });
+    }
+  }
+
+  async refreshDetail(): Promise<void> {
+    const selected = this.selectedSummary;
+    const kindQuery = this.selectedKindQuery;
+    if (!selected || !kindQuery || selected.kind === "Secret") return;
+    const seq = this.detailSeq;
+    this.detailRefreshing = true;
+    try {
+      const detail = await api.apiGetResource(
+        this.selectedContext || null,
+        kindQuery,
+        selected.name,
+        selected.namespace ?? null,
+      );
+      if (seq !== this.detailSeq) return;
+      runInAction(() => {
+        if (
+          this.selectedSummary?.name === selected.name &&
+          (this.selectedSummary?.namespace ?? null) === (selected.namespace ?? null)
+        ) {
+          this.detail = detail;
+          this.detailError = null;
+        }
+      });
+    } catch {
+      if (seq !== this.detailSeq) return;
+      runInAction(() => {
+        // Most likely the object was deleted (or is no longer readable).
+        if (this.selectedSummary?.name === selected.name) this.clearSelection();
+      });
+    } finally {
+      runInAction(() => {
+        if (seq === this.detailSeq) this.detailRefreshing = false;
+      });
+    }
+  }
+
+  selectRelease(release: Record<string, unknown>): void {
+    this.clearSelection();
+    this.selectedRelease = release;
+  }
+
+  selectPlan(plan: ActionPlan): void {
+    const same = this.selectedPlan?.plan_id === plan.plan_id;
+    if (same) return;
+    this.clearSelection();
+    this.selectedPlan = plan;
+  }
+
+  selectAudit(event: AuditEvent): void {
+    this.clearSelection();
+    this.selectedAudit = event;
+  }
+
+  setDetailTab(tab: DetailTab): void {
+    if (this.detailTab === tab) return;
+    this.detailTab = tab;
+    if (tab === "diagnose" && this.canDiagnose && !this.diagnosis && !this.diagnoseLoading) {
+      void this.runDiagnose();
+    }
+  }
+
+  // ---- logs / diagnose -----------------------------------------------------
+
+  async runDiagnose(): Promise<void> {
+    const detail = this.detail;
+    if (!detail) return;
+    const seq = ++this.diagSeq;
+    this.diagnoseLoading = true;
+    this.diagnoseError = null;
+    try {
+      const diagnosis = await api.apiDiagnoseWorkload(
+        this.selectedContext || null,
+        detail.descriptor.plural,
+        detail.summary.name,
+        detail.summary.namespace ?? null,
+      );
+      if (seq !== this.diagSeq) return;
+      runInAction(() => {
+        this.diagnosis = diagnosis;
+        this.diagnoseLoading = false;
+      });
+    } catch (err) {
+      if (seq !== this.diagSeq) return;
+      runInAction(() => {
+        this.diagnoseError = errorMessage(err);
+        this.diagnoseLoading = false;
+      });
+    }
+  }
+
+  // ---- action dialogs ------------------------------------------------------
+
+  openActionDialog(state: ActionDialogState): void {
+    this.actionDialog = state;
+    this.actionError = null;
+    this.actionCreating = false;
+  }
+
+  closeActionDialog(): void {
+    if (this.actionCreating) return;
+    this.actionDialog = null;
+    this.actionError = null;
+  }
+
+  requestDelete(item: ResourceSummary, kindQuery: string, kindLabel: string): void {
+    this.openActionDialog({
+      kind: "delete",
+      title: `Delete ${kindLabel}`,
+      resourceKind: kindQuery,
+      resourceLabel: kindLabel,
+      targetName: item.name,
+      namespace: item.namespace ?? null,
+    });
+  }
+
+  requestScale(item: ResourceSummary, kindQuery: string, kindLabel: string): void {
+    this.openActionDialog({
+      kind: "scale",
+      title: `Scale ${kindLabel}`,
+      resourceKind: kindQuery,
+      resourceLabel: kindLabel,
+      targetName: item.name,
+      namespace: item.namespace ?? null,
+      replicas: parseDesiredReplicas(item.ready),
+    });
+  }
+
+  requestRestart(item: ResourceSummary, kindQuery: string, kindLabel: string): void {
+    this.openActionDialog({
+      kind: "restart",
+      title: `Restart ${kindLabel}`,
+      resourceKind: kindQuery,
+      resourceLabel: kindLabel,
+      targetName: item.name,
+      namespace: item.namespace ?? null,
+    });
+  }
+
+  requestCordon(item: ResourceSummary, currentlyUnschedulable: boolean): void {
+    this.openActionDialog({
+      kind: currentlyUnschedulable ? "uncordon" : "cordon",
+      title: currentlyUnschedulable ? "Uncordon node" : "Cordon node",
+      resourceKind: "nodes",
+      resourceLabel: "Node",
+      targetName: item.name,
+      namespace: null,
+    });
+  }
+
+  requestDrain(item: ResourceSummary): void {
+    this.openActionDialog({
+      kind: "drain",
+      title: "Drain node",
+      resourceKind: "nodes",
+      resourceLabel: "Node",
+      targetName: item.name,
+      namespace: null,
+    });
+  }
+
+  requestDebug(item: ResourceSummary, containers: string[]): void {
+    this.openActionDialog({
+      kind: "debug",
+      title: "Debug pod",
+      resourceKind: "pods",
+      resourceLabel: "Pod",
+      targetName: item.name,
+      namespace: item.namespace ?? null,
+      podContainers: containers,
+    });
+  }
+
+  requestExec(item: ResourceSummary, containers: string[]): void {
+    this.openActionDialog({
+      kind: "exec",
+      title: "Exec in pod",
+      resourceKind: "pods",
+      resourceLabel: "Pod",
+      targetName: item.name,
+      namespace: item.namespace ?? null,
+      podContainers: containers,
+    });
+  }
+
+  requestHelm(operation: HelmActionOperation, release?: Record<string, unknown> | null): void {
+    const rel = release ?? null;
+    const releaseName = rel ? helmField(rel, ["name"]) : "";
+    const ns =
+      (rel ? helmField(rel, ["namespace"]) : "") || this.namespace || this.identity?.namespace || "default";
+    const revRaw = rel ? rel["revision"] : undefined;
+    const revision =
+      typeof revRaw === "number"
+        ? revRaw
+        : typeof revRaw === "string"
+          ? Number.parseInt(revRaw, 10)
+          : Number.NaN;
+    const titles: Record<HelmActionOperation, string> = {
+      install: "Install Helm release",
+      upgrade: "Upgrade Helm release",
+      rollback: "Rollback Helm release",
+      uninstall: "Uninstall Helm release",
+    };
+    this.openActionDialog({
+      kind: `helm-${operation}` as ActionKind,
+      title: titles[operation],
+      resourceKind: "helm",
+      resourceLabel: "HelmRelease",
+      targetName: releaseName,
+      namespace: ns,
+      release: rel,
+      defaultNamespace: ns,
+      defaultRevision: Number.isFinite(revision) ? revision : null,
+    });
+  }
+
+  async submitAction(request: Record<string, unknown>): Promise<void> {
+    if (this.actionCreating) return;
+    this.actionCreating = true;
+    this.actionError = null;
+    try {
+      const plan = await api.apiPlanChange(this.selectedContext || null, request);
+      runInAction(() => {
+        this.actionCreating = false;
+        this.actionDialog = null;
+        this.approvalPlan = plan;
+        this.approvalStage = "review";
+        this.approvalError = null;
+        this.approvalExecution = null;
+        this.approvalResultPlan = null;
+      });
+      void this.loadPlans();
+    } catch (err) {
+      runInAction(() => {
+        this.actionCreating = false;
+        this.actionError = errorMessage(err);
+      });
+    }
+  }
+
+  async submitApplyYaml(yaml: string): Promise<void> {
+    if (this.actionCreating) return;
+    this.actionCreating = true;
+    this.actionError = null;
+    try {
+      const plan = await api.apiPlanApplyYaml(this.selectedContext || null, yaml);
+      runInAction(() => {
+        this.actionCreating = false;
+        this.actionDialog = null;
+        this.approvalPlan = plan;
+        this.approvalStage = "review";
+        this.approvalError = null;
+        this.approvalExecution = null;
+        this.approvalResultPlan = null;
+      });
+      void this.loadPlans();
+    } catch (err) {
+      runInAction(() => {
+        this.actionCreating = false;
+        this.actionError = errorMessage(err);
+      });
+    }
+  }
+
+  // ---- approval modal ------------------------------------------------------
+
+  openApprovalModal(plan: ActionPlan): void {
+    this.approvalPlan = plan;
+    this.approvalStage = "review";
+    this.approvalError = null;
+    this.approvalExecution = null;
+    this.approvalResultPlan = null;
+  }
+
+  closeApprovalModal(): void {
+    if (
+      this.approvalStage === "approving" ||
+      this.approvalStage === "executing" ||
+      this.approvalStage === "denying"
+    ) {
+      return;
+    }
+    this.forceResetApproval();
+  }
+
+  forceResetApproval(): void {
+    this.approvalPlan = null;
+    this.approvalStage = "review";
+    this.approvalError = null;
+    this.approvalExecution = null;
+    this.approvalResultPlan = null;
+  }
+
+  async approvePending(): Promise<void> {
+    if (!this.approvalPlan) return;
+    if (
+      this.approvalStage === "approving" ||
+      this.approvalStage === "executing" ||
+      this.approvalStage === "denying"
+    ) {
+      return;
+    }
+    const planId = this.approvalPlan.plan_id;
+    this.approvalStage = "approving";
+    this.approvalError = null;
+    this.approvalExecution = null;
+
+    let approval: PlanApproval;
+    try {
+      approval = await api.apiApprovePlan(planId);
+    } catch (err) {
+      runInAction(() => {
+        this.approvalStage = "error";
+        this.approvalError = errorMessage(err);
+      });
+      await this.refreshAfterMutation(planId);
+      return;
+    }
+
+    runInAction(() => {
+      this.approvalStage = "executing";
+    });
+    try {
+      const execution = await api.apiExecutePlan(planId, approval.approval_id);
+      runInAction(() => {
+        this.approvalExecution = execution;
+        this.approvalStage = "done";
+        this.showToast(`Executed: ${this.approvalPlan?.summary ?? planId}`, "success");
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.approvalStage = "error";
+        this.approvalError = errorMessage(err);
+      });
+    }
+    await this.refreshAfterMutation(planId);
+  }
+
+  async denyPending(reason: string): Promise<void> {
+    if (!this.approvalPlan) return;
+    if (
+      this.approvalStage === "approving" ||
+      this.approvalStage === "executing" ||
+      this.approvalStage === "denying"
+    ) {
+      return;
+    }
+    const planId = this.approvalPlan.plan_id;
+    this.approvalStage = "denying";
+    this.approvalError = null;
+    try {
+      await api.apiDenyPlan(planId, reason.trim() || null);
+      runInAction(() => {
+        this.showToast(`Denied plan ${planId}`, "info");
+      });
+      await this.refreshAfterMutation(planId);
+      runInAction(() => {
+        this.forceResetApproval();
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.approvalStage = "error";
+        this.approvalError = errorMessage(err);
+      });
+      await this.refreshAfterMutation(planId);
+    }
+  }
+
+  async refreshAfterMutation(planId: string): Promise<void> {
+    try {
+      const plans = await api.apiListPlans();
+      runInAction(() => {
+        this.plans = plans;
+        this.plansError = null;
+        const updated = plans.find((p) => p.plan_id === planId) ?? null;
+        if (updated) {
+          this.approvalResultPlan = updated;
+          if (this.selectedPlan?.plan_id === planId) this.selectedPlan = updated;
+        }
+      });
+    } catch (err) {
+      runInAction(() => {
+        this.plansError = errorMessage(err);
+      });
+    }
+    try {
+      const audit = await api.apiAuditTail(300);
+      runInAction(() => {
+        this.audit = audit;
+        this.auditError = null;
+        if (this.selectedAudit) {
+          const current = this.selectedAudit;
+          this.selectedAudit = audit.find((e) => sameAuditEvent(e, current)) ?? this.selectedAudit;
+        }
+      });
+    } catch {
+      // Audit reload is best-effort here; the Audit view has its own retry.
+    }
+    if (this.view !== "approvals" && this.view !== "audit") {
+      await this.refreshCurrentView();
+      if (this.selectedSummary) await this.refreshDetail();
+    }
+  }
+
+  // ---- updates -------------------------------------------------------------
+
+  async checkForUpdates(silent = false): Promise<void> {
+    if (this.updateState === "checking" || this.updateState === "installing") return;
+    runInAction(() => {
+      this.updateState = "checking";
+      this.updateError = null;
+    });
+    try {
+      const info = await api.apiUpdateCheck();
+      runInAction(() => {
+        this.updateInfo = info;
+        this.updateState = info.available ? "available" : "current";
+      });
+      if (info.available && info.version) {
+        this.showToast(`Update ${info.version} is available. Open Preferences to install.`, "info");
+      } else if (!silent) {
+        this.showToast("Freelens Rust is up to date.", "success");
+      }
+    } catch (err) {
+      runInAction(() => {
+        this.updateState = "error";
+        this.updateError = errorMessage(err);
+      });
+      if (!silent) this.showToast(`Update check failed: ${errorMessage(err)}`, "error");
+    }
+  }
+
+  async installUpdate(): Promise<void> {
+    if (this.updateState === "installing" || this.updateState === "checking") return;
+    runInAction(() => {
+      this.updateState = "installing";
+      this.updateError = null;
+    });
+    try {
+      const result = await api.apiUpdateInstall();
+      runInAction(() => {
+        this.updateState = result.installed ? "installed" : "current";
+      });
+      this.showToast(
+        result.installed
+          ? `Update ${result.version ?? ""} installed. Restart to finish.`
+          : "Freelens Rust is up to date.",
+        result.installed ? "success" : "info",
+      );
+    } catch (err) {
+      runInAction(() => {
+        this.updateState = "error";
+        this.updateError = errorMessage(err);
+      });
+      this.showToast(`Update install failed: ${errorMessage(err)}`, "error");
+    }
+  }
+
+  async restartForUpdate(): Promise<void> {
+    try {
+      await api.apiUpdateRestart();
+    } catch (err) {
+      this.showToast(`Restart failed: ${errorMessage(err)}`, "error");
+    }
+  }
+
+  // ---- toast ---------------------------------------------------------------
+
+  showToast(text: string, kind: ToastMessage["kind"] = "info"): void {
+    desk.notify(text);
+    this.toastSeq += 1;
+    this.toast = { id: this.toastSeq, kind, text };
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => {
+      runInAction(() => {
+        this.toast = null;
+      });
+    }, 4500);
+  }
+
+  dismissToast(): void {
+    if (this.toastTimer) clearTimeout(this.toastTimer);
+    this.toastTimer = null;
+    this.toast = null;
+  }
+}
+
+export const store = new AppStore();

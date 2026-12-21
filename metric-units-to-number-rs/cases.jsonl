@@ -1,0 +1,344 @@
+{"fn":"metricUnitsToNumber","args":["日本語のテキストtrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["straße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:cHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["trailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["key_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.patha"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} items./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbula..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abkey_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.ts.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.ca:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} items.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ΣΊΣΥΦΟΣünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..bemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["日本語のテキストa:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.ts日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":a..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..ba:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.cstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.pathabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["key_name-1  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  HELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLO  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["日本語のテキストstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀key_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2a:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[""],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello Worldstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["helloHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.jsonhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["tab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ahello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["helloa.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀cHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.jsona"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ans:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abctab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} itemsé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.cab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  é"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["é"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["tab\tseparatedΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leadingline1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tsa..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbul﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello World😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀a.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.json﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbula:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:c{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tshello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["é:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":line1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbulİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abc./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀cé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leadinga.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["trailing.日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hellons:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["é  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLOabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["helloΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ünïcödé{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abcns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀c./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello Worldhello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["helloemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leadingHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hellotrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.path./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} itemsns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["éa.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.c.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.pathkey_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["tab\tseparated﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["key_name-1emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} itemsabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLOtab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["﻿bomhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ünïcödéabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLOa"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["helloİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["{name} has {count} itemstab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tsHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["﻿bom./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.c  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abline1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":key_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["tab\tseparated{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2src/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀é"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..bns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀ünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["straßeHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ünïcödéhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ΣΊΣΥΦΟΣtrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello worldabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["日本語のテキストabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2ab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["trailing.src/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.pathstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello worldtab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["straße😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tstrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abcHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2hello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello world:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.jsonemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["aé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["straßea:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..b﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a..ba"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello Worlda.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello Worlda:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀cabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  abc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀ab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hellosrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:cemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["line1\nline2tab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a.b.cHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.pathhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tsé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:c:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abcline1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["Hello World:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["src/a/b.tstab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["😀日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":a:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["İstanbul{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b😀c  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.path日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["hello world{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["HELLOstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ns:key.patha:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["key_name-1İstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":Hello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abc  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded    padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ΣΊΣΥΦΟΣ😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.jsonline1\nline2"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leadingé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["﻿bomünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["tab\tseparatedabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["  padded  key_name-1"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["trailing.İstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a:b:ctrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[".leading./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.json{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["abcİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":[":ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["./x/**/*.jsonabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["emoji 👍🏽 mixhello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["héllo wörld"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["👍🏽 thumbs"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["日本語"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["ılık ırmak"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["👨‍👩‍👧 family"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a😀b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a²b x½ y①"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["aⅠb Ⅻ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["a𐐀b 𝐀bc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["कि ٣٤"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"metricUnitsToNumber","args":["124"],"ok":124,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":1}}
+{"fn":"metricUnitsToNumber","args":["124k"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":2}}
+{"fn":"metricUnitsToNumber","args":["124m"],"ok":124000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":3}}
+{"fn":"metricUnitsToNumber","args":["124g"],"ok":124000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":4}}
+{"fn":"metricUnitsToNumber","args":["124t"],"ok":124000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":5}}
+{"fn":"metricUnitsToNumber","args":["124q"],"ok":124000000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":6}}
+{"fn":"metricUnitsToNumber","args":["124K"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":7}}
+{"fn":"metricUnitsToNumber","args":["124M"],"ok":124000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":8}}
+{"fn":"metricUnitsToNumber","args":["124G"],"ok":124000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":9}}
+{"fn":"metricUnitsToNumber","args":["124T"],"ok":124000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":10}}
+{"fn":"metricUnitsToNumber","args":["124Q"],"ok":124000000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":11}}
+{"fn":"metricUnitsToNumber","args":["0"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":12}}
+{"fn":"metricUnitsToNumber","args":["-0"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":13}}
+{"fn":"metricUnitsToNumber","args":["-0.0"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":14}}
+{"fn":"metricUnitsToNumber","args":["-0.0001"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":15}}
+{"fn":"metricUnitsToNumber","args":["-0.04"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":16}}
+{"fn":"metricUnitsToNumber","args":["-0.05"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":17}}
+{"fn":"metricUnitsToNumber","args":["-0.5"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":18}}
+{"fn":"metricUnitsToNumber","args":["0.05"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":19}}
+{"fn":"metricUnitsToNumber","args":["1.25"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":20}}
+{"fn":"metricUnitsToNumber","args":["-1.25"],"ok":-1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":21}}
+{"fn":"metricUnitsToNumber","args":["1.96"],"ok":2,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":22}}
+{"fn":"metricUnitsToNumber","args":["99.95"],"ok":100,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":23}}
+{"fn":"metricUnitsToNumber","args":["-99.95"],"ok":-100,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":24}}
+{"fn":"metricUnitsToNumber","args":[" 124k"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":25}}
+{"fn":"metricUnitsToNumber","args":["\t124m\n"],"ok":124,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":26}}
+{"fn":"metricUnitsToNumber","args":["124k "],"ok":124,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":27}}
+{"fn":"metricUnitsToNumber","args":["+124m"],"ok":124000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":28}}
+{"fn":"metricUnitsToNumber","args":["-124m"],"ok":-124000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":29}}
+{"fn":"metricUnitsToNumber","args":[".5k"],"ok":500,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":30}}
+{"fn":"metricUnitsToNumber","args":["1."],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":31}}
+{"fn":"metricUnitsToNumber","args":["1.e2"],"ok":100,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":32}}
+{"fn":"metricUnitsToNumber","args":[".e2"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":33}}
+{"fn":"metricUnitsToNumber","args":["1e3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":34}}
+{"fn":"metricUnitsToNumber","args":["1e3k"],"ok":1000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":35}}
+{"fn":"metricUnitsToNumber","args":["1e-7"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":36}}
+{"fn":"metricUnitsToNumber","args":["1e-7k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":37}}
+{"fn":"metricUnitsToNumber","args":["1e21"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":38}}
+{"fn":"metricUnitsToNumber","args":["1e21k"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":39}}
+{"fn":"metricUnitsToNumber","args":["-1e21"],"ok":-1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":40}}
+{"fn":"metricUnitsToNumber","args":["2.5e21"],"ok":2,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":41}}
+{"fn":"metricUnitsToNumber","args":["9.999999999999999e20"],"ok":999999999999999900000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":42}}
+{"fn":"metricUnitsToNumber","args":["9.999999999999999e21"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":43}}
+{"fn":"metricUnitsToNumber","args":["1e400"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":44}}
+{"fn":"metricUnitsToNumber","args":["-1e400"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":45}}
+{"fn":"metricUnitsToNumber","args":["NaN"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":46}}
+{"fn":"metricUnitsToNumber","args":["Infinity"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":47}}
+{"fn":"metricUnitsToNumber","args":["-Infinity"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":48}}
+{"fn":"metricUnitsToNumber","args":["+Infinity"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":49}}
+{"fn":"metricUnitsToNumber","args":["inf"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":50}}
+{"fn":"metricUnitsToNumber","args":["infinity"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":51}}
+{"fn":"metricUnitsToNumber","args":["abc"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":52}}
+{"fn":"metricUnitsToNumber","args":[""],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":53}}
+{"fn":"metricUnitsToNumber","args":["k"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":54}}
+{"fn":"metricUnitsToNumber","args":["m"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":55}}
+{"fn":"metricUnitsToNumber","args":["g"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":56}}
+{"fn":"metricUnitsToNumber","args":["t"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":57}}
+{"fn":"metricUnitsToNumber","args":["q"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":58}}
+{"fn":"metricUnitsToNumber","args":["K"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":59}}
+{"fn":"metricUnitsToNumber","args":["M"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":60}}
+{"fn":"metricUnitsToNumber","args":["G"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":61}}
+{"fn":"metricUnitsToNumber","args":["T"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":62}}
+{"fn":"metricUnitsToNumber","args":["Q"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":63}}
+{"fn":"metricUnitsToNumber","args":["."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":64}}
+{"fn":"metricUnitsToNumber","args":["+"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":65}}
+{"fn":"metricUnitsToNumber","args":["-"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":66}}
+{"fn":"metricUnitsToNumber","args":["0x10"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":67}}
+{"fn":"metricUnitsToNumber","args":["0X10"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":68}}
+{"fn":"metricUnitsToNumber","args":["1_000"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":69}}
+{"fn":"metricUnitsToNumber","args":["5g5"],"ok":5,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":70}}
+{"fn":"metricUnitsToNumber","args":["0kZ"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":71}}
+{"fn":"metricUnitsToNumber","args":["124,k"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":72}}
+{"fn":"metricUnitsToNumber","args":["﻿124m"],"ok":124000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":73}}
+{"fn":"metricUnitsToNumber","args":["124m"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":74}}
+{"fn":"metricUnitsToNumber","args":[" 124k"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":75}}
+{"fn":"metricUnitsToNumber","args":["　124g"],"ok":124000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":76}}
+{"fn":"metricUnitsToNumber","args":[" 124t"],"ok":124000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":77}}
+{"fn":"metricUnitsToNumber","args":["᠎124q"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":78}}
+{"fn":"metricUnitsToNumber","args":["İ"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":79}}
+{"fn":"metricUnitsToNumber","args":["İk"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":80}}
+{"fn":"metricUnitsToNumber","args":["İK"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":81}}
+{"fn":"metricUnitsToNumber","args":["K"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":82}}
+{"fn":"metricUnitsToNumber","args":["Kk"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":83}}
+{"fn":"metricUnitsToNumber","args":["kK"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":84}}
+{"fn":"metricUnitsToNumber","args":["1K1"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":85}}
+{"fn":"metricUnitsToNumber","args":["1k2"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":86}}
+{"fn":"metricUnitsToNumber","args":["0.0000000000000000000001k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":87}}
+{"fn":"metricUnitsToNumber","args":["-0.00000000000000000001k"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":88}}
+{"fn":"metricUnitsToNumber","args":["999999999999999999999"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":89}}
+{"fn":"metricUnitsToNumber","args":["999999999999999999999q"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":90}}
+{"fn":"metricUnitsToNumber","args":["12345678901234567890"],"ok":12345678901234567000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":91}}
+{"fn":"metricUnitsToNumber","args":["12345678901234567890k"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":92}}
+{"fn":"metricUnitsToNumber","args":["1e-400"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":93}}
+{"fn":"metricUnitsToNumber","args":["-1e-400"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":94}}
+{"fn":"metricUnitsToNumber","args":["1e-400k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":95}}
+{"fn":"metricUnitsToNumber","args":["1e308"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":96}}
+{"fn":"metricUnitsToNumber","args":["1e308k"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":97}}
+{"fn":"metricUnitsToNumber","args":["-1e308k"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":98}}
+{"fn":"metricUnitsToNumber","args":["1e-323k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":99}}
+{"fn":"metricUnitsToNumber","args":["123456789.123456789"],"ok":123456789,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":100}}
+{"fn":"metricUnitsToNumber","args":["-123456789.123456789m"],"ok":-123456789123456,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":101}}
+{"fn":"metricUnitsToNumber","args":["999.95"],"ok":1000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":102}}
+{"fn":"metricUnitsToNumber","args":["-999.95"],"ok":-1000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":103}}
+{"fn":"metricUnitsToNumber","args":["0.0001"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":104}}
+{"fn":"metricUnitsToNumber","args":["0.001"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":105}}
+{"fn":"metricUnitsToNumber","args":["0.09999999999999999"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":106}}
+{"fn":"metricUnitsToNumber","args":["1.7976931348623157e308"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":107}}
+{"fn":"metricUnitsToNumber","args":["5e-324"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":108}}
+{"fn":"metricUnitsToNumber","args":["5e-324k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":109}}
+{"fn":"metricUnitsToNumber","args":["1e15"],"ok":1000000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":110}}
+{"fn":"metricUnitsToNumber","args":["1e16"],"ok":10000000000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":111}}
+{"fn":"metricUnitsToNumber","args":["1e18k"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":112}}
+{"fn":"metricUnitsToNumber","args":["9007199254740993"],"ok":9007199254740992,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":113}}
+{"fn":"metricUnitsToNumber","args":["0.0000000000000001k"],"ok":0,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":114}}
+{"fn":"metricUnitsToNumber","args":["1000000000000000000000"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":115}}
+{"fn":"metricUnitsToNumber","args":["100000000000000000000000"],"ok":1,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":116}}
+{"fn":"metricUnitsToNumber","args":["124\tk"],"ok":124000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":117}}
+{"fn":"metricUnitsToNumber","args":["  -124.9g"],"ok":-124900000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":118}}
+{"fn":"metricUnitsToNumber","args":["+.5m"],"ok":500000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":119}}
+{"fn":"metricUnitsToNumber","args":["-.5m"],"ok":-500000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":120}}
+{"fn":"metricUnitsToNumber","args":["1e+3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":121}}
+{"fn":"metricUnitsToNumber","args":["1E3m"],"ok":1000000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":122}}
+{"fn":"metricUnitsToNumber","args":["1e-3g"],"ok":1000000,"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":123}}
+{"fn":"metricUnitsToNumber","args":["😀k"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":124}}
+{"fn":"metricUnitsToNumber","args":["a😀"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":125}}
+{"fn":"metricUnitsToNumber","args":["😀"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":126}}
+{"fn":"metricUnitsToNumber","args":["ǅk"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":127}}
+{"fn":"metricUnitsToNumber","args":["ßk"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":128}}
+{"fn":"metricUnitsToNumber","args":["ﬁk"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":129}}
+{"fn":"metricUnitsToNumber","args":["İm"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"/tmp/tmp.VMxNW0LnBE/inputs.jsonl","line":130}}
+{"fn":"metricUnitsToNumber","args":["124"],"ok":124,"post":true,"from":{"source":"tests","test":"metricUnitsToNumber tests > plain number","file":"packages/utility-features/utilities/src/metricUnitsToNumber.test.ts","line":12}}
+{"fn":"metricUnitsToNumber","args":["124k"],"ok":124000,"post":true,"from":{"source":"tests","test":"metricUnitsToNumber tests > with k suffix","file":"packages/utility-features/utilities/src/metricUnitsToNumber.test.ts","line":16}}
+{"fn":"metricUnitsToNumber","args":["124m"],"ok":124000000,"post":true,"from":{"source":"tests","test":"metricUnitsToNumber tests > with m suffix","file":"packages/utility-features/utilities/src/metricUnitsToNumber.test.ts","line":20}}

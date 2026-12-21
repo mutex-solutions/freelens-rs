@@ -1,0 +1,206 @@
+{"fn": "artifactKey", "args": [{"platform": "darwin", "arch": "x64"}]}
+{"fn": "artifactKey", "args": [{"platform": "darwin", "arch": "arm64"}]}
+{"fn": "artifactKey", "args": [{"platform": "linux", "arch": "x64"}]}
+{"fn": "artifactKey", "args": [{"platform": "linux", "arch": "arm64"}]}
+{"fn": "artifactKey", "args": [{"platform": "windows", "arch": "x64"}]}
+{"fn": "artifactKey", "args": [{"platform": "windows", "arch": "arm64"}]}
+{"fn": "artifactKey", "args": [{"platform": "win32", "arch": "x64"}]}
+{"fn": "artifactKey", "args": [{"platform": "linux"}]}
+{"fn": "artifactKey", "args": [{"arch": "arm64"}]}
+{"fn": "artifactKey", "args": [{}]}
+{"fn": "artifactKey", "args": [{"platform": null, "arch": null}]}
+{"fn": "artifactKey", "args": [{"platform": 0, "arch": false}]}
+{"fn": "artifactKey", "args": [{"platform": {"a": 1}, "arch": ["x", "y"]}]}
+{"fn": "artifactKey", "args": [{"platform": "linux", "arch": "arm64", "extra": true}]}
+{"fn": "artifactKey", "args": [{"$undefined": true}]}
+{"fn": "isArchived", "args": [{"tool": "helm"}]}
+{"fn": "isArchived", "args": [{"tool": "kubectl"}]}
+{"fn": "isArchived", "args": [{"tool": "freelens-k8s-proxy"}]}
+{"fn": "isArchived", "args": [{"tool": "Helm"}]}
+{"fn": "isArchived", "args": [{"tool": ""}]}
+{"fn": "isArchived", "args": [{"tool": null}]}
+{"fn": "isArchived", "args": [{"tool": ["helm"]}]}
+{"fn": "isArchived", "args": [{}]}
+{"fn": "isArchived", "args": [{"$undefined": true}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "darwin", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "linux", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0.4.2", "platform": "windows", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "darwin", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "linux", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.32.3", "platform": "windows", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "darwin", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "linux", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "3.17.3", "platform": "windows", "arch": "arm64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": " 1.2.3 ", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "v1.2.3", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.2.3-β.🙂", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.2.3+build.01/github", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": " 1.2.3 ", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "v1.2.3", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.2.3-β.🙂", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.2.3+build.01/github", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": " 1.2.3 ", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "v1.2.3", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.2.3-β.🙂", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.2.3+build.01/github", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": null, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": true, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": 0, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "win32", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "Windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": ["windows"], "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": {"a": 1}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": {"$undefined": true}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": null}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": true}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": 0}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": "amd64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": "X64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": ["x64"]}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": {"a": 1}}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "darwin", "arch": {"$undefined": true}}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": null, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": true, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": false, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": 0, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": 42, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": -1.5, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "x", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": ["a", 1], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": [], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": {"a": 1}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": {"$undefined": true}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "linux"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "freelens-k8s-proxy", "version": "1.0.0", "platform": "linux", "arch": "x64", "extra": [1, 2]}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": null, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": true, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": 0, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "win32", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "Windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": ["windows"], "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": {"a": 1}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": {"$undefined": true}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": null}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": true}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": 0}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": "amd64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": "X64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": ["x64"]}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": {"a": 1}}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "darwin", "arch": {"$undefined": true}}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": null, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": true, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": false, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": 0, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": 42, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": -1.5, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "x", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": ["a", 1], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": [], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": {"a": 1}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": {"$undefined": true}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "linux"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "kubectl", "version": "1.0.0", "platform": "linux", "arch": "x64", "extra": [1, 2]}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": null, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": true, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": 0, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "win32", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "Windows", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": ["windows"], "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": {"a": 1}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": {"$undefined": true}, "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": null}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": true}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": 0}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": "amd64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": "X64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": ["x64"]}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": {"a": 1}}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "darwin", "arch": {"$undefined": true}}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": null, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": true, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": false, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": 0, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": 42, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": -1.5, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "x", "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": ["a", 1], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": [], "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": {"a": 1}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": {"$undefined": true}, "platform": "darwin", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "linux"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "helm", "version": "1.0.0", "platform": "linux", "arch": "x64", "extra": [1, 2]}]}
+{"fn": "describeArtifact", "args": [{"tool": "Helm", "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "KUBECTL", "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "", "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": "k8s-proxy", "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": null, "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": {"$undefined": true}, "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"tool": 0, "version": "1.0.0", "platform": "linux", "arch": "x64"}]}
+{"fn": "describeArtifact", "args": [{"$undefined": true}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": "0.4.2", "kubectl": "1.32.3", "helm": "3.17.3"}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": "0.4.2", "kubectl": "1.32.3", "helm": "3.17.3", "extra": "x"}]}
+{"fn": "describeAllArtifacts", "args": [{"helm": "3.17.3", "kubectl": "1.32.3", "freelens-k8s-proxy": "0.4.2"}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": null, "kubectl": 42, "helm": {"a": 1}}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": "", "kubectl": "", "helm": ""}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": " 0.1.0 ", "kubectl": "1.2.3-β.🙂", "helm": "héllm-日本"}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": ["0", "1"], "kubectl": true, "helm": 1.5}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": "0.4.2"}]}
+{"fn": "describeAllArtifacts", "args": [{"freelens-k8s-proxy": "0.4.2", "kubectl": "1.32.3"}]}
+{"fn": "describeAllArtifacts", "args": [{"helm": "3.17.3"}]}
+{"fn": "describeAllArtifacts", "args": [{}]}
+{"fn": "describeAllArtifacts", "args": [0]}
+{"fn": "describeAllArtifacts", "args": [42]}
+{"fn": "describeAllArtifacts", "args": [true]}
+{"fn": "describeAllArtifacts", "args": ["freelens-k8s-proxy"]}
+{"fn": "describeAllArtifacts", "args": [{"$undefined": true}]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/valid-minimal.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/valid-full.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/valid-whitespace.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/valid-empty-extra.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/valid-invalid-utf8-in-string.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/subdir/valid-nested.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-empty.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-syntax.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-bom.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-no-config.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-config-null.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-config-array.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-config-string.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-empty-version.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-number-version.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-null-version.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-missing-version.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-json-null.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-json-array.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-json-string.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-json-number.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-json-bool.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/invalid-utf8.json"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures/subdir"]}
+{"fn": "readToolVersions", "args": ["/home/mishuhashi/workspace/hiento09/freelens/rust/ensure-binaries-artifacts-rs/fixtures"]}
+{"fn": "readToolVersions", "args": [""]}

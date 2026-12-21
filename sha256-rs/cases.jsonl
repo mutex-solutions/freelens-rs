@@ -1,0 +1,243 @@
+{"fn":"sha256Hex","args":["x"],"ok":"2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881","post":true}
+{"fn":"sha256Hex","args":[[]],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[23]}],"ok":"8f11b05da785e43e713d03774c6bd3405d99cd3024af334ffd68db663aa37034","post":true}
+{"fn":"sha256Hex","args":["日本語のテキスト"],"ok":"d4192d3b01dfa9f5b08388f13e5c7492e3cfdc5611bf8c77784dc97523f03efb","post":true}
+{"fn":"sha256Hex","args":[{}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":["abc"],"ok":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","post":true}
+{"fn":"sha256Hex","args":[{"a":"b"}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[85]}],"ok":"a25513c7e0f6eaa80a3337ee18081b9e2ed09e00af8531c8f7bb2542764027e7","post":true}
+{"fn":"sha256Hex","args":["ΣΊΣΥΦΟΣ"],"ok":"5b04c6021d490c76e976b01f599560293d202f4aecb24178b2d793f3b08a8745","post":true}
+{"fn":"sha256Hex","args":["é.leading"],"ok":"85f3b5950c641d8e5f96a9961745eb9c5b0c010822940bf237f49f8ab2be299e","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[]}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":[0],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":["abcHello World"],"ok":"84ca8fb02e63559d30ce906784d372ae37de68121b3f6598b0ea4a1477bce99e","post":true}
+{"fn":"sha256Hex","args":[{"a":{"b":"c"}}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":["a😀b😀cstraße"],"ok":"0e11caa966cd51ef08dd1e1d8684bf5684b7e5ad2aea99d7e03079f1d49ffdc2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[26,196]}],"ok":"b7b93a4094bef25d7d7c0de9c1dc9abf4ab162d56c089280084b33d5fb951acf","post":true}
+{"fn":"sha256Hex","args":[["a",1]],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":["ünïcödé"],"ok":"b09ad3e278dfb341468394a32f732467e2245b4b2876c3e15e0aaf1aa5ac242a","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[88,112,195]}],"ok":"beccfce617e2e3b0e5ba4333c163575b92d8cb5e1d3f900659cbf8bbdbf5dcb3","post":true}
+{"fn":"sha256Hex","args":["emoji 👍🏽 mix"],"ok":"7839fd7a65ab6e7d304ce23023e26614284e9c745c139718a7d4ac50e9db5330","post":true}
+{"fn":"sha256Hex","args":["hello"],"ok":"2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824","post":true}
+{"fn":"sha256Hex","args":[".leading"],"ok":"9c74491a21e8fc7a9b48d53d4432be058b3ae9771f0d6ce92881805dc8947feb","post":true}
+{"fn":"sha256Hex","args":["{name} has {count} items"],"ok":"42ff2ad309da81ff6c5bab2538b35b5e9561d56f9ee93b7e9a5af1d03b28c40a","post":true}
+{"fn":"sha256Hex","args":["é"],"ok":"bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[72,226,130,83]}],"ok":"63e6172be68403f181b8ba78524a7f6f28bfd5e3633cb798d9135527deab6843","post":true}
+{"fn":"sha256Hex","args":["ns:key.path"],"ok":"090ed4bc851381c01fc77d9df176dfe517adb082c4601d1e6241d0492bf78d83","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[84,132,87,209,4]}],"ok":"ae014c4664b326feef93c4a367f4205ccdd477ebb04b74944a41c0d8ad0539af","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[9,233,250,208,229]}],"ok":"c408aa2834ad6aa21301f4072b32515877c3e7292c13f32795ed79670dd6083a","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[218,177,55]}],"ok":"09a1836460d4d2b24a390cef4c78ea6bdc1b3f475ee4ab3518c05b24beb6108f","post":true}
+{"fn":"sha256Hex","args":["a😀b😀c"],"ok":"3b0fa9d763b5cb38e6cdd6c5d95ca5fea8cf1d5f54570b87b06f3c8c22fe47d1","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[227,106]}],"ok":"cc9dad04b02c578b7d1a38d688c5c8b0ca66527e0b1fbaa2b5d8b641fb7dd1ac","post":true}
+{"fn":"sha256Hex","args":["Hello World"],"ok":"a591a6d40bf420404a011733cfb7b190d62c65bf0bcda32b57b277d9ad9f146e","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[157,0,48,231]}],"ok":"a7ea830e826a0ee4eda3ab15f22d51733bdb89e90a5986334d7c18942aa7f537","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[131]}],"ok":"5ee0dd4d4840229fab4a86438efbcaf1b9571af94f5ace5acc94de19e98ea9ab","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[156,227]}],"ok":"5c1e7b0fc2d65010e590e9e552136ea738b943388c2a0940bcb6b1621dd043b1","post":true}
+{"fn":"sha256Hex","args":["a..b"],"ok":"f62b42414c514fa689d3e087ba397c602a4ba2c897f0ac2cb32cf770c3442bf2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[119,192,122,194]}],"ok":"4e31196bd21ad0941eb8fa03111cae0eeba289a1e412fbd2e760b865f07c3be9","post":true}
+{"fn":"sha256Hex","args":["a:b:c"],"ok":"b0ee04f880c4ff4261479e2e7822b7410aee4c7159f4185ad5b0d88a312b495e","post":true}
+{"fn":"sha256Hex","args":["straße"],"ok":"787f4770613d3824cbc89b6d5da90a123e41b07b90b45ea3738c216b14616140","post":true}
+{"fn":"sha256Hex","args":["a😀b😀cline1\nline2"],"ok":"c83e0c344594a5fa80768e0fe9f17056d56ec77f3b11d4e4aa8e71775970f9d6","post":true}
+{"fn":"sha256Hex","args":["tab\tseparated﻿bom"],"ok":"b09d805e740872c55f10e1e5d1644368e7d1abb566294e752cd4524d9ea14d49","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[97,87]}],"ok":"ff8d3e2ebe0cde8c93d2950e0cb6ec68305ee8f2d2514ff75a0c26550072bf00","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[221,181]}],"ok":"60c30d61ce156d4ccc7c920bdb4e8f8a3a119dce04455dbf750db9f5a3613d5c","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[124,157,26,192,197]}],"ok":"9f7fa9dc4e6111befd2206624a949ec03058df9163e683ee4a8cd2c74462b360","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[117,54]}],"ok":"71ea5f5b962198c5d0532765e7e92cdd0519456bb3d735297e535dcab17bf84d","post":true}
+{"fn":"sha256Hex","args":["﻿bom"],"ok":"2623148f0d047ef6feae63422c0d60741888ae7f45fd979ba232e1c975c14702","post":true}
+{"fn":"sha256Hex","args":["  padded  "],"ok":"3d4a55719d2ebc89e0e90d5c6ca663ba4871cb0aa98603cf716bf343db149465","post":true}
+{"fn":"sha256Hex","args":["a..bhello"],"ok":"305bb473073577c575b7905c0d77588acda8b6e77486583cc8f492e61316df83","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[195]}],"ok":"ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e","post":true}
+{"fn":"sha256Hex","args":["a.b.c"],"ok":"845e30448809e2bc8958eb025bfc795235d13b077a53d0c3abbd2385170dc9b8","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[119,254,211]}],"ok":"385b3f12730f554be707c383e926d1b864685f0f6a1ad16a8100943820681aaa","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[75,16,128,175]}],"ok":"19fd9a018ccc9374c9e89be861886cbe8d3c9646d304013dc9d68e8f76769b0c","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[140,10,38]}],"ok":"7c7e980b34f4ac94a5f2cba9fbd8d12bddb0ea63baacf8e1a420780272936c24","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[161,248,69]}],"ok":"03ac58f266d77c6332910c7f05b340640d1691e349aa5e3a031f796a9f0b4c81","post":true}
+{"fn":"sha256Hex","args":["trailing."],"ok":"44c12a4e432eba3f7fa634fd116eef3900ad9166688cb40c3f488ef3a5320316","post":true}
+{"fn":"sha256Hex","args":["key_name-1"],"ok":"4184db5447df2761afdd05c964791a1e85947449b0c6011b4c013245b7f065b3","post":true}
+{"fn":"sha256Hex","args":["src/a/b.ts"],"ok":"eb7041468cb32feadbbbcf82b6cf05326b26c717d315fc2a4cef3eaa16b0aaed","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[28,193,83,138,5]}],"ok":"6c5b6f52057409fe97971aa0a93836a044a65a7c9c93765c1d5f04eadfa6f15b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[193]}],"ok":"d1bbd73bb09190bfb883056771e22e997541ed20079793bf33975fe1654581c3","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[134,192,21,26,97]}],"ok":"a222fe57b73f1e4a88140c51b21591e2250b7a1b78352a1c84fcc3a372014c7e","post":true}
+{"fn":"sha256Hex","args":["Hello Worldé"],"ok":"391e153c160535dfa890f24219e11665ac5783f0fd1d51588b573d1ba811a230","post":true}
+{"fn":"sha256Hex","args":["ab"],"ok":"fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[246,229,175,6,170]}],"ok":"28f2f4120920aee3c5f45557c5462578081a2c27adb0ca7fbfbf44a17bdbfc55","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[164,181,225,180]}],"ok":"e2f2e4ac9834357fafdba10a7b7bb2abeee4092671acfb385ec1b0a8d52b3af0","post":true}
+{"fn":"sha256Hex","args":["./x/**/*.json"],"ok":"018071a777fc8b5655cf853a244fa7e3e4016e259f348d4cd4a25f30831dc6f0","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[163,53,227,161]}],"ok":"293a690c67600f00d34da39287b872f5f64c76c091bc10b7e7161304324479ed","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[66,24,13,203,77]}],"ok":"d11272fd98034a09582ab3474fd81bc495fa2540fbc55a13cc60b671c7d4f8f6","post":true}
+{"fn":"sha256Hex","args":[""],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[192,233,189,25,168]}],"ok":"36f4c38047a31c3268023a2387973d61d4b44395cc1b138d7a6184dd1f67026c","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[6,233]}],"ok":"048594f0ee315c385d24ce408fe67fa8e3b46a6a1456b9815673834a8bb99d3b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[89,142]}],"ok":"1c8507bee0fca4230ff8c34ea60d19c770977b6c5b094aaf76300d4810fcfebd","post":true}
+{"fn":"sha256Hex","args":["./x/**/*.json😀"],"ok":"5ba5ebe783b1814e2f6d30d0e8d81445fb179efb907bfe9e9e93961ed6a136da","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[246,11,164,153,232]}],"ok":"bf37deb7f91c0f4b5c0af09a8200d7189a257faaf3f7b30089354f45f8470ba3","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[54]}],"ok":"e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[202,155,72,23]}],"ok":"9cebad8a56febd61bedc2869c912ef419da3b9c39555758c4f9aa1bcb6a5aca0","post":true}
+{"fn":"sha256Hex","args":[true],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true}
+{"fn":"sha256Hex","args":["éHello World"],"ok":"51702b740acbe0530575fa2fc1e3f7100e654e702edf6848f79998fedeb71007","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[74,241,107]}],"ok":"fbd1d4e016e23901bd5fdaabf382c51c67309b4cb9e363581941ea43a5db2d8a","post":true}
+{"fn":"sha256Hex","args":["line1\nline2"],"ok":"683376e290829b482c2655745caffa7a1dccfa10afaa62dac2b42dd6c68d0f83","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[86]}],"ok":"de5a6f78116eca62d7fc5ce159d23ae6b889b365a1739ad2cf36f925a140d0cc","post":true}
+{"fn":"sha256Hex","args":["key_name-1.leading"],"ok":"824242ef43830cfd731100637bba04df444b30b64f500d8a159f1b4744b3495d","post":true}
+{"fn":"sha256Hex","args":["trailing.Hello World"],"ok":"aa38c7ed1fc40bdd9fd9ff61f113f7420c8bdb6716d053e1d75301a5f0def8c9","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[119,105]}],"ok":"97bb6198b18008ed8707408b39620e87ef2e76cb1e2b7787db8f54bc1bee82e7","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[207,191,100,236,6]}],"ok":"764986f06bbd7a4e818ed8a3626b22625656d1ca498196d53e7b4d8753d82963","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[206]}],"ok":"c337ded6f56c07205fb7b391654d7d463c9e0c726869523ae6024c9bec878878","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[92,228]}],"ok":"97fffc2165f002fe275400f8a2e4e21e7cd839a82562feca076faa1abbe5bc5f","post":true}
+{"fn":"sha256Hex","args":["abtab\tseparated"],"ok":"1ab664e2cc7adffbc4d1071ef3aed1d94ac0a47bf87f28c60e20b96858d5ba6d","post":true}
+{"fn":"sha256Hex","args":["hello world"],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9","post":true}
+{"fn":"sha256Hex","args":["a"],"ok":"ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[242,236,208,130]}],"ok":"1cc3e475f5ab7f50fa2b2016ab1b1aed90201c9da7a47bb049e644c800312b90","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[209,127,181,77]}],"ok":"28a0a5ab630e89b83687cddce0e3cd18d9674f831601b0f3688db9a9945ef5b0","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[29,23]}],"ok":"6f9c67eca1b461dd2b9d1d47a9016dd1985c4b654f305c01b70a3de348cca5c3","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[39,65,248]}],"ok":"24a96101dee37cf2a27a27ef0bb2b66152d45ae0602ab8f4f39ee6c4f29002d3","post":true}
+{"fn":"sha256Hex","args":["ababc"],"ok":"dc140e8b13ca3cb919c4277d32faea9a02102e0faa967818cca2967838fba612","post":true}
+{"fn":"sha256Hex","args":["emoji 👍🏽 mixa..b"],"ok":"effd4cdb7bfe7fd2bb32b5c6a2a9d136805409497bc61751f90398fa93337c96","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[49,50,19,70,103]}],"ok":"80112cd77a3f823e2674c61e3990554bd58f299c66b21aa0a0cc2e60c3beff15","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[198,57,44,36,97]}],"ok":"5fd1bd60a328b31470c692bbef8a0345f8151a45af2874734cedf20368b21390","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[162]}],"ok":"0a43b22d89fa2499be5c7704c9bf273260b0ca9588e4cd1897cd80f9c96cd97a","post":true}
+{"fn":"sha256Hex","args":[":ΣΊΣΥΦΟΣ"],"ok":"3f19cc437b04b27b7986a6845b298d7ff26a2b6a774bb4253d3c0a2f99b6098d","post":true}
+{"fn":"sha256Hex","args":["a..babc"],"ok":"802792af23317946b2f2bbc2540ea102d1ec8b8c224ebff4c898f37e7001408f","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[123,212]}],"ok":"e24695900d808fc144da5b58c844db224f49c59c1f237d9c8d5a68a6b7d8697a","post":true}
+{"fn":"sha256Hex","args":[":"],"ok":"e7ac0786668e0ff0f02b62bd04f45ff636fd82db63b1104601c975dc005f3a67","post":true}
+{"fn":"sha256Hex","args":["key_name-1{name} has {count} items"],"ok":"e529d7f314035d593277ff2154b4b55bf39bd2e1caec4fc021ce258baa0a85ac","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[13]}],"ok":"9d1e0e2d9459d06523ad13e28a4093c2316baafe7aec5b25f30eba2e113599c4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[199,172,38,244,141]}],"ok":"defd4f2e96d55e04127770ac03a2837bf936aae980610063869b148e0143bc00","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[144]}],"ok":"9e076ceaf246b6003d9c2680a2b4cf0bffd069805902b0b5edeebf49039fe4bd","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[247,248,255,5]}],"ok":"5bc66804590549217400359137e48c28da0445dccae5a449a88f3c053cb82791","post":true}
+{"fn":"sha256Hex","args":["src/a/b.tsa"],"ok":"37acd32db6b482a4cdc4f39aa1ae116d062d3f16a3606a27356520cd80b52137","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[41,187,123,147]}],"ok":"18f482e212233cf244862fa460b4e0440f70ae453abcace3e169d680a9793fe7","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[166,196,26]}],"ok":"89b666ad513a7623ab993827c4eaa9266d0fa5237013355f1bc87e062e0166a2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[76,66,149,10]}],"ok":"965ea46673431f01f16c8844b346d48872a0621a6d16845dddb4dc488c58946d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[175]}],"ok":"5a6e7a4754af8e7f47fc9493040d853e7b01e39d537cb1dd353c93b7ae58eb3d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[120,139,216,99]}],"ok":"44a6e91444391f449d8c535204c79f9d93a144015669121130ff5c3763f91ec2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[238,111,29,88]}],"ok":"c25947469fa907dd6fc7fd9b276656e71ccce8596a211ab48d983c97ae8dccb5","post":true}
+{"fn":"sha256Hex","args":["😀"],"ok":"f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[8,198,71,124,212]}],"ok":"6d82d89fceec33fe074fb1042cfdd33fe83f5c80bd4a86eadc16b1c93913c2e8","post":true}
+{"fn":"sha256Hex","args":["a.b.c日本語のテキスト"],"ok":"4e0a700951b2dd2b1b9feccb05dc764fa437b404783e344c09f5bd271e35d3d8","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[6]}],"ok":"67586e98fad27da0b9968bc039a1ef34c939b9b8e523a8bef89d478608c5ecf6","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[122,62,147,64]}],"ok":"f1e0166a82278ad148f52ab6a9de675bbd0f22358ba4f8f43270e4acc45e24ca","post":true}
+{"fn":"sha256Hex","args":["HELLO"],"ok":"3733cd977ff8eb18b987357e22ced99f46097f31ecb239e878ae63760e83e4d5","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[245,250,34]}],"ok":"4b038fe9912cf1e43131a746e5d870366c76fe19800e9b4b283a50060807733f","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[98]}],"ok":"3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d","post":true}
+{"fn":"sha256Hex","args":["aba"],"ok":"e124adcce1fb2f88e1ea799c3d0820845ed343e6c739e54131fcb3a56e4bc1bd","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[29]}],"ok":"1f18d650d205d71d934c3646ff5fac1c096ba52eba4cf758b865364f4167d3cd","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[180,173,124,235,139]}],"ok":"82e956b92c50b58d0a101599edbdebd2a4bcc63d92165c7b31c8710f6669d8f9","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[101,108,228,40,154]}],"ok":"decd55449992de8a7b6bd7d1e60558fc9f755ab58365d0aac35c0e81f7122245","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[204]}],"ok":"1dd8312636f6a0bf3d21fa2855e63072507453e93a5ced4301b364e91c9d87d6","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[128,138,198,216,151]}],"ok":"79407f0ae24492f797c0af5900b79e902c98289d2ba5e6e244ab69dc9274f076","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[227,104,62]}],"ok":"5ff5d2fb9bd6ca7b9a23b0289c26bdadf2a8d4f892516c5fefb68f125fdce223","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[241,177,64]}],"ok":"48963ce03b0fd2ef5c7eb5eca553e183fc731a86ad798ae022b9e5f0d0ef4d80","post":true}
+{"fn":"sha256Hex","args":["ahello"],"ok":"d8b21f4b9c82345707d3ec19b13a9d9e773ccfbee57bf747008e0325ff67b8a5","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[141,179]}],"ok":"37f8f6f97fbc341b1cec800fbfb2cf07e461d40d61902e5ef7a9880607ac7db8","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[34]}],"ok":"8a331fdde7032f33a71e1b2e257d80166e348e00fcb17914f48bdb57a1c63007","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[223]}],"ok":"2ea970ff63aec5d7a014ca6447ec743d3ba37450b85ebdcbb582b089b0194fa2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[11,43,167,60]}],"ok":"2e289afdc98108356d94eb4ef931a88f4758217b55c7063f969bcd360319ff84","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[56,248,210]}],"ok":"cf09820be20eb6d4ec16ae5692a17f7962ef7278c211697322c3b46bbde738d5","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[134,240,10]}],"ok":"59dd198c78030b093ea707178cbc251f9175b0c2f8f7d6f6ca9a8d56f1ab1197","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[240,41,170]}],"ok":"d2fd6acfe951f7fcff289a282f57a0590fa5b92fa1bc26ebc350b8d34d972ed7","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[12,167]}],"ok":"3896f6f3cba9848870773319117e64de02e4b43255a71d4e48dde6bc0498e26b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[252,121,101,126,35]}],"ok":"a15a20dfc1ff784d55cc7145d889c6154ef497bb10a26f6521d8a01d0a939ba4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[58,100,72,153]}],"ok":"2367cb1a85c5a85003df86ad4dd028b4c9c453300fb55508a4f72cc2f850ce91","post":true}
+{"fn":"sha256Hex","args":["tab\tseparated"],"ok":"737304a727e038b1b7006995771a6087621516d1337a62877c80a7406b1d4b1c","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[71,38]}],"ok":"bbc6a533cdeb06606fc5c62281bedf662f2c7c9b6769d51bd3e4505842022c4b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[54,163,75,224,157]}],"ok":"5782fe9b8fa8d5fc889cb9cce42e47e39dd9e5ae49c72816c362d3a2f2d2649d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[125,210]}],"ok":"5bce57cd778f8185efac381e5942e55b373e422dbd0ee67a30bbebaa46213b17","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[92,85]}],"ok":"300f218594b1347a2a534eaec59de37623a1727f9fa6e5f10b11be9cb8799dab","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[249]}],"ok":"d52022534fa2dba3bb8a45809c425f42a5dd8786ef8d206fcff19c1fd66725b4","post":true}
+{"fn":"sha256Hex","args":["ns:key.pathhello world"],"ok":"f97b03cc5d57a223081fdf02bc4e311c9d2b15a8fc8f107be87ac7c6b152f9d6","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[202,97,192,113,215]}],"ok":"69b106495829071f5d61b337168c4ae433252b1d2a8f7f611cbe2282a5be7672","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[104,202,94,172,75]}],"ok":"19a31d9393ed57f400e9f1498abb119d41ea3d006bb4d7d3cb8641aaf2a7282e","post":true}
+{"fn":"sha256Hex","args":["a:b:c:"],"ok":"1e9965354977afcfd660b5d3988648af7c0f64f87eef904d5b1d59b863b8a7aa","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[80]}],"ok":"5c62e091b8c0565f1bafad0dad5934276143ae2ccef7a5381e8ada5b1a8d26d2","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[233]}],"ok":"de2e331d891ae267a7009cb45b4e8830f170e0c937288ea2731a1941c7a53b0d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[172,114,105,162]}],"ok":"1ceae76de286f29ecc3ca6299e95ac6d054e2e12bc7314f0f6f97e5073e30a43","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[238,1,20,250,143]}],"ok":"b96155f85e1950182446e347b4c78a67ec86992d6107095288078641a9d1edbc","post":true}
+{"fn":"sha256Hex","args":["{name} has {count} itemstab\tseparated"],"ok":"262067f784e2e4abe7d8deeb8e3fa5b97b52d4ee50055e72c59f3a954ee0bb2d","post":true}
+{"fn":"sha256Hex","args":["İstanbul"],"ok":"24ec8f72b5eac4594cf4401235af1639159192194e025495d4a1055ab0f6dc9b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[236,46,110,203]}],"ok":"ebcef6c9e50554d9f03cc7079cf4fd928f7a641c1d27619b41d37e9963145b3d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[200,186]}],"ok":"c57fc29b233dc2a6fb5fbe1bda95295f7bc3e29aed7a59df276d1f560a0d988a","post":true}
+{"fn":"sha256Hex","args":["a:b:cemoji 👍🏽 mix"],"ok":"4d5b2e96a41d0f790844858c5e6db5e171f5787d4a68109518a12fdc8e9d3445","post":true}
+{"fn":"sha256Hex","args":["trailing.emoji 👍🏽 mix"],"ok":"31f218b03492822ba9ec737707edcba2a24c4cf0faa66532c15ef9ba9bea72f4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[97,89,211,213]}],"ok":"85c6d010fe00871613cc93a5059d7ffedaa4ba8dd02db7a9623c61dd9d1da363","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[190,96,41,254,0]}],"ok":"106448bd9259fdb8489bd6ad01895e52cf27f360f620ee91d79666006c9ad589","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[48,234,135,39,242]}],"ok":"2f0cb2d8a8156a84208c1b62b422f050e41b28975aaf0aebc3c683a73d272bd9","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[57,217,123,68,238]}],"ok":"e0e11f3ab4f0248872c05f727f31fb85487c3eb35f6b8de01f8f42af1a1936d4","post":true}
+{"fn":"sha256Hex","args":["Hello Worldünïcödé"],"ok":"0a16a7495c6da85b4c825e5146df0d917bc2c36368d64379990703498effbc06","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[134,161]}],"ok":"8372bb294130d28793c6d8e46d71262b6eb35aadb3f057cfc6c70233d2decf29","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[185,90,104,87,94]}],"ok":"35413889c9f8de1537fa1462d95e33abb8e4297b8d529a20e5c3ecf0490d8380","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[215,62,90]}],"ok":"51697f0d5093e8a2f52d47a325721b44ceeb790427a3fa657b0cf735d39c3054","post":true}
+{"fn":"sha256Hex","args":["a.b.cHello World"],"ok":"65338280a58f4c86d953fc10b634ab15388967ae358321a1d537b60c54937ba4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[16,11]}],"ok":"fe5cd61f2088b17ead633ff8dabb0b01566c6e3967f2672b7b7322c549d93407","post":true}
+{"fn":"sha256Hex","args":[null],"error":"Cannot read properties of null (reading 'buffer')","error_type":"TypeError","post":true}
+{"fn":"sha256Hex","args":["ns:key.path{name} has {count} items"],"ok":"347d0b5c535bdfee139a207ae20e5d01e6b327d10af64546673afdf79e61bcb1","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[65,118,76,137]}],"ok":"fef00dccf9fabef300c7bc13c232a701a8e84942249b09f0ae8753043bfbd4e4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[18]}],"ok":"f299791cddd3d6664f6670842812ef6053eb6501bd6282a476bbbf3ee91e750c","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[177,46,89]}],"ok":"6558d1b91886ea906de8557665953b3d4b817453a37311bd05fc60c0a8f430c1","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[251,135]}],"ok":"bff86dc14d8e7ab302b923c12095c49321bb6b261070268ad8853ed7872b0f0b","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[206,55,145,98,80]}],"ok":"8948398a0f345c2ca0417fb4f73d08be9fd1237c593d42134ebfa9c26a31f5a1","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[26]}],"ok":"58f7b0780592032e4d8602a3e8690fb2c701b2e1dd546e703445aabd6469734d","post":true}
+{"fn":"sha256Hex","args":["ns:key.pathab"],"ok":"10f0e1a99ea095c5067ea5da94a57485e8834dc9378a7259fcf2a8eaaa5cb908","post":true}
+{"fn":"sha256Hex","args":["Hello World:"],"ok":"1a073e47acd64fbd9f90f4573f9e279e8e1d4b0b560f9f1aa8a23112695a0cda","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[62,156,160,114]}],"ok":"71f152bd0055b13f0ef26c3a01bc8394661d73567dc734124981afd583b18c33","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[140,177]}],"ok":"d08d22cd08d7151a3a6aeacef2b75a3fd593fe3f97874a8f36d9386fa06199cd","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[181,17]}],"ok":"c6882deeff208326cbdeae5d5a3bd4788228bbe98be67e13c4d904adac02926a","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[41,110,105,28]}],"ok":"60e2b8a8288aebb6e8466dcc47031e64544f201e8415f6ddcba07e8c26754099","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[93,134]}],"ok":"550eb6a694be00f46e9a63c6513bec62a9b3d195cc8a05c5a0e3849391368cab","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[76,159,174]}],"ok":"56d5662d0c1a552e842f7fac0fc396fa9823cb23f0bc0565820d858ab30eb352","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[180,90,46,139]}],"ok":"e0435e220637934c1ded0c5b42ac0c1cc5a1cafa95cec53e1dbcf04cee2c7e1f","post":true}
+{"fn":"sha256Hex","args":["İstanbulhello world"],"ok":"8cd029396d110f5d4fcda5be552847be2daad802ad608bcdfde439e71ba39ce4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[244,180,206,145,124]}],"ok":"29dff7ca0176064c126d3657b8698f328a15de7d68b203dbce735410d5a2eda1","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[9,48,149,75,50]}],"ok":"0ea32dfda14004c20f9e887c6513b36743970f5afd8bad5c6aeb34fb0595efa4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[89,252,49]}],"ok":"aa0d856cf69ab9f23eb634b53fc60a3c039e573944b75f7a2f660c3539eabb50","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[81]}],"ok":"4ae81572f06e1b88fd5ced7a1a000945432e83e1551e6f721ee9c00b8cc33260","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[235,62]}],"ok":"87bfb34d905bf7d2f58fe7a6fae4f8fc7653ffdc3b6f4ed531e51ca380e29ad6","post":true}
+{"fn":"sha256Hex","args":["straßeHello World"],"ok":"f30fee57c2ff88bec18ce5a9113c6ce724ef921c9a7228166251b489fdacb9b6","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[254,211,197,107,255]}],"ok":"2fbcd1da15dd5ca56a7feef94c8deadb764f48ddcf64e437dd90de6c4bda5dd5","post":true}
+{"fn":"sha256Hex","args":["﻿boma:b:c"],"ok":"7d1c5b27595db11f8cd4bedf1a66cae8de4da6a8b78339dcc10e251e06d7b09d","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[214,172,103,89]}],"ok":"182e10860b30bfc123ecec3ffded0dcd97d2fd2c07de6f16397fe416efe5aabd","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[25]}],"ok":"68aa2e2ee5dff96e3355e6c7ee373e3d6a4e17f75f9518d843709c0c9bc3e3d4","post":true}
+{"fn":"sha256Hex","args":[{"$bytes":[130,176,193]}],"ok":"e69125243274c700fff72f2000bb3dc02375a72c3ce60042cb1a3d718c60bb4c","post":true}
+{"fn":"sha256Hex","args":[""],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":1}}
+{"fn":"sha256Hex","args":["abc"],"ok":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":2}}
+{"fn":"sha256Hex","args":["hello world"],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":3}}
+{"fn":"sha256Hex","args":["Grüße 😀 café — 日本語"],"ok":"b26d2243b3ca91aa4c8484137a6a0ca5b07436128479ca326e8c9ddfbc1b4745","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":4}}
+{"fn":"sha256Hex","args":[{"$utf16":[97,55296,98]}],"ok":"05087813392efc16fe8ff448920c6328e53af865df39419436659d9ffda90f7b","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":5}}
+{"fn":"sha256Hex","args":[{"$utf16":[56320]}],"ok":"83d544ccc223c057d2bf80d3f2a32982c32c3c0db8e2674820da5064783fb097","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":6}}
+{"fn":"sha256Hex","args":[{"$utf16":[55296]}],"ok":"83d544ccc223c057d2bf80d3f2a32982c32c3c0db8e2674820da5064783fb097","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":7}}
+{"fn":"sha256Hex","args":[{"$utf16":[55357,56832]}],"ok":"f0443a342c5ef54783a111b51ba56c938e474c32324d90c3a60c9c8e3a37e2d9","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":8}}
+{"fn":"sha256Hex","args":[{"$utf16":[55357,56832,55357,56832]}],"ok":"91ad485bf369a67f134962f4726eac8fc299a51f1504fc6835210fb32c4890f1","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":9}}
+{"fn":"sha256Hex","args":[{"$utf16":[97,55296,55296,98]}],"ok":"df6bc292638d56dc79730424c8c70e0b90271d0ee49a96462e3b1c2fbc37b810","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":10}}
+{"fn":"sha256Hex","args":[{"$utf16":[97,56320,55296,98]}],"ok":"df6bc292638d56dc79730424c8c70e0b90271d0ee49a96462e3b1c2fbc37b810","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":11}}
+{"fn":"sha256Hex","args":[{"$utf16":[97,55296,120,56320]}],"ok":"e117f798e47b8458d093571c0cb42270aa163d908307d4ec8303cec7a07a3446","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":12}}
+{"fn":"sha256Hex","args":["é"],"ok":"bf12767b0f2a56b2190075bae8169f656e3ce8d6357d4aff184bc6c7ea48f9f6","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":13}}
+{"fn":"sha256Hex","args":["\u0000"],"ok":"6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":14}}
+{"fn":"sha256Hex","args":["a\u0000b\u0001c\n\t\r"],"ok":"2901ccc8b9095ec80921c6fddb79a824b676fea92073691170b9d90c23129eac","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":15}}
+{"fn":"sha256Hex","args":["﻿"],"ok":"f1945cd6c19e56b3c1c78943ef5ec18116907a4ca1efc40a57d48ab1db7adfc5","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":16}}
+{"fn":"sha256Hex","args":["👨‍👩‍👧‍👦"],"ok":"32b7d42dae221e37043eef14ee3525ad7c3c081364c26eb3652709873ee78f15","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":17}}
+{"fn":"sha256Hex","args":["привет мир"],"ok":"527c01ee137e87eaba739dc590ea562e9114057d3f7aba84ff429ba8ccf3b6ad","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":18}}
+{"fn":"sha256Hex","args":["مرحبا بالعالم"],"ok":"9262a0a791605071a500c1a15bef2d5efcc6c8f198567105e9ab364811377e9f","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":19}}
+{"fn":"sha256Hex","args":["한국어 텍스트"],"ok":"df3e7d371f512c92b07486de790c4cbc04b24148f107c588df2435ac3c255bf3","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":20}}
+{"fn":"sha256Hex","args":["aaaaa"],"ok":"ed968e840d10d2d313a870bc131a4e2c311d7ad09bdf32b3418147221f51a6e2","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":21}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"9f4390f8d30c2dd92ec9f095b65e2b9ae9b0a925a5258e241c9f1e910f734318","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":22}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"b35439a4ac6f0948b6d6f9e3c6af0f5f590ce20f1bde7090ef7970686ec6738a","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":23}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"7d3e74a05d7db15bce4ad9ec0658ea98e3f06eeecf16b4c6fff2da457ddc2f34","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":24}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":25}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"31eba51c313a5c08226adf18d4a359cfdfd8d2e816b13f4af952f7ea6584dcfb","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":26}}
+{"fn":"sha256Hex","args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"ok":"2f3d335432c70b580af0e8e1b3674a7c020d683aa5f73aaaedfdc55af904c21c","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":27}}
+{"fn":"sha256Hex","args":["😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"],"ok":"6cdc133ca65d6c19f4d46c190256aa4f58861302e3184b745ab8fc56356d23c8","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":28}}
+{"fn":"sha256Hex","args":["日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語日本語"],"ok":"a64cdf2037f5b6db15f6be4e3eda73166dbec96d673a30d74645b6ee50077553","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":29}}
+{"fn":"sha256Hex","args":["freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens "],"ok":"4dbdaea086a08f3e2997fdc6a14aeba9b4020f28fd461586417f92b941d18dee","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":30}}
+{"fn":"sha256Hex","args":[{"$bytes":[0,1,127,128,254,255]}],"ok":"a1d8748d0dbe0c9f4f6769346e7b14f8c57cbd636ef40dd40a21b96d7e78aa39","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":31}}
+{"fn":"sha256Hex","args":[{"$bytes":[]}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":32}}
+{"fn":"sha256Hex","args":[{"$bytes":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]}],"ok":"f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":33}}
+{"fn":"sha256Hex","args":[{"$buffer":[104,101,108,108,111,32,119,111,114,108,100]}],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9","post":true,"from":{"source":"inputs","file":"rust/sha256-rs/inputs.jsonl","line":34}}
+{"fn":"sha256Hex","args":["hello world"],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for an ASCII string","file":"packages/utility-features/utilities/src/sha256.test.ts","line":23}}
+{"fn":"sha256Hex","args":["Grüße 😀 café — 日本語"],"ok":"b26d2243b3ca91aa4c8484137a6a0ca5b07436128479ca326e8c9ddfbc1b4745","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for a non-ASCII string","file":"packages/utility-features/utilities/src/sha256.test.ts","line":23}}
+{"fn":"sha256Hex","args":[""],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for an empty string","file":"packages/utility-features/utilities/src/sha256.test.ts","line":23}}
+{"fn":"sha256Hex","args":["freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens freelens "],"ok":"4dbdaea086a08f3e2997fdc6a14aeba9b4020f28fd461586417f92b941d18dee","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for a string longer than one SHA-256 block","file":"packages/utility-features/utilities/src/sha256.test.ts","line":23}}
+{"fn":"sha256Hex","args":[{"$utf16":[97,55296,98]}],"ok":"05087813392efc16fe8ff448920c6328e53af865df39419436659d9ffda90f7b","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for a string with a lone surrogate","file":"packages/utility-features/utilities/src/sha256.test.ts","line":23}}
+{"fn":"sha256Hex","args":[{"$bytes":[0,1,127,128,254,255]}],"ok":"a1d8748d0dbe0c9f4f6769346e7b14f8c57cbd636ef40dd40a21b96d7e78aa39","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for a Uint8Array","file":"packages/utility-features/utilities/src/sha256.test.ts","line":31}}
+{"fn":"sha256Hex","args":[{"$bytes":[]}],"ok":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for an empty Uint8Array","file":"packages/utility-features/utilities/src/sha256.test.ts","line":31}}
+{"fn":"sha256Hex","args":[{"$buffer":[104,101,108,108,111,32,119,111,114,108,100]}],"ok":"b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9","post":true,"from":{"source":"tests","test":"sha256Hex > matches node:crypto for a Buffer","file":"packages/utility-features/utilities/src/sha256.test.ts","line":31}}
+{"fn":"sha256Hex","args":["abc"],"ok":"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","post":true,"from":{"source":"tests","test":"sha256Hex > returns the known digest of 'abc'","file":"packages/utility-features/utilities/src/sha256.test.ts","line":35}}

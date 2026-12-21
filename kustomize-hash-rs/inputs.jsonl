@@ -1,0 +1,70 @@
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": null}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"$undefined": true}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": "text"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": 42}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": []}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": [1, "a", null, {"$undefined": true}]}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"a": 1, "b": "2", "c": true, "d": false, "e": null}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"a": {"$undefined": true}, "b": 1}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"nested": {"x": {"$undefined": true}, "y": [{"z": {"$undefined": true}}]}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"n": {"$num": "NaN"}, "i": {"$num": "Infinity"}, "ni": {"$num": "-Infinity"}, "z": {"$num": "-0"}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"big": 1e21, "small": 0.0000001, "frac": 1.5, "neg": -12.25}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"htmlish": "<a href=\"x\">&</a>", "seps": "\u2028\u2029", "ctrl": "\u0000\u0001\u001f\u007f", "esc": "\\ \" \b \f \n \r \t"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"lone": {"$utf16": [55296]}, "pair": {"$utf16": [55357, 56832]}, "mixed": {"$utf16": [97, 56320, 98]}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"é": "x", "～": "z", "😀": "y", "": "empty", "10": "ten", "2": "two"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"<&>\"\\\u2028": "key"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": {}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": {"a": "b"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": null}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": []}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": "str"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": 7}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": true}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": {"$undefined": true}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "stringData": {"ignored": "yes"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "metadata": {"name": "any-name"}}, {"kind": "ConfigMap", "metadata": {"name": "other-name"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": null}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": {"$undefined": true}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": ""}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "data": {"k": "v"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "stringData": {}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "stringData": {"s": "t"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "stringData": null}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "stringData": []}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "stringData": "no"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": "Opaque", "binaryData": {"ignored": "yes"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "type": 5}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "data": {"d": {"a": [1, {"b": null}], "c": {"$num": "NaN"}}}, "stringData": {"z": 1, "a": 2}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"a": {"$object": {"$undefined": true}}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"d": {"$date": "2020-01-02T03:04:05.000Z"}, "r": {"$regexp": {"source": "a+", "flags": "g"}}, "m": {"$map": [["a", 1]]}, "s": {"$set": [1]}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"u": {"$bytes": [1, 2, 255]}, "b": {"$buffer": [104, 105]}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": {"$date": "2020-01-02T03:04:05.000Z"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Secret", "stringData": {"$bytes": [1, 2]}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "stringData": {"ignored": true}, "binaryData": {"included": "yes"}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"big": {"$bigint": "123456789012345678901234567890"}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "binaryData": {"big": {"$bigint": "1"}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "Deployment"}]}
+{"fn": "kustomizeHash", "args": [{"kind": "configmap"}]}
+{"fn": "kustomizeHash", "args": [{"kind": ""}]}
+{"fn": "kustomizeHash", "args": [{"kind": " ConfigMap"}]}
+{"fn": "kustomizeHash", "args": [{"kind": null}]}
+{"fn": "kustomizeHash", "args": [{"kind": {"$undefined": true}}]}
+{"fn": "kustomizeHash", "args": [{"kind": 5}]}
+{"fn": "kustomizeHash", "args": [{"kind": true}]}
+{"fn": "kustomizeHash", "args": [{"kind": ["ConfigMap", "Secret"]}]}
+{"fn": "kustomizeHash", "args": [{"kind": {"a": 1}}]}
+{"fn": "kustomizeHash", "args": [{}]}
+{"fn": "kustomizeHash", "args": [null]}
+{"fn": "kustomizeHash", "args": [{"$undefined": true}]}
+{"fn": "kustomizeHash", "args": [42]}
+{"fn": "kustomizeHash", "args": ["ConfigMap"]}
+{"fn": "kustomizeHash", "args": [true]}
+{"fn": "kustomizeHash", "args": [[]]}
+{"fn": "kustomizeHash", "args": [{"$object": {"kind": "ConfigMap", "data": {"a": "1"}}}]}
+{"fn": "kustomizeHash", "args": [{"$date": "2020-01-02T03:04:05.000Z"}]}
+{"fn": "kustomizeHash", "args": [{"$map": [["kind", "ConfigMap"]]}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"m": {"$map": [["kind", "ConfigMap"]]}, "s": {"$set": ["a"]}, "re": {"$regexp": {"source": "x", "flags": ""}}, "dt": {"$date": "invalid"}}}]}
+{"fn": "kustomizeHash", "args": [{"kind": "ConfigMap", "data": {"obj": {"$object": {"kind": "ConfigMap"}}, "num": {"$object": {"$num": "NaN"}}}}]}

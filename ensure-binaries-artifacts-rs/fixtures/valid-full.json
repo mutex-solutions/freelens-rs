@@ -1,0 +1,11 @@
+{
+  "name": "freelens",
+  "version": "1.0.0",
+  "config": {
+    "k8sProxyVersion": "0.4.2",
+    "bundledKubectlVersion": "v1.32.3-extra.1",
+    "bundledHelmVersion": "3.17.3",
+    "otherSetting": true
+  },
+  "extra": [1, 2, 3]
+}

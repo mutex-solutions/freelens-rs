@@ -1,0 +1,2 @@
+{"fn":"namedCaptures","args":[{"$regexp":{"source":"^(?<key>\\w+)=(?<value>\\w+)$","flags":""}},"answer=42"]}
+{"fn":"namedCaptures","args":[{"$regexp":{"source":"(?<word>\\w+)","flags":"g"}},"hello"]}

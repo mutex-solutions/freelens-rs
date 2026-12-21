@@ -1,0 +1,658 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+import { Logs } from "./Sessions";
+import { Editor } from "./Editor";
+import { Inspect, Metrics } from "./Inspect";
+import { ReleaseFiles } from "./Registry";
+import { desk } from "../workspace";
+import { runInAction } from "mobx";
+import type { ReactNode } from "react";
+import { observer } from "mobx-react";
+import type { ResourceSummary } from "../api";
+import { store } from "../store";
+import type { DetailTab } from "../store";
+import { DIAGNOSABLE_KINDS } from "../views";
+import {
+  asRecord,
+  formatTimestamp,
+  helmField,
+  planAction,
+  planExpired,
+  planStatusTone,
+  planTargets,
+  riskTone,
+  severityTone,
+  shortId,
+  statusTone,
+} from "../format";
+import { Badge } from "./Badge";
+import { DiffView } from "./DiffView";
+import { ErrorState, LoadingState } from "./StateViews";
+
+function PanelShell({
+  title,
+  subtitle,
+  children,
+  headerExtra,
+}: {
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+  headerExtra?: ReactNode;
+}) {
+  return (
+    <>
+      <div className="detail-header">
+        <div className="detail-heading">
+          <div className="detail-title">{title}</div>
+          {subtitle ? <div className="detail-sub">{subtitle}</div> : null}
+        </div>
+        <div className="detail-header-actions">
+          {headerExtra}
+          <button
+            className="icon-btn"
+            onClick={() => store.clearSelection()}
+            aria-label="Close details"
+            title="Close details"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div className="detail-body">{children}</div>
+    </>
+  );
+}
+
+function CompactSummaryTable({ items }: { items: ResourceSummary[] }) {
+  return (
+    <table className="compact-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Ready</th>
+          <th>Restarts</th>
+          <th>Age</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((item, index) => (
+          <tr key={`${item.uid ?? item.name}:${index}`}>
+            <td className="cell-name">{item.name}</td>
+            <td>
+              <Badge tone={statusTone(item.status)}>{item.status || "—"}</Badge>
+            </td>
+            <td>{item.ready ?? "—"}</td>
+            <td>{item.restarts != null ? String(item.restarts) : "—"}</td>
+            <td>{item.age}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function CompactEventTable({ items, clickable = false }: { items: ResourceSummary[]; clickable?: boolean }) {
+  return (
+    <table className="compact-table">
+      <thead>
+        <tr>
+          <th>Last seen</th>
+          <th>Type</th>
+          <th>Reason</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((item, index) => (
+          <tr
+            key={`${item.uid ?? item.name}:${index}`}
+            className={clickable ? "clickable" : undefined}
+            onClick={clickable ? () => void store.openSummary(item, "events") : undefined}
+          >
+            <td>{item.columns["last_seen"] ?? item.age}</td>
+            <td>
+              <Badge tone={statusTone(item.status)}>{item.status || "—"}</Badge>
+            </td>
+            <td>{item.columns["reason"] ?? "—"}</td>
+            <td className="wrap-cell">{item.columns["message"] ?? "—"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+const ResourceDetail = observer(function ResourceDetail() {
+  const detail = store.detail;
+  const summary = detail?.summary ?? store.selectedSummary;
+  if (!summary) return null;
+  const kind = detail?.descriptor.kind ?? summary.kind;
+  const plural = store.selectedKindQuery ?? detail?.descriptor.plural ?? kind.toLowerCase();
+  const isPod = kind === "Pod";
+  const isNode = kind === "Node";
+  const canScale = ["Deployment", "StatefulSet", "ReplicaSet", "ReplicationController"].includes(kind);
+  const canRestart = ["Deployment", "StatefulSet", "DaemonSet"].includes(kind);
+  const nodeUnschedulable = isNode && asRecord(asRecord(detail?.object).spec).unschedulable === true;
+  const tabs: { id: DetailTab; label: string }[] = [];
+  if (detail) {
+    tabs.push({ id: "overview", label: "Overview" });
+    if (kind !== "Secret") tabs.push({ id: "yaml", label: "YAML" }, { id: "json", label: "JSON" });
+    if (isPod || isNode) tabs.push({ id: "metrics", label: "Metrics" });
+    tabs.push({ id: "events", label: `Events (${detail.events.length})` });
+    if (isPod) tabs.push({ id: "logs", label: "Logs" });
+    if (DIAGNOSABLE_KINDS.has(kind)) tabs.push({ id: "diagnose", label: "Diagnose" });
+  }
+
+  return (
+    <PanelShell
+      title={summary.name}
+      subtitle={`${kind}${summary.namespace ? ` · ${summary.namespace}` : " · cluster-scoped"}`}
+      headerExtra={
+        <button
+          className="btn btn-small"
+          onClick={() => void store.refreshDetail()}
+          disabled={store.detailLoading || store.detailRefreshing}
+          title="Reload this resource from the cluster"
+        >
+          {store.detailRefreshing ? "⟳ Refreshing…" : "⟳ Refresh"}
+        </button>
+      }
+    >
+      {store.detailLoading ? <LoadingState label="Loading resource details…" /> : null}
+      {store.detailError && !store.detailLoading ? (
+        <ErrorState
+          message={store.detailError}
+          onRetry={() => {
+            if (store.selectedSummary && store.selectedKindQuery) {
+              void store.openSummary(store.selectedSummary, store.selectedKindQuery);
+            }
+          }}
+        />
+      ) : null}
+      {detail && !store.detailLoading ? (
+        <>
+          <div className="summary-strip">
+            <Badge tone={statusTone(summary.status)}>{summary.status || "—"}</Badge>
+            {summary.ready ? <span>ready {summary.ready}</span> : null}
+            {summary.restarts != null ? <span>restarts {summary.restarts}</span> : null}
+            <span>age {summary.age}</span>
+            <span className="mono" title={summary.uid ?? ""}>
+              {shortId(summary.uid, 12)}
+            </span>
+          </div>
+
+          <div className="action-bar" aria-label="Change actions">
+            {isPod && (
+              <button
+                className="btn"
+                onClick={() =>
+                  desk.open({
+                    type: "terminal",
+                    item: summary,
+                    title: summary.name,
+                    containers: store.detailContainers,
+                  })
+                }
+              >
+                Shell
+              </button>
+            )}
+            {(isPod || kind === "Service") && (
+              <button
+                className="btn"
+                onClick={() =>
+                  desk.open({ type: "forwards", item: summary, title: "Forward · " + summary.name })
+                }
+              >
+                Forward
+              </button>
+            )}
+            {kind !== "Secret" && desk.prefs.assistant && (
+              <button
+                className="btn"
+                onClick={() => {
+                  runInAction(() => {
+                    desk.assistantItem = summary;
+                  });
+                  store.setView("assistant");
+                }}
+              >
+                Ask assistant
+              </button>
+            )}
+            {canScale ? (
+              <button className="btn" onClick={() => store.requestScale(detail.summary, plural, kind)}>
+                Scale…
+              </button>
+            ) : null}
+            {canRestart ? (
+              <button className="btn" onClick={() => store.requestRestart(detail.summary, plural, kind)}>
+                Restart…
+              </button>
+            ) : null}
+            {isPod ? (
+              <>
+                <button
+                  className="btn"
+                  onClick={() => store.requestDebug(detail.summary, store.detailContainers)}
+                >
+                  Debug pod…
+                </button>
+                <button
+                  className="btn"
+                  onClick={() => store.requestExec(detail.summary, store.detailContainers)}
+                >
+                  Exec…
+                </button>
+              </>
+            ) : null}
+            {isNode ? (
+              <button className="btn" onClick={() => store.requestCordon(detail.summary, nodeUnschedulable)}>
+                {nodeUnschedulable ? "Uncordon…" : "Cordon…"}
+              </button>
+            ) : null}
+            {isNode ? (
+              <button className="btn" onClick={() => store.requestDrain(detail.summary)}>
+                Drain…
+              </button>
+            ) : null}
+            <button
+              className="btn btn-danger"
+              onClick={() => store.requestDelete(detail.summary, plural, kind)}
+            >
+              Delete…
+            </button>
+          </div>
+
+          <div className="tabs" role="tablist">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={store.detailTab === tab.id}
+                className={`tab ${store.detailTab === tab.id ? "active" : ""}`}
+                onClick={() => store.setDetailTab(tab.id)}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+
+          {store.detailTab === "overview" && <Inspect detail={detail} />}
+          {store.detailTab === "metrics" && <Metrics detail={detail} />}
+          {kind !== "Secret" && store.detailTab === "yaml" ? (
+            <div className="tab-body">
+              <div className="hint-line">
+                Redacted by freelens-core: Secret data/stringData are removed and sensitive env values /
+                metadata are stripped.
+              </div>
+              <button
+                className="btn"
+                onClick={() => desk.open({ type: "yaml", title: summary.name + ".yaml", text: detail.yaml })}
+              >
+                Edit in dock
+              </button>
+              <Editor value={detail.yaml} />
+            </div>
+          ) : null}
+
+          {kind !== "Secret" && store.detailTab === "json" ? (
+            <div className="tab-body">
+              <div className="hint-line">Redacted JSON object returned by the core.</div>
+              <pre className="code-block">{JSON.stringify(detail.object, null, 2)}</pre>
+            </div>
+          ) : null}
+
+          {store.detailTab === "events" ? (
+            <div className="tab-body">
+              {detail.events_warning ? (
+                <div className="alert alert-warn">
+                  Some events could not be listed: {detail.events_warning}
+                </div>
+              ) : null}
+              {detail.events.length === 0 ? (
+                <div className="hint-line">No events found for this {kind.toLowerCase()}.</div>
+              ) : (
+                <CompactEventTable items={detail.events} clickable />
+              )}
+            </div>
+          ) : null}
+
+          {store.detailTab === "logs" && isPod ? (
+            <div className="tab-body">
+              <button
+                className="btn"
+                onClick={() => {
+                  desk.open({
+                    type: "logs",
+                    item: summary,
+                    containers: store.detailContainers,
+                    title: "Logs · " + summary.name,
+                  });
+                  store.clearSelection();
+                }}
+              >
+                Move to dock
+              </button>
+              <Logs item={summary} containers={store.detailContainers} />
+            </div>
+          ) : null}
+
+          {store.detailTab === "diagnose" && DIAGNOSABLE_KINDS.has(kind) ? (
+            <div className="tab-body diagnose">
+              {store.diagnoseLoading ? <LoadingState label="Diagnosing workload…" /> : null}
+              {store.diagnoseError && !store.diagnoseLoading ? (
+                <ErrorState message={store.diagnoseError} onRetry={() => void store.runDiagnose()} />
+              ) : null}
+              {store.diagnosis && !store.diagnoseLoading ? (
+                <>
+                  <div className="diagnose-head">
+                    <h3>Findings ({store.diagnosis.findings.length})</h3>
+                    <button
+                      className="btn btn-small"
+                      onClick={() => void store.runDiagnose()}
+                      disabled={store.diagnoseLoading}
+                    >
+                      ⟳ Re-run
+                    </button>
+                  </div>
+                  {store.diagnosis.findings.length === 0 ? (
+                    <div className="hint-line">No problems detected by the core diagnosis.</div>
+                  ) : (
+                    <ul className="finding-list">
+                      {store.diagnosis.findings.map((finding, index) => (
+                        <li
+                          key={`${finding.code}:${index}`}
+                          className={`finding finding-${finding.severity}`}
+                        >
+                          <Badge tone={severityTone(finding.severity)}>{finding.severity}</Badge>
+                          <div>
+                            <strong>{finding.code}</strong>
+                            <div>{finding.message}</div>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {store.diagnosis.next.length > 0 ? (
+                    <>
+                      <h3>Next steps</h3>
+                      <ol className="next-list">
+                        {store.diagnosis.next.map((step, index) => (
+                          <li key={index}>{step}</li>
+                        ))}
+                      </ol>
+                    </>
+                  ) : null}
+                  {store.diagnosis.logs_excerpt ? (
+                    <>
+                      <h3>
+                        Log excerpt
+                        {store.diagnosis.logs_pod ? ` · ${store.diagnosis.logs_pod}` : ""}
+                      </h3>
+                      <pre className="code-block log-block">{store.diagnosis.logs_excerpt}</pre>
+                    </>
+                  ) : null}
+                  {store.diagnosis.pods.length > 0 ? (
+                    <>
+                      <h3>Pods ({store.diagnosis.pods.length})</h3>
+                      <CompactSummaryTable items={store.diagnosis.pods} />
+                    </>
+                  ) : null}
+                  {store.diagnosis.events.length > 0 ? (
+                    <>
+                      <h3>Events ({store.diagnosis.events.length})</h3>
+                      <CompactEventTable items={store.diagnosis.events} />
+                    </>
+                  ) : null}
+                  <h3>Coverage</h3>
+                  <div className="coverage-chips">
+                    {Object.entries(store.diagnosis.coverage).map(([key, ok]) => (
+                      <Badge key={key} tone={ok ? "ok" : "warn"}>
+                        {key}: {ok ? "collected" : "unavailable"}
+                      </Badge>
+                    ))}
+                  </div>
+                </>
+              ) : null}
+              {!store.diagnosis && !store.diagnoseLoading && !store.diagnoseError ? (
+                <button className="btn" onClick={() => void store.runDiagnose()}>
+                  Run diagnosis
+                </button>
+              ) : null}
+            </div>
+          ) : null}
+        </>
+      ) : null}
+    </PanelShell>
+  );
+});
+
+const ReleaseDetail = observer(function ReleaseDetail() {
+  const rel = store.selectedRelease;
+  if (!rel) return null;
+  const name = helmField(rel, ["name"]);
+  const ns = helmField(rel, ["namespace"]);
+  const status = helmField(rel, ["status"]);
+  return (
+    <PanelShell title={name || "Helm release"} subtitle={`Helm release${ns ? ` · ${ns}` : ""}`}>
+      <div className="summary-strip">
+        <Badge tone={statusTone(status)}>{status || "unknown"}</Badge>
+        <span>revision {helmField(rel, ["revision"]) || "—"}</span>
+        <span>chart {helmField(rel, ["chart"]) || "—"}</span>
+      </div>
+      <div className="action-bar" aria-label="Helm actions">
+        <button className="btn" onClick={() => store.requestHelm("upgrade", rel)}>
+          Upgrade…
+        </button>
+        <button className="btn" onClick={() => store.requestHelm("rollback", rel)}>
+          Rollback…
+        </button>
+        <button className="btn btn-danger" onClick={() => store.requestHelm("uninstall", rel)}>
+          Uninstall…
+        </button>
+      </div>
+      <div className="tab-body">
+        <h3>Release</h3>
+        <dl className="kv-grid">
+          <dt>Name</dt>
+          <dd>{name || "—"}</dd>
+          <dt>Namespace</dt>
+          <dd>{ns || "—"}</dd>
+          <dt>Revision</dt>
+          <dd>{helmField(rel, ["revision"]) || "—"}</dd>
+          <dt>Updated</dt>
+          <dd>{helmField(rel, ["updated"]) || "—"}</dd>
+          <dt>Status</dt>
+          <dd>{status || "—"}</dd>
+          <dt>Chart</dt>
+          <dd>{helmField(rel, ["chart"]) || "—"}</dd>
+          <dt>App version</dt>
+          <dd>{helmField(rel, ["app_version", "appVersion"]) || "—"}</dd>
+        </dl>
+        <ReleaseFiles release={name} namespace={ns} />
+        <div className="hint-line">
+          Every Helm action creates a change plan first; nothing runs until you approve it in the approval
+          dialog.
+        </div>
+      </div>
+    </PanelShell>
+  );
+});
+
+const PlanDetail = observer(function PlanDetail() {
+  const plan = store.selectedPlan;
+  if (!plan) return null;
+  const expired = planExpired(plan);
+  const status = expired ? "expired" : plan.status;
+  return (
+    <PanelShell title="Change plan" subtitle={plan.plan_id}>
+      <div className="summary-strip">
+        <Badge tone={planStatusTone(status)}>{status}</Badge>
+        <Badge tone={riskTone(plan.risk)}>risk: {plan.risk}</Badge>
+        <span>{planAction(plan)}</span>
+        <span>{formatTimestamp(plan.created_at)}</span>
+      </div>
+      <button
+        className="btn"
+        onClick={() => {
+          desk.open({ type: "plan", title: plan.summary, plan });
+          store.clearSelection();
+        }}
+      >
+        Open in dock
+      </button>
+      {plan.status === "pending" && !expired ? (
+        <div className="action-bar">
+          <button className="btn btn-primary" onClick={() => store.openApprovalModal(plan)}>
+            Review &amp; approve…
+          </button>
+        </div>
+      ) : null}
+      {plan.status === "pending" && expired ? (
+        <div className="notice-bar warn">
+          This plan has expired. Deny it from the Approvals view and create a new plan.
+        </div>
+      ) : null}
+      <div className="tab-body">
+        <p className="plan-summary">{plan.summary}</p>
+        <dl className="kv-grid">
+          <dt>Plan ID</dt>
+          <dd className="mono">{plan.plan_id}</dd>
+          <dt>Plan hash</dt>
+          <dd className="mono" title={plan.plan_hash}>
+            {plan.plan_hash}
+          </dd>
+          <dt>Context</dt>
+          <dd>
+            {plan.context.context} @ {plan.context.server}
+          </dd>
+          <dt>Targets</dt>
+          <dd>{planTargets(plan)}</dd>
+          <dt>Risk</dt>
+          <dd>{plan.risk}</dd>
+          <dt>Status</dt>
+          <dd>{status}</dd>
+          <dt>Created</dt>
+          <dd>{formatTimestamp(plan.created_at)}</dd>
+          <dt>Expires</dt>
+          <dd>{formatTimestamp(plan.expires_at)}</dd>
+          {plan.decided_at ? (
+            <>
+              <dt>Decided</dt>
+              <dd>
+                {formatTimestamp(plan.decided_at)}
+                {plan.decided_by ? ` by ${plan.decided_by}` : ""}
+              </dd>
+            </>
+          ) : null}
+          {plan.executed_at ? (
+            <>
+              <dt>Executed</dt>
+              <dd>{formatTimestamp(plan.executed_at)}</dd>
+            </>
+          ) : null}
+          {plan.approval_id ? (
+            <>
+              <dt>Approval</dt>
+              <dd className="mono">{plan.approval_id}</dd>
+            </>
+          ) : null}
+        </dl>
+        {plan.error ? <div className="alert alert-error">{plan.error}</div> : null}
+        <h3>Unified diff</h3>
+        <DiffView diff={plan.diff} />
+        {plan.result !== undefined && plan.result !== null ? (
+          <>
+            <h3>Result</h3>
+            <pre className="code-block">{JSON.stringify(plan.result, null, 2)}</pre>
+          </>
+        ) : null}
+        <h3>Request</h3>
+        <pre className="code-block">{JSON.stringify(plan.request, null, 2)}</pre>
+      </div>
+    </PanelShell>
+  );
+});
+
+const AuditDetail = observer(function AuditDetail() {
+  const event = store.selectedAudit;
+  if (!event) return null;
+  return (
+    <PanelShell title={event.event} subtitle={`Audit event · ${formatTimestamp(event.ts)}`}>
+      <div className="summary-strip">
+        <Badge tone={event.outcome === "executed" ? "ok" : event.outcome ? "warn" : "muted"}>
+          {event.outcome ?? event.decision ?? "recorded"}
+        </Badge>
+        {event.action ? <span>action {event.action}</span> : null}
+        {event.risk_class ? <Badge tone={riskTone(event.risk_class)}>{event.risk_class}</Badge> : null}
+        {event.client ? <span>client {event.client}</span> : null}
+      </div>
+      <div className="tab-body">
+        <dl className="kv-grid">
+          <dt>Timestamp</dt>
+          <dd>{event.ts}</dd>
+          {event.context ? (
+            <>
+              <dt>Context</dt>
+              <dd>{event.context}</dd>
+            </>
+          ) : null}
+          {event.principal ? (
+            <>
+              <dt>Principal</dt>
+              <dd>{event.principal}</dd>
+            </>
+          ) : null}
+          {event.plan_id ? (
+            <>
+              <dt>Plan ID</dt>
+              <dd className="mono">{event.plan_id}</dd>
+            </>
+          ) : null}
+          {event.approval_id ? (
+            <>
+              <dt>Approval ID</dt>
+              <dd className="mono">{event.approval_id}</dd>
+            </>
+          ) : null}
+          {event.targets && event.targets.length > 0 ? (
+            <>
+              <dt>Targets</dt>
+              <dd>{event.targets.join(", ")}</dd>
+            </>
+          ) : null}
+          {event.detail ? (
+            <>
+              <dt>Detail</dt>
+              <dd>{event.detail}</dd>
+            </>
+          ) : null}
+        </dl>
+        <h3>Raw event</h3>
+        <pre className="code-block">{JSON.stringify(event, null, 2)}</pre>
+      </div>
+    </PanelShell>
+  );
+});
+
+export const DetailPanel = observer(function DetailPanel() {
+  return (
+    <aside className="detail-panel" aria-label="Details">
+      {store.selectedRelease ? (
+        <ReleaseDetail />
+      ) : store.selectedPlan ? (
+        <PlanDetail />
+      ) : store.selectedAudit ? (
+        <AuditDetail />
+      ) : (
+        <ResourceDetail />
+      )}
+    </aside>
+  );
+});

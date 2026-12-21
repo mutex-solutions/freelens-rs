@@ -1,0 +1,518 @@
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["emoji 👍🏽 mix"],"ok":"$.emoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing."],"ok":"$.trailing.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leading"],"ok":"$.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:c"],"ok":"$.a:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["é"],"ok":"$.é","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLO"],"ok":"$.HELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["Hello World"],"ok":"$.Hello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparated"],"ok":"$.tab\tseparated","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbul"],"ok":"$.İstanbul","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["  padded  "],"ok":"$.  padded  ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straße"],"ok":"$.straße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a..b"],"ok":"$.a..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.c"],"ok":"$.a.b.c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.cstraße"],"ok":"$.a.b.cstraße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["﻿bom"],"ok":"$.﻿bom","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello world"],"ok":"$.hello world","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[""],"ok":"$.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abHELLO"],"ok":"$.abHELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["key_name-1"],"ok":"$['key_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["src/a/b.tsab"],"ok":"$['src/a/b'].tsab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ünïcödé"],"ok":"$.ünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":"],"ok":"$.:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a"],"ok":"$.a","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.cünïcödé"],"ok":"$.a.b.cünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣ"],"ok":"$.ΣΊΣΥΦΟΣ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["src/a/b.ts"],"ok":"$['src/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキスト"],"ok":"$.日本語のテキスト","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abc"],"ok":"$.abc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.ca"],"ok":"$.a.b.ca","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.leading"],"ok":"$.a.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.hello"],"ok":"$.trailing.hello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.{name} has {count} items"],"ok":"$.trailing.{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßea"],"ok":"$.straßea","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsonΣΊΣΥΦΟΣ"],"ok":"$['/x/**/*.jsonΣΊΣΥΦΟΣ']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀c"],"ok":"$.a😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} items"],"ok":"$.{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hellohello world"],"ok":"$.hellohello world","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.path"],"ok":"$.ns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.Hello World"],"ok":"$.trailing.Hello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello"],"ok":"$.hello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ab"],"ok":"$.ab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":./x/**/*.json"],"ok":"$[':./x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["😀"],"ok":"$.😀","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["éabc"],"ok":"$.éabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.json"],"ok":"$['/x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldhello world"],"ok":"$.hello worldhello world","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.:"],"ok":"$.trailing.:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.cHello World"],"ok":"$.a.b.cHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ünïcödé😀"],"ok":"$.ünïcödé😀","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leadingé"],"ok":"$.leadingé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["﻿bomemoji 👍🏽 mix"],"ok":"$.﻿bomemoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.pathns:key.path"],"ok":"$.ns:key.pathns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparatedkey_name-1"],"ok":"$['tab\tseparatedkey_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["helloünïcödé"],"ok":"$.helloünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["😀a:b:c"],"ok":"$.😀a:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["emoji 👍🏽 mixhello"],"ok":"$.emoji 👍🏽 mixhello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀cab"],"ok":"$.a😀b😀cab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["Hello Worldemoji 👍🏽 mix"],"ok":"$.Hello Worldemoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aHello World"],"ok":"$.aHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["emoji 👍🏽 mix.leading"],"ok":"$.emoji 👍🏽 mix.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀cünïcödé"],"ok":"$.a😀b😀cünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":"$.ΣΊΣΥΦΟΣa:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀ca:b:c"],"ok":"$.a😀b😀ca:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣ😀"],"ok":"$.ΣΊΣΥΦΟΣ😀","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.ca..b"],"ok":"$.a.b.ca..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2line1\nline2"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2./x/**/*.json"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキストa😀b😀c"],"ok":"$.日本語のテキストa😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":ns:key.path"],"ok":"$.:ns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aba.b.c"],"ok":"$.aba.b.c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßeab"],"ok":"$.straßeab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbultrailing."],"ok":"$.İstanbultrailing.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello world{name} has {count} items"],"ok":"$.hello world{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀ca"],"ok":"$.a😀b😀ca","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:"],"ok":"$.a:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["key_name-1a:b:c"],"ok":"$['key_name-1a:b:c']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀cHELLO"],"ok":"$.a😀b😀cHELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":Hello World"],"ok":"$.:Hello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abca😀b😀c"],"ok":"$.abca😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldünïcödé"],"ok":"$.hello worldünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["é./x/**/*.json"],"ok":"$['é./x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsona..b"],"ok":"$['/x/**/*.jsona']..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ünïcödé{name} has {count} items"],"ok":"$.ünïcödé{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßekey_name-1"],"ok":"$['straßekey_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2日本語のテキスト"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßehello world"],"ok":"$.straßehello world","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello world  padded  "],"ok":"$.hello world  padded  ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a{name} has {count} items"],"ok":"$.a{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ünïcödéhello"],"ok":"$.ünïcödéhello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:c{name} has {count} items"],"ok":"$.a:b:c{name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":a.b.c"],"ok":"$.:a.b.c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2tab\tseparated"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀cabc"],"ok":"$.a😀b😀cabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキスト  padded  "],"ok":"$.日本語のテキスト  padded  ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.ab"],"ok":"$.trailing.ab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparated.leading"],"ok":"$.tab\tseparated.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} itemsHELLO"],"ok":"$.{name} has {count} itemsHELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leadingabc"],"ok":"$.leadingabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abtrailing."],"ok":"$.abtrailing.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["key_name-1  padded  "],"ok":"$['key_name-1  padded  ']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} itemsabc"],"ok":"$.{name} has {count} itemsabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abcabc"],"ok":"$.abcabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.key_name-1"],"ok":"$.trailing['key_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["  padded  {name} has {count} items"],"ok":"$.  padded  {name} has {count} items","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀c:"],"ok":"$.a😀b😀c:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aa:b:c"],"ok":"$.aa:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLOHELLO"],"ok":"$.HELLOHELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparatedΣΊΣΥΦΟΣ"],"ok":"$.tab\tseparatedΣΊΣΥΦΟΣ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.a😀b😀c"],"ok":"$.trailing.a😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキストa:b:c"],"ok":"$.日本語のテキストa:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparated./x/**/*.json"],"ok":"$.tab\tseparated['/x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.c.leading"],"ok":"$.a.b.c.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣhello"],"ok":"$.ΣΊΣΥΦΟΣhello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["😀:"],"ok":"$.😀:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.json:"],"ok":"$['/x/**/*.json:']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsona:b:c"],"ok":"$['/x/**/*.jsona:b:c']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["éé"],"ok":"$.éé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.ca.b.c"],"ok":"$.a.b.ca.b.c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["asrc/a/b.ts"],"ok":"$['asrc/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.csrc/a/b.ts"],"ok":"$.a.b['csrc/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßestraße"],"ok":"$.straßestraße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsonabc"],"ok":"$['/x/**/*.jsonabc']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aa"],"ok":"$.aa","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.straße"],"ok":"$.trailing.straße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.cns:key.path"],"ok":"$.a.b.cns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a..bline1\nline2"],"ok":"$.a..bline1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßetrailing."],"ok":"$.straßetrailing.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキストsrc/a/b.ts"],"ok":"$['日本語のテキストsrc/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣsrc/a/b.ts"],"ok":"$['ΣΊΣΥΦΟΣsrc/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語のテキストİstanbul"],"ok":"$.日本語のテキストİstanbul","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.patha:b:c"],"ok":"$.ns:key.patha:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparatedstraße"],"ok":"$.tab\tseparatedstraße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsonns:key.path"],"ok":"$['/x/**/*.jsonns:key'].path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abns:key.path"],"ok":"$.abns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ünïcödéHELLO"],"ok":"$.ünïcödéHELLO","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":"$.ΣΊΣΥΦΟΣ日本語のテキスト","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["Hello Worlda"],"ok":"$.Hello Worlda","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:c./x/**/*.json"],"ok":"$.a:b:c['/x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} itemshello world"],"ok":"$.{name} has {count} itemshello world","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["éa..b"],"ok":"$.éa..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:cΣΊΣΥΦΟΣ"],"ok":"$.a:b:cΣΊΣΥΦΟΣ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2ab"],"ok":"$.line1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leadinga😀b😀c"],"ok":"$.leadinga😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparateda😀b😀c"],"ok":"$.tab\tseparateda😀b😀c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldtab\tseparated"],"ok":"$.hello worldtab\tseparated","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["Hello Worldstraße"],"ok":"$.Hello Worldstraße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["key_name-1.leading"],"ok":"$['key_name-1'].leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLOa"],"ok":"$.HELLOa","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["src/a/b.ts  padded  "],"ok":"$['src/a/b'].ts  padded  ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["emoji 👍🏽 mixa..b"],"ok":"$.emoji 👍🏽 mixa..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["trailing.ns:key.path"],"ok":"$.trailing.ns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.pathemoji 👍🏽 mix"],"ok":"$.ns:key.pathemoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀c﻿bom"],"ok":"$.a😀b😀c﻿bom","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.json﻿bom"],"ok":"$['/x/**/*.json﻿bom']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leadingtrailing."],"ok":"$.leadingtrailing.","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ab😀"],"ok":"$.ab😀","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldΣΊΣΥΦΟΣ"],"ok":"$.hello worldΣΊΣΥΦΟΣ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbul.leading"],"ok":"$.İstanbul.leading","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbulns:key.path"],"ok":"$.İstanbulns:key.path","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.patha..b"],"ok":"$.ns:key.patha..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b.cline1\nline2"],"ok":"$.a.b.cline1","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hellohello"],"ok":"$.hellohello","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abcΣΊΣΥΦΟΣ"],"ok":"$.abcΣΊΣΥΦΟΣ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßeé"],"ok":"$.straßeé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLOstraße"],"ok":"$.HELLOstraße","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:c:"],"ok":"$.a:b:c:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLOHello World"],"ok":"$.HELLOHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["é﻿bom"],"ok":"$.é﻿bom","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aba:b:c"],"ok":"$.aba:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":a:b:c"],"ok":"$.:a:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀c日本語のテキスト"],"ok":"$.a😀b😀c日本語のテキスト","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["key_name-1a..b"],"ok":"$['key_name-1a']..b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["  padded  key_name-1"],"ok":"$['  padded  key_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello😀"],"ok":"$.hello😀","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbulHello World"],"ok":"$.İstanbulHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ns:key.pathtab\tseparated"],"ok":"$.ns:key.pathtab\tseparated","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".leading./x/**/*.json"],"ok":"$.leading['/x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a..bemoji 👍🏽 mix"],"ok":"$.a..bemoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["emoji 👍🏽 mixtab\tseparated"],"ok":"$.emoji 👍🏽 mixtab\tseparated","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b😀ckey_name-1"],"ok":"$['a😀b😀ckey_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} itemsa:b:c"],"ok":"$.{name} has {count} itemsa:b:c","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbulsrc/a/b.ts"],"ok":"$['İstanbulsrc/a/b'].ts","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abcünïcödé"],"ok":"$.abcünïcödé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldHello World"],"ok":"$.hello worldHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["helloab"],"ok":"$.helloab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["{name} has {count} itemsab"],"ok":"$.{name} has {count} itemsab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a./x/**/*.json"],"ok":"$.a['/x/**/*.json']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["﻿bom:"],"ok":"$.﻿bom:","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[":key_name-1"],"ok":"$[':key_name-1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["abé"],"ok":"$.abé","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["./x/**/*.jsonline1\nline2"],"ok":"$['/x/**/*.jsonline1']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["tab\tseparatedHello World"],"ok":"$.tab\tseparatedHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["😀Hello World"],"ok":"$.😀Hello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İstanbulab"],"ok":"$.İstanbulab","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["straßeİstanbul"],"ok":"$.straßeİstanbul","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["hello worldemoji 👍🏽 mix"],"ok":"$.hello worldemoji 👍🏽 mix","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a:b:cHello World"],"ok":"$.a:b:cHello World","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["﻿bomtab\tseparated"],"ok":"$.﻿bomtab\tseparated","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["HELLOabc"],"ok":"$.HELLOabc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["héllo wörld"],"ok":"$.héllo wörld","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["👍🏽 thumbs"],"ok":"$.👍🏽 thumbs","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語"],"ok":"$.日本語","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ılık ırmak"],"ok":"$.ılık ırmak","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["👨‍👩‍👧 family"],"ok":"$.👨‍👩‍👧 family","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a b"],"ok":"$.a b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀b"],"ok":"$.a😀b","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a²b x½ y①"],"ok":"$.a²b x½ y①","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["aⅠb Ⅻ"],"ok":"$.aⅠb Ⅻ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a𐐀b 𝐀bc"],"ok":"$.a𐐀b 𝐀bc","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["कि ٣٤"],"ok":"$.कि ٣٤","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["Iı İi"],"ok":"$.Iı İi","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["K K k"],"ok":"$.K K k","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ſ s S"],"ok":"$.ſ s S","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["x‍y 👨‍👩‍👧"],"ok":"$.x‍y 👨‍👩‍👧","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a b c　d"],"ok":"$.a b c　d","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["١٢٣ ٤٥"],"ok":"$.١٢٣ ٤٥","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["𝟘𝟙 ²³"],"ok":"$.𝟘𝟙 ²³","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["snake_case foo-bar o'neil"],"ok":"$['snake_case foo-bar o'neil']","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ǅungla Ǆ"],"ok":"$.ǅungla Ǆ","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["one\r\ntwo threefour"],"ok":"$.one","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["café café"],"ok":"$.café café","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ΣΑΣ σας ς"],"ok":"$.ΣΑΣ σας ς","post":true}
+{"fn":"formatJSONValue","args":[{"a":{"b":"c"}}],"ok":"{\"a\":{\"b\":\"c\"}}","post":true}
+{"fn":"formatJSONValue","args":[true],"ok":"true","post":true}
+{"fn":"formatJSONValue","args":[{}],"ok":"{}","post":true}
+{"fn":"formatJSONValue","args":[[]],"ok":"","post":true}
+{"fn":"formatJSONValue","args":[{"a":"b"}],"ok":"{\"a\":\"b\"}","post":true}
+{"fn":"formatJSONValue","args":[["a",1]],"ok":"a, 1","post":true}
+{"fn":"formatJSONValue","args":["x"],"ok":"x","post":true}
+{"fn":"formatJSONValue","args":[null],"ok":"","post":true}
+{"fn":"formatJSONValue","args":[0],"ok":"0","post":true}
+{"fn":"formatJSONValue","args":[{"2":4,"10":3,"zebra":1,"apple":2,"é":5,"Apple":6}],"ok":"{\"2\":4,\"10\":3,\"zebra\":1,\"apple\":2,\"é\":5,\"Apple\":6}","post":true}
+{"fn":"formatJSONValue","args":[{"n":9007199254740992,"f":1e+21,"t":0.1,"neg":-7}],"ok":"{\"n\":9007199254740992,\"f\":1e+21,\"t\":0.1,\"neg\":-7}","post":true}
+{"fn":"formatJSONValue","args":[{"extra":{"keep":"v1"}}],"ok":"{\"extra\":{\"keep\":\"v1\"}}","post":true}
+{"fn":"formatJSONValue","args":[{"extra":{"keep":"v1"},"value":null}],"ok":"{\"extra\":{\"keep\":\"v1\"},\"value\":null}","post":true}
+{"fn":"formatJSONValue","args":[{"extra":{"keep":"v1"},"value":false}],"ok":"{\"extra\":{\"keep\":\"v1\"},\"value\":false}","post":true}
+{"fn":"formatJSONValue","args":[{"extra":{"keep":"v1"},"value":0}],"ok":"{\"extra\":{\"keep\":\"v1\"},\"value\":0}","post":true}
+{"fn":"formatJSONValue","args":[[3,1,2]],"ok":"3, 1, 2","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[""],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":1}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":2}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["."],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":3}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".."],"ok":"$..","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":4}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["..."],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":5}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["...."],"ok":"$..","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":6}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["....."],"ok":"$...","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":7}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a"],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":8}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a"],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":9}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.a.b"],"ok":"$.a.b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":10}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels"],"ok":"$.metadata.labels","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":11}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$."],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":12}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.."],"ok":"$..","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":13}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$..."],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":14}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$$"],"ok":"$.$","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":15}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$foo"],"ok":"$.foo","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":16}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$$.foo"],"ok":"$.$.foo","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":17}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$[0]"],"ok":"$[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":18}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.foo"],"ok":"$.foo","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":19}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$..name"],"ok":"$..name","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":20}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$...name"],"ok":"$...name","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":21}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.kubesphere\\.io/alias-name"],"ok":"$.metadata.labels['kubesphere.io/alias-name']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":22}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.kubesphere\\\"io/alias-name"],"ok":"$.metadata.labels['kubesphere\"io/alias-name']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":23}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.alias-name"],"ok":"$.metadata.labels['alias-name']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":24}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata\\.labels.alias-name"],"ok":"$['metadata.labels']['alias-name']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":25}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels\\.serving['some.other.item']"],"ok":"$.metadata['labels.serving']['some.other.item']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":26}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".status.conditions[?(@.type=='Ready')].status"],"ok":"$.status.conditions[?(@.type=='Ready')].status","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":27}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels['serving\\.knative\\.dev/configuration']"],"ok":"$.metadata.labels['serving.knative.dev/configuration']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":28}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[].foo[]"],"ok":"$.metadata.labels[0].foo[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":29}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[].."],"ok":"$.metadata.labels[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":30}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[]...name"],"ok":"$.metadata.labels[0]..name","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":31}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\\"],"ok":"$['']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":32}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["/"],"ok":"$['/']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":33}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["-"],"ok":"$['-']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":34}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a/b"],"ok":"$['a/b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":35}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b"],"ok":"$['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":36}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b/c"],"ok":"$['a-b/c']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":37}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b-c"],"ok":"$.a['b-c']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":38}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.c"],"ok":"$['a-b'].c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":39}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.c-d.e"],"ok":"$['a-b']['c-d'].e","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":40}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["foo/bar.baz-qux"],"ok":"$['foo/bar']['baz-qux']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":41}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.a/b"],"ok":"$['a/b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":42}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$a/b"],"ok":"$['a/b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":43}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b"],"ok":"$['a/b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":44}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.foo.bar-baz"],"ok":"$.foo['bar-baz']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":45}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$foo/bar"],"ok":"$['foo/bar']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":46}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$['a-b']"],"ok":"$..['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":47}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["['a-b']"],"ok":"$..['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":48}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[0]"],"ok":"$[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":49}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[].foo"],"ok":"$[0].foo","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":50}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[]"],"ok":"$[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":51}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[][]"],"ok":"$[0][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":52}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a[]b[]"],"ok":"$.a[0]b[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":53}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a[0][1]"],"ok":"$.a[0][1]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":54}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a[ ]"],"ok":"$.a[ ]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":55}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c"],"ok":"$['a-b'][c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":56}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c[d"],"ok":"$['a-b[c'][d","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":57}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b['x']"],"ok":"$['a-b']['x']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":58}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c.d-e]"],"ok":"$['a-b'][c['d-e]']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":59}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c]"],"ok":"$['a-b'][c]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":60}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[]"],"ok":"$['a-b'][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":61}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".x.y-z['a-b']"],"ok":"$.x['y-z']['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":62}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".x.y-z['a.b']"],"ok":"$.x['y-z']['a.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":63}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels['a-b'].c-d"],"ok":"$.metadata.labels['a-b'].c-d","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":64}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c][d]"],"ok":"$['a-b[c]'][d]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":65}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c[d]]"],"ok":"$['a-b[c'][d]]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":66}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.."],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":67}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a..."],"ok":"$.a.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":68}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a...."],"ok":"$.a..","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":69}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a..b"],"ok":"$.a..b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":70}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...b"],"ok":"$.a..b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":71}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...b...c"],"ok":"$.a..b..c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":72}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a....b"],"ok":"$.a...b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":73}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a..."],"ok":"$.a.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":74}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["...a"],"ok":"$...a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":75}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["..a"],"ok":"$..a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":76}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a....b..."],"ok":"$.a...b.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":77}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...bc"],"ok":"$.a..bc","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":78}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a... "],"ok":"$.a.. ","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":79}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...$"],"ok":"$.a..$","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":80}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...\\"],"ok":"$.a['..']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":81}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...b."],"ok":"$.a..b.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":82}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a.b...c.d"],"ok":"$.a.b..c.d","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":83}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a\\.b"],"ok":"$['a.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":84}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a\\.b-c"],"ok":"$['a.b-c']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":85}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a\\b"],"ok":"$['ab']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":86}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\\[]"],"ok":"$[''][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":87}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\\."],"ok":"$['.']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":88}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\\.\\-\\/"],"ok":"$['.-/']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":89}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b\\c/d"],"ok":"$['a-bc/d']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":90}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\\-.x"],"ok":"$['-.x']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":91}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.b_c.d"],"ok":"$.a.b_c.d","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":92}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["x.1.2-3"],"ok":"$.x.1['2-3']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":93}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["_x.a-b"],"ok":"$._x['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":94}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a-.b"],"ok":"$['a-.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":95}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b...c"],"ok":"$['a-b']..c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":96}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$....a"],"ok":"$...a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":97}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.kubesphere\\.io/alias-name.."],"ok":"$.metadata.labels['kubesphere.io/alias-name']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":98}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".spec.metrics[*].external.highWatermark.."],"ok":"$.spec.metrics[*].external.highWatermark","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":99}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".spec.metrics[*].external.highWatermark..."],"ok":"$.spec.metrics[*].external.highWatermark.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":100}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[]...name..."],"ok":"$.metadata.labels[0]..name.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":101}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a/b/../c-d"],"ok":"$['a/b/../c-d']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":102}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.../c"],"ok":"$['a-b']['../c']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":103}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b/.."],"ok":"$['a-b/..']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":104}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b/...x"],"ok":"$['a-b/..x']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":105}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["é.a-b"],"ok":"$['é.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":106}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["İ.a-b"],"ok":"$['İ.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":107}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["K.a-b"],"ok":"$['K.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":108}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ſ.a-b"],"ok":"$['ſ.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":109}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["ı.a-b"],"ok":"$['ı.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":110}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["１.a-b"],"ok":"$['１.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":111}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["١.a-b"],"ok":"$['١.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":112}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-é.b"],"ok":"$['a-é.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":113}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-K.b"],"ok":"$['a-K.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":114}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-İ.b"],"ok":"$['a-İ.b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":115}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["日本語.a-b"],"ok":"$['日本語.a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":116}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a😀-b.c"],"ok":"$['a😀-b'].c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":117}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.é"],"ok":"$['a-b'].é","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":118}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.K"],"ok":"$['a-b'].K","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":119}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-é-b"],"ok":"$['a-é-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":120}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["é-ü/ö.ß"],"ok":"$['é-ü/ö.ß']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":121}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a\nb-c"],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":122}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b\n[c]"],"ok":"$['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":123}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b\n[c].d"],"ok":"$['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":124}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.b\n-c"],"ok":"$.a.b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":125}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["line1\nline2"],"ok":"$.line1","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":126}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\n"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":127}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\r\n"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":128}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$\n.foo"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":129}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a\r\n.b-c"],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":130}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b.\nc"],"ok":"$['a-b'].","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":131}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b\n.c"],"ok":"$['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":132}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b\n"],"ok":"$['a-b']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":133}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["\na-b"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":134}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.\na-b"],"ok":"$.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":135}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a[\nb]-c"],"ok":"$.a[","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":136}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[\nc]"],"ok":"$['a-b'][","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":137}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a-b[c]\nd"],"ok":"$['a-b'][c]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":138}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a...\nb"],"ok":"$.a.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":139}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["a...\nb"],"ok":"$.a.","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":140}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a..\nb"],"ok":"$.a","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":141}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.b[]"],"ok":"$.a.b[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":142}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.b[].."],"ok":"$.a.b[0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":143}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a.b[]...c"],"ok":"$.a.b[0]..c","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":144}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a-b[]"],"ok":"$['a-b'][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":145}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a-b[].."],"ok":"$['a-b'][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":146}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a\\.b[].."],"ok":"$['a.b'][0]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":147}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["$.metadata.labels['a-b/c'].d-e"],"ok":"$.metadata.labels['a-b/c'].d-e","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":148}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels['a-b/c'].d-e"],"ok":"$.metadata.labels['a-b/c'].d-e","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":149}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b['c/d']"],"ok":"$['a/b']['c/d']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":150}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b['c.d']"],"ok":"$['a/b']['c.d']","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":151}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b[c-d]"],"ok":"$['a/b'][c-d]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":152}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b[cd]"],"ok":"$['a/b'][cd]","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":153}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".a/b[c]-d"],"ok":"$['a/b'][c]-d","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":154}}
+{"fn":"formatJSONValue","args":[null],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":155}}
+{"fn":"formatJSONValue","args":[{"$undefined":true}],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":156}}
+{"fn":"formatJSONValue","args":[true],"ok":"true","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":157}}
+{"fn":"formatJSONValue","args":[false],"ok":"false","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":158}}
+{"fn":"formatJSONValue","args":[0],"ok":"0","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":159}}
+{"fn":"formatJSONValue","args":[1],"ok":"1","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":160}}
+{"fn":"formatJSONValue","args":[-1],"ok":"-1","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":161}}
+{"fn":"formatJSONValue","args":[2.5],"ok":"2.5","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":162}}
+{"fn":"formatJSONValue","args":[-2.5],"ok":"-2.5","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":163}}
+{"fn":"formatJSONValue","args":[0.1],"ok":"0.1","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":164}}
+{"fn":"formatJSONValue","args":[0.30000000000000004],"ok":"0.30000000000000004","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":165}}
+{"fn":"formatJSONValue","args":[1e+21],"ok":"1e+21","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":166}}
+{"fn":"formatJSONValue","args":[1e-7],"ok":"1e-7","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":167}}
+{"fn":"formatJSONValue","args":[100000000000000000000],"ok":"100000000000000000000","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":168}}
+{"fn":"formatJSONValue","args":[9007199254740992],"ok":"9007199254740992","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":169}}
+{"fn":"formatJSONValue","args":[1.2345678901234568e+29],"ok":"1.2345678901234568e+29","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":170}}
+{"fn":"formatJSONValue","args":[{"$num":"-0"}],"ok":"0","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":171}}
+{"fn":"formatJSONValue","args":[{"$num":"NaN"}],"ok":"NaN","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":172}}
+{"fn":"formatJSONValue","args":[{"$num":"Infinity"}],"ok":"Infinity","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":173}}
+{"fn":"formatJSONValue","args":[{"$num":"-Infinity"}],"ok":"-Infinity","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":174}}
+{"fn":"formatJSONValue","args":[""],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":175}}
+{"fn":"formatJSONValue","args":["x"],"ok":"x","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":176}}
+{"fn":"formatJSONValue","args":["hello world"],"ok":"hello world","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":177}}
+{"fn":"formatJSONValue","args":["with \"quote\""],"ok":"with \"quote\"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":178}}
+{"fn":"formatJSONValue","args":["a\\b"],"ok":"a\\b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":179}}
+{"fn":"formatJSONValue","args":["line\nbreak"],"ok":"line\nbreak","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":180}}
+{"fn":"formatJSONValue","args":["tab\there"],"ok":"tab\there","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":181}}
+{"fn":"formatJSONValue","args":["ctrl\u0000\u0001\u001f"],"ok":"ctrl\u0000\u0001\u001f","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":182}}
+{"fn":"formatJSONValue","args":["\b\f\r"],"ok":"\b\f\r","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":183}}
+{"fn":"formatJSONValue","args":["  "],"ok":"  ","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":184}}
+{"fn":"formatJSONValue","args":[""],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":185}}
+{"fn":"formatJSONValue","args":[""],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":186}}
+{"fn":"formatJSONValue","args":[""],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":187}}
+{"fn":"formatJSONValue","args":["é"],"ok":"é","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":188}}
+{"fn":"formatJSONValue","args":["日本語"],"ok":"日本語","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":189}}
+{"fn":"formatJSONValue","args":["😀"],"ok":"😀","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":190}}
+{"fn":"formatJSONValue","args":["İstanbul"],"ok":"İstanbul","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":191}}
+{"fn":"formatJSONValue","args":["é"],"ok":"é","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":192}}
+{"fn":"formatJSONValue","args":[{"$utf16":[55296]}],"ok":{"$utf16":[55296]},"post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":193}}
+{"fn":"formatJSONValue","args":[{"$utf16":[55296,65,56320]}],"ok":{"$utf16":[55296,65,56320]},"post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":194}}
+{"fn":"formatJSONValue","args":[{"$utf16":[128512]}],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":195}}
+{"fn":"formatJSONValue","args":[[]],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":196}}
+{"fn":"formatJSONValue","args":[[1,2]],"ok":"1, 2","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":197}}
+{"fn":"formatJSONValue","args":[[1,"a",true,false,null]],"ok":"1, a, true, false, ","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":198}}
+{"fn":"formatJSONValue","args":[[null,{"$undefined":true},1]],"ok":", , 1","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":199}}
+{"fn":"formatJSONValue","args":[[[1,2],[3]]],"ok":"1, 2, 3","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":200}}
+{"fn":"formatJSONValue","args":[["a","b"]],"ok":"a, b","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":201}}
+{"fn":"formatJSONValue","args":[["world","hello"]],"ok":"world, hello","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":202}}
+{"fn":"formatJSONValue","args":[[{"foo":1},{"foo":"hello"}]],"ok":"{\"foo\":1}, {\"foo\":\"hello\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":203}}
+{"fn":"formatJSONValue","args":[[{"$num":"NaN"},{"$utf16":[55296]},"x"]],"ok":{"$utf16":[78,97,78,44,32,55296,44,32,120]},"post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":204}}
+{"fn":"formatJSONValue","args":[[[]]],"ok":"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":205}}
+{"fn":"formatJSONValue","args":[[[],[1,[2,[3]]]]],"ok":", 1, 2, 3","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":206}}
+{"fn":"formatJSONValue","args":[[{"a":1},null,{"b":[1,2]},"s",{"$num":"-0"}]],"ok":"{\"a\":1}, , {\"b\":[1,2]}, s, 0","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":207}}
+{"fn":"formatJSONValue","args":[[{"$object":{"a":1}},{"$date":"2024-02-29T12:00:00.000Z"}]],"ok":"{\"a\":1}, \"2024-02-29T12:00:00.000Z\"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":208}}
+{"fn":"formatJSONValue","args":[[{"foo":1},{"$undefined":true},{"foo":"hello"}]],"ok":"{\"foo\":1}, , {\"foo\":\"hello\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":209}}
+{"fn":"formatJSONValue","args":[{}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":210}}
+{"fn":"formatJSONValue","args":[{"a":1}],"ok":"{\"a\":1}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":211}}
+{"fn":"formatJSONValue","args":[{"b":2,"a":1}],"ok":"{\"b\":2,\"a\":1}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":212}}
+{"fn":"formatJSONValue","args":[{"foo":{"bar":"bat"}}],"ok":"{\"foo\":{\"bar\":\"bat\"}}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":213}}
+{"fn":"formatJSONValue","args":[{"bar":["world","hello"]}],"ok":"{\"bar\":[\"world\",\"hello\"]}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":214}}
+{"fn":"formatJSONValue","args":[{"a":null,"b":{"$undefined":true},"c":1}],"ok":"{\"a\":null,\"c\":1}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":215}}
+{"fn":"formatJSONValue","args":[{"a":{"$num":"NaN"},"b":{"$num":"Infinity"},"c":{"$num":"-Infinity"},"d":{"$num":"-0"}}],"ok":"{\"a\":null,\"b\":null,\"c\":null,\"d\":0}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":216}}
+{"fn":"formatJSONValue","args":[{"a":1e+21,"b":1e-7,"c":0.30000000000000004,"d":9007199254740992}],"ok":"{\"a\":1e+21,\"b\":1e-7,\"c\":0.30000000000000004,\"d\":9007199254740992}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":217}}
+{"fn":"formatJSONValue","args":[{"quote":"\"","slash":"\\","nl":"\n","tab":"\t","bs":"\b","ff":"\f","cr":"\r","nul":"\u0000","del":""}],"ok":"{\"quote\":\"\\\"\",\"slash\":\"\\\\\",\"nl\":\"\\n\",\"tab\":\"\\t\",\"bs\":\"\\b\",\"ff\":\"\\f\",\"cr\":\"\\r\",\"nul\":\"\\u0000\",\"del\":\"\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":218}}
+{"fn":"formatJSONValue","args":[{"unicode":"é日本語😀","ls":" ","ps":" "}],"ok":"{\"unicode\":\"é日本語😀\",\"ls\":\" \",\"ps\":\" \"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":219}}
+{"fn":"formatJSONValue","args":[{"1":"one","2":"two","10":"ten","a":"a","b":"b"}],"ok":"{\"1\":\"one\",\"2\":\"two\",\"10\":\"ten\",\"a\":\"a\",\"b\":\"b\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":220}}
+{"fn":"formatJSONValue","args":[{"nested":{"a":{"b":[1,null,true,"x",{"c":3}]}}}],"ok":"{\"nested\":{\"a\":{\"b\":[1,null,true,\"x\",{\"c\":3}]}}}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":221}}
+{"fn":"formatJSONValue","args":[{"$object":{"a":1}}],"ok":"{\"a\":1}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":222}}
+{"fn":"formatJSONValue","args":[{"$object":{"$num":"x"}}],"ok":"{\"$num\":\"x\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":223}}
+{"fn":"formatJSONValue","args":[{"$object":{"$undefined":true}}],"ok":"{\"$undefined\":true}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":224}}
+{"fn":"formatJSONValue","args":[{"$object":{"$object":{"a":1}}}],"ok":"{\"$object\":{\"a\":1}}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":225}}
+{"fn":"formatJSONValue","args":[{"arr":[{"$undefined":true},{"$num":"NaN"},null,"x",{"$utf16":[55296]}]}],"ok":"{\"arr\":[null,null,null,\"x\",\"\\ud800\"]}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":226}}
+{"fn":"formatJSONValue","args":[{"s":{"$utf16":[55296,65]}}],"ok":"{\"s\":\"\\ud800A\"}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":227}}
+{"fn":"formatJSONValue","args":[{"$date":"2024-02-29T12:00:00.000Z"}],"ok":"\"2024-02-29T12:00:00.000Z\"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":228}}
+{"fn":"formatJSONValue","args":[{"$date":"Invalid"}],"ok":"null","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":229}}
+{"fn":"formatJSONValue","args":[{"$map":[["a",1]]}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":230}}
+{"fn":"formatJSONValue","args":[{"$set":[1,2]}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":231}}
+{"fn":"formatJSONValue","args":[{"$regexp":{"source":"a+","flags":"g"}}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":232}}
+{"fn":"formatJSONValue","args":[{"$bytes":[1,2,255]}],"ok":"{\"0\":1,\"1\":2,\"2\":255}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":233}}
+{"fn":"formatJSONValue","args":[{"$buffer":[1,2,255]}],"ok":"{\"type\":\"Buffer\",\"data\":[1,2,255]}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":234}}
+{"fn":"formatJSONValue","args":[{"$bytes":[]}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":235}}
+{"fn":"formatJSONValue","args":[{"$bigint":"123"}],"ok":"123","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":236}}
+{"fn":"formatJSONValue","args":[{"$bigint":"-123456789012345678901234567890"}],"ok":"-123456789012345678901234567890","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":237}}
+{"fn":"formatJSONValue","args":[{"$utf16":[55296,65]}],"ok":{"$utf16":[55296,65]},"post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":238}}
+{"fn":"formatJSONValue","args":[{"$bigint":"123"}],"ok":"123","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":239}}
+{"fn":"formatJSONValue","args":[{"$date":"2024-02-29T12:00:00.000Z"}],"ok":"\"2024-02-29T12:00:00.000Z\"","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":240}}
+{"fn":"formatJSONValue","args":[{"$date":"Invalid"}],"ok":"null","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":241}}
+{"fn":"formatJSONValue","args":[{"$map":[]}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":242}}
+{"fn":"formatJSONValue","args":[{"$set":[1]}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":243}}
+{"fn":"formatJSONValue","args":[{"$regexp":{"source":"a","flags":""}}],"ok":"{}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":244}}
+{"fn":"formatJSONValue","args":[{"$bytes":[1,2]}],"ok":"{\"0\":1,\"1\":2}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":245}}
+{"fn":"formatJSONValue","args":[{"$buffer":[1,2]}],"ok":"{\"type\":\"Buffer\",\"data\":[1,2]}","post":true,"from":{"source":"inputs","file":"rust/jsonpath-rs/inputs.jsonl","line":246}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.kubesphere\\.io/alias-name"],"ok":"$.metadata.labels['kubesphere.io/alias-name']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should convert \\. to use indexed notation","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":12}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.kubesphere\\\"io/alias-name"],"ok":"$.metadata.labels['kubesphere\"io/alias-name']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should convert keys with escaped characters to use indexed notation","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":18}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels.alias-name"],"ok":"$.metadata.labels['alias-name']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should convert '-' to use indexed notation","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":24}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata\\.labels.alias-name"],"ok":"$['metadata.labels']['alias-name']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should drop leading dot if first group is converted to index notation","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":30}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels\\.serving['some.other.item']"],"ok":"$.metadata['labels.serving']['some.other.item']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should handle scenario when both \\. and indexed notation are present","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":36}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".status.conditions[?(@.type=='Ready')].status"],"ok":"$.status.conditions[?(@.type=='Ready')].status","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > should not touch given jsonPath if no invalid characters present","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":42}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels['serving\\.knative\\.dev/configuration']"],"ok":"$.metadata.labels['serving.knative.dev/configuration']","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > strips '\\' away from the result","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":48}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[].foo[]"],"ok":"$.metadata.labels[0].foo[0]","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > converts all [] to [0]","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":54}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[].."],"ok":"$.metadata.labels[0]","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > removes trailing ..","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":60}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".metadata.labels[]...name"],"ok":"$.metadata.labels[0]..name","post":true,"from":{"source":"tests","test":"convertKubectlJsonPathToNodeJsonPath > converts ending ...name to ..name","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":66}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".bar"],"ok":"$.bar","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should convert boolean values to strings","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":85}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".bar[].foo"],"ok":"$.bar[0].foo","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should join sliced entries with commas only","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":97}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".foo"],"ok":"$.foo","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should stringify an object value","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":126}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".foo.hello\\.world"],"ok":"$.foo['hello.world']","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should use convertKubectlJsonPathToNodeJsonPath","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":137}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".spec.metrics[*].external.highWatermark.."],"ok":"$.spec.metrics[*].external.highWatermark","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should not throw when given '.spec.metrics[*].external.highWatermark..'","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":167}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["asd["],"ok":"$.asd[","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should not throw if path is invalid jsonpath","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":173}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":[".foo.hello/world"],"ok":"$.foo['hello/world']","post":true,"from":{"source":"tests","test":"safeJSONPathValue > should retrive value with '/' in jsonpath","file":"packages/utility-features/utilities/src/jsonPath.test.ts","line":184}}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[-7]"],"ok":"$..[-7]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[-1]"],"ok":"$..[-1]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[2147483648]"],"ok":"$[2147483648]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[-2147483649]"],"ok":"$..[-2147483649]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[9007199254740993]"],"ok":"$[9007199254740993]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[9223372036854775807]"],"ok":"$[9223372036854775807]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[-9223372036854775808]"],"ok":"$..[-9223372036854775808]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[-7.5]"],"ok":"$..[-7.5]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[0.1]"],"ok":"$[0.1]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[0.30000000000000004]"],"ok":"$[0.30000000000000004]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[1e+21]"],"ok":"$[1e+21]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[1e-7]"],"ok":"$..[1e-7]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[5e-324]"],"ok":"$..[5e-324]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[1.7976931348623157e+308]"],"ok":"$[1.7976931348623157e+308]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[9007199254740992.0]"],"ok":"$[9007199254740992.0]","post":true}
+{"fn":"convertKubectlJsonPathToNodeJsonPath","args":["[null]"],"ok":"$[null]","post":true}

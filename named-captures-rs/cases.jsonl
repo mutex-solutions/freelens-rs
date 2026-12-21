@@ -1,0 +1,2 @@
+{"fn":"namedCaptures","args":[{"$regexp":{"source":"^(?<key>\\w+)=(?<value>\\w+)$","flags":""}},"answer=42"],"ok":{"key":"answer","value":"42"},"post":true,"from":{"source":"inputs","line":1,"file":"rust/named-captures-rs/inputs.jsonl"}}
+{"fn":"namedCaptures","args":[{"$regexp":{"source":"(?<word>\\w+)","flags":"g"}},"hello"],"ok":{"word":"hello"},"post":true,"from":{"source":"inputs","line":2,"file":"rust/named-captures-rs/inputs.jsonl"}}

@@ -1,0 +1,43 @@
+{"fn":"toCamelCase","args":[{"foo_bar":1,"baz-qux":2,"HelloWorld":3,"HTTPResponse":4}]}
+{"fn":"toCamelCase","args":[{"outer_key":{"inner_key":{"deep-value":1}}}]}
+{"fn":"toCamelCase","args":[[{"first_name":"a"},{"last_name":"b"},1,null,"x",[{"k":"v"}]]]}
+{"fn":"toCamelCase","args":["snake_case"]}
+{"fn":"toCamelCase","args":[123]}
+{"fn":"toCamelCase","args":[null]}
+{"fn":"toCamelCase","args":[true]}
+{"fn":"toCamelCase","args":[false]}
+{"fn":"toCamelCase","args":[0]}
+{"fn":"toCamelCase","args":[-1]}
+{"fn":"toCamelCase","args":[3.25]}
+{"fn":"toCamelCase","args":[{"a b c":1,"a.b/c":2,"  leading  ":3,"__dunder__":4,"--kebab--":5}]}
+{"fn":"toCamelCase","args":[{"ABCd":1,"ABc":2,"XMLHttpRequest":3,"FOOBar":4,"HTTPServerURL":5}]}
+{"fn":"toCamelCase","args":[{"A":1,"Ab":2,"AB":3,"ABC":4,"ABc":5,"ABCd":6,"ABCD":7,"aB":8,"aBC":9,"AAbb":10}]}
+{"fn":"toCamelCase","args":[{"foo2bar":1,"foo123Bar":2,"123foo":3,"v1beta1":4,"a1b2c3":5,"1":6,"01":7,"0":8,"4294967294":9,"4294967295":10}]}
+{"fn":"toCamelCase","args":[{"Lunedì 18 Set":1,"İstanbul":2,"ΟΔΟΣ":3,"Straße":4,"mañana_test":5}]}
+{"fn":"toCamelCase","args":[{"\ud83d\ude05Hello":1,"hello\ud83d\ude05world":2,"Keep unicode \ud83d\ude05":3,"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66test":4,"\ud83d\udc4d\ud83c\udffd":5,"\u2600\ufe0f":6}]}
+{"fn":"toCamelCase","args":[{"\ud801\udc00\ud801\udc28":1,"foo \ud801\udc28":2,"bar \ud801\udc00\ud801\udc28 baz":3}]}
+{"fn":"toCamelCase","args":[{"a\u0301b":1,"cafe\u0301":2}]}
+{"fn":"toCamelCase","args":[{"日本語_テスト":1,"你好世界":2,"שלום עולם":3,"مرحبا بالعالم":4}]}
+{"fn":"toCamelCase","args":[{"foo_bar":1,"fooBar":2,"FOO-BAR":3}]}
+{"fn":"toCamelCase","args":[{"a_b":{"x":1},"aB":{"y":2}}]}
+{"fn":"toCamelCase","args":[{"key_one":null,"key_two":true,"key_three":1,"key_four":"str"}]}
+{"fn":"toCamelCase","args":[{"":1," ":2,"___":3}]}
+{"fn":"toCamelCase","args":[{"a\"b":1,"c\\d":2}]}
+{"fn":"toCamelCase","args":[{"b":1,"10":2,"2":3,"a":4,"01":5}]}
+{"fn":"toCamelCase","args":[{" 1":1,"b":2}]}
+{"fn":"toCamelCase","args":[{"arr":[null,[{"x_y":1}],{"z_w":[{"k":2}]}]}]}
+{"fn":"toCamelCase","args":[{"big":1e20,"small":1e-7,"neg":-3.5,"frac":0.1}]}
+{"fn":"toCamelCase","args":[{"$id":1,"_timestamp":2}]}
+{"fn":"toCamelCase","args":[{"ǅuro":1,"aʰb":2,"ªx":3}]}
+{"fn":"toCamelCase","args":[{"ΣΣ":1,"Σ":2,"ΑΣΒ":3,"ΑΣ_Β":4}]}
+{"fn":"toCamelCase","args":[{"ß_test":1,"ǰ":2,"ﬃ":3,"ΐ":4}]}
+{"fn":"toCamelCase","args":[{"constructor":1,"prototype":2,"toString":3,"valueOf":4}]}
+{"fn":"toCamelCase","args":[[{"a_b":1},[{"c_d":2},[{"e_f":3}]]]]}
+{"fn":"toCamelCase","args":[{"MixedCASE_with-ALL_kinds123AndEmoji😀Here":1}]}
+{"fn":"toCamelCase","args":[{"\u0160\u0141":1,"\u1e9e":2,"\ufb00bar":3}]}
+{"fn":"toCamelCase","args":[{"a\u00adb":1,"x\u200dy":2,"u\u0308ber":3}]}
+{"fn":"toCamelCase","args":[{"🇪🇺flag":1,"#hash":2,"@mention":3}]}
+{"fn":"toCamelCase","args":[{"a/b\\c":1,"a:b;c,d":2,"a=b+c*d":3}]}
+{"fn":"toCamelCase","args":[{"userID":1,"userIDs":2,"URLValue":3,"aURL":4,"aURLs":5}]}
+{"fn":"toCamelCase","args":[{"alreadyCamel":1,"already_camel":2,"ALREADY_CAMEL":3,"already-camel":4,"Already Camel":5}]}
+{"fn":"toCamelCase","args":[{"k1":{"k2":[{"k3":{"k4":"v"}}]}}]}

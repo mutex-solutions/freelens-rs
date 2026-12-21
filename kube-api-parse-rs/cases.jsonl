@@ -1,0 +1,544 @@
+{"fn":"parseKubeApi","args":[{"$undefined":true}],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  a:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ab"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLO😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["é"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["İstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["emoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..bns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["straße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.c:"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingtab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} itemstrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worlda.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello worlda😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["abstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ns:key.patha.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLO.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[""],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..bİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["İstanbul:"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2key_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀cHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello worldline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLOstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ΣΊΣΥΦΟΣsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["tab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.ts  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["straßea😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀cstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["😀ns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadinghello"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ns:key.pathHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2a😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:cİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿boma..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsontab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} itemsa:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["helloİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀ca..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödéab"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["trailing.é"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.cline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} items﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bom  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキストé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["éé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":tab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödéa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:c  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello World{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ΣΊΣΥΦΟΣa😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["emoji 👍🏽 mixa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} items日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:cabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worldİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキストtrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2ns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["straßeline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["tab\tseparatedtrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bom😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:ca"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:cHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキストns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ns:key.path{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsa:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["helloé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキストa"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bom.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worldtab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLOΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2İstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["emoji 👍🏽 mixstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worlda"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["😀HELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["helloline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  straße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["straßeünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.ts:"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["abc﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödéİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.cemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["line1\nline2﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsona:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:cline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsona"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["😀abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":a:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[".leadingtrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["İstanbula..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} itemsHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..ba:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worldsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキストa:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["{name} has {count} items  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello worldns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["abca😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLOİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.cns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLOab"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomtab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonab"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..bline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello World﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tshello"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["Hello Worlda😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.json日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["tab\tseparatedline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aba"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonkey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1é"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["trailing.abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  .leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a.b.ca..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsab"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキスト:"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:chello"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  é"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["HELLOHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["absrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödéemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["key_name-1./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ΣΊΣΥΦΟΣ  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.ts.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["asrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["éemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀c./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["İstanbulHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..b./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:b:csrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["  padded  ΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語のテキスト日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["src/a/b.tsİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["İstanbulhello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aba..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["hello worlda:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomkey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b😀chello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomhello"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["akey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a:"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["::"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ünïcödéabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":[":straße"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["﻿bomns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a..btab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["héllo wörld"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["👍🏽 thumbs"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["日本語"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["ılık ırmak"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["👨‍👩‍👧 family"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a😀b"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a²b x½ y①"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["aⅠb Ⅻ"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["a𐐀b 𝐀bc"],"ok":{"$undefined":true},"post":true}
+{"fn":"parseKubeApi","args":["कि ٣٤"],"ok":{"$undefined":true},"post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"abc","apiVersion":"ns:key.pathé","resource":"helloHello World","name":"./x/**/*.jsona..b","namespace":"ΣΊΣΥΦΟΣ"}],"ok":"abc/ns:key.pathé/namespaces/ΣΊΣΥΦΟΣ/helloHello World/./x/**/*.jsona..b","post":true}
+{"fn":"createKubeApiURL","args":[true],"error":"Cannot use 'in' operator to search for 'apiGroup' in true","error_type":"TypeError","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"","apiVersion":"a.b.c","resource":"straße"}],"ok":"/a.b.c/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"İstanbul","apiPrefix":"ΣΊΣΥΦΟΣ","apiGroup":"ab","apiVersionWithGroup":".leading"}],"ok":"ΣΊΣΥΦΟΣ/ab/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"  padded  ","apiVersion":"src/a/b.ts","resource":"ünïcödé","namespace":"😀"}],"ok":"  padded  /src/a/b.ts/namespaces/😀/ünïcödé","post":true}
+{"fn":"createKubeApiURL","args":[[]],"ok":"/apis//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"﻿bom","apiPrefix":"line1\nline2","apiGroup":"trailing.src/a/b.ts","apiVersionWithGroup":"straße"}],"ok":"line1\nline2/trailing.src/a/b.ts/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"HELLO","resource":"a😀b😀cHello World","name":"./x/**/*.jsonns:key.path","namespace":"﻿bomHELLO"}],"ok":"/apis/HELLO/namespaces/﻿bomHELLO/a😀b😀cHello World/./x/**/*.jsonns:key.path","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ns:key.path﻿bom","apiPrefix":"ünïcödétrailing.","apiGroup":"trailing.","apiVersionWithGroup":"./x/**/*.jsontrailing."}],"ok":"ünïcödétrailing./trailing./undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"{name} has {count} items","apiVersion":".leading","resource":"key_name-1","name":":","namespace":"key_name-1"}],"ok":"{name} has {count} items/.leading/namespaces/key_name-1/key_name-1/:","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"{name} has {count} itemsline1\nline2","resource":"İstanbul","name":"ns:key.patha😀b😀c"}],"ok":"/apis/{name} has {count} itemsline1\nline2/İstanbul/ns:key.patha😀b😀c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"Hello World","apiPrefix":"日本語のテキスト","apiGroup":"ns:key.path","apiVersionWithGroup":"straße"}],"ok":"日本語のテキスト/ns:key.path/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"a":{"b":"c"}}],"ok":"/apis//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":".leading","apiVersion":"","resource":"a..ba:b:c","namespace":"ns:key.path"}],"ok":".leading//namespaces/ns:key.path/a..ba:b:c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ns:key.path","apiPrefix":"Hello World","apiGroup":"Hello World","apiVersionWithGroup":"HELLO"}],"ok":"Hello World/Hello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"﻿bom","resource":"HELLO","name":"line1\nline2trailing.","namespace":"a..b"}],"ok":"/apis/﻿bom/namespaces/a..b/HELLO/line1\nline2trailing.","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"","apiVersion":"a.b.cemoji 👍🏽 mix","resource":"ΣΊΣΥΦΟΣ","name":"a","namespace":"src/a/b.ts  padded  "}],"ok":"/a.b.cemoji 👍🏽 mix/namespaces/src/a/b.ts  padded  /ΣΊΣΥΦΟΣ/a","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"  padded  ","apiVersion":"abc{name} has {count} items","resource":"line1\nline2","namespace":":"}],"ok":"  padded  /abc{name} has {count} items/namespaces/:/line1\nline2","post":true}
+{"fn":"createKubeApiURL","args":[{"a":"b"}],"ok":"/apis//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":".leading","apiVersion":"a.b.c","resource":"a:b:c","name":"  padded  ","namespace":"tab\tseparateda.b.c"}],"ok":".leading/a.b.c/namespaces/tab\tseparateda.b.c/a:b:c/  padded  ","post":true}
+{"fn":"createKubeApiURL","args":[null],"error":"Cannot use 'in' operator to search for 'apiGroup' in null","error_type":"TypeError","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"./x/**/*.jsonab","apiVersion":"a:b:c","resource":"ns:key.pathemoji 👍🏽 mix","name":"emoji 👍🏽 mix","namespace":"abc"}],"ok":"./x/**/*.jsonab/a:b:c/namespaces/abc/ns:key.pathemoji 👍🏽 mix/emoji 👍🏽 mix","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"key_name-1","apiPrefix":"a..b","apiGroup":"a😀b😀c","apiVersionWithGroup":"ns:key.path"}],"ok":"a..b/a😀b😀c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"abc﻿bom","apiPrefix":"abc","apiGroup":"a..bemoji 👍🏽 mix","apiVersionWithGroup":"  padded  "}],"ok":"abc/a..bemoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a..b","apiPrefix":"﻿bom","apiGroup":"a😀b😀c","apiVersionWithGroup":"HELLO"}],"ok":"﻿bom/a😀b😀c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"abab","resource":"tab\tseparated","name":"./x/**/*.json","namespace":"a"}],"ok":"/apis/abab/namespaces/a/tab\tseparated/./x/**/*.json","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a😀b😀c日本語のテキスト","apiVersion":"HELLO","resource":"a😀b😀c","name":"Hello World","namespace":".leadingns:key.path"}],"ok":"a😀b😀c日本語のテキスト/HELLO/namespaces/.leadingns:key.path/a😀b😀c/Hello World","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"Hello World","apiVersion":"😀","resource":"key_name-1","name":"key_name-1"}],"ok":"Hello World/😀/key_name-1/key_name-1","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"straße","apiPrefix":"HELLO","apiGroup":"日本語のテキスト./x/**/*.json","apiVersionWithGroup":"line1\nline2"}],"ok":"HELLO/日本語のテキスト./x/**/*.json/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"line1\nline2line1\nline2","resource":".leading:","name":"straße"}],"ok":"/apis/line1\nline2line1\nline2/.leading:/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"line1\nline2","apiGroup":"﻿boma","apiVersionWithGroup":"tab\tseparated"}],"ok":"line1\nline2/﻿boma/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"﻿bom","apiVersion":"key_name-1","resource":"ns:key.pathabc","name":"ΣΊΣΥΦΟΣünïcödé","namespace":"İstanbul"}],"ok":"﻿bom/key_name-1/namespaces/İstanbul/ns:key.pathabc/ΣΊΣΥΦΟΣünïcödé","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"hello world","resource":"key_name-1","name":"ab"}],"ok":"/apis/hello world/key_name-1/ab","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"","apiVersion":"İstanbul","resource":"abc","namespace":"😀hello"}],"ok":"/İstanbul/namespaces/😀hello/abc","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ΣΊΣΥΦΟΣ.leading","apiPrefix":"a😀b😀c","apiGroup":"Hello World","apiVersionWithGroup":"straße"}],"ok":"a😀b😀c/Hello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ünïcödéa.b.c","apiVersion":"tab\tseparated","resource":"tab\tseparated","namespace":"hellokey_name-1"}],"ok":"ünïcödéa.b.c/tab\tseparated/namespaces/hellokey_name-1/tab\tseparated","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":".leading","apiPrefix":":./x/**/*.json","apiGroup":"ΣΊΣΥΦΟΣ","apiVersionWithGroup":"trailing."}],"ok":":./x/**/*.json/ΣΊΣΥΦΟΣ/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":":","apiVersion":"a😀b😀c","resource":"İstanbula","name":"İstanbul","namespace":"key_name-1"}],"ok":":/a😀b😀c/namespaces/key_name-1/İstanbula/İstanbul","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"trailing.","apiPrefix":"line1\nline2","apiGroup":"Hello World","apiVersionWithGroup":"a"}],"ok":"line1\nline2/Hello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"straße","apiPrefix":"HELLO","apiGroup":"trailing.","apiVersionWithGroup":"﻿bom"}],"ok":"HELLO/trailing./undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a.b.c:","apiPrefix":"a","apiGroup":"a..b","apiVersionWithGroup":"straße"}],"ok":"a/a..b/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"trailing.","apiPrefix":"tab\tseparated","apiGroup":"a..b","apiVersionWithGroup":"a:b:c"}],"ok":"tab\tseparated/a..b/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ns:key.path","apiPrefix":".leading","apiGroup":"é","apiVersionWithGroup":"hello./x/**/*.json"}],"ok":".leading/é/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a.b.c","apiVersion":"ünïcödéa","resource":"straße","name":"ΣΊΣΥΦΟΣ","namespace":"İstanbul"}],"ok":"a.b.c/ünïcödéa/namespaces/İstanbul/straße/ΣΊΣΥΦΟΣ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"hello world","resource":"straße","namespace":"  padded  "}],"ok":"/apis/hello world/namespaces/  padded  /straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"","resource":"a😀b😀ca😀b😀c","name":"a😀b😀c","namespace":"ns:key.pathé"}],"ok":"/apis//namespaces/ns:key.pathé/a😀b😀ca😀b😀c/a😀b😀c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a:b:cns:key.path","apiVersion":"HELLO","resource":"straße","namespace":"{name} has {count} items"}],"ok":"a:b:cns:key.path/HELLO/namespaces/{name} has {count} items/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"trailing.","apiVersion":"","resource":"ünïcödé","name":"{name} has {count} items","namespace":"a😀b😀c"}],"ok":"trailing.//namespaces/a😀b😀c/ünïcödé/{name} has {count} items","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"é","apiVersion":"日本語のテキスト.leading","resource":"key_name-1","name":"  padded  ","namespace":"ünïcödé"}],"ok":"é/日本語のテキスト.leading/namespaces/ünïcödé/key_name-1/  padded  ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"abc","apiPrefix":"./x/**/*.json","apiGroup":":","apiVersionWithGroup":"a:b:c"}],"ok":"./x/**/*.json/:/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"a..b","resource":"日本語のテキスト","name":"é","namespace":"tab\tseparated"}],"ok":"/apis/a..b/namespaces/tab\tseparated/日本語のテキスト/é","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"é","apiVersion":"a😀b😀c","resource":"trailing.","namespace":"hello world"}],"ok":"é/a😀b😀c/namespaces/hello world/trailing.","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"./x/**/*.json","apiPrefix":"hello","apiGroup":"a.b.ckey_name-1","apiVersionWithGroup":"é"}],"ok":"hello/a.b.ckey_name-1/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"﻿bom","apiPrefix":"  padded  ","apiGroup":"ns:key.path","apiVersionWithGroup":"hello world"}],"ok":"  padded  /ns:key.path/undefined/","post":true}
+{"fn":"createKubeApiURL","args":["x"],"error":"Cannot use 'in' operator to search for 'apiGroup' in x","error_type":"TypeError","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"😀","apiVersion":"ünïcödé","resource":"","name":"a😀b😀c"}],"ok":"😀/ünïcödé//a😀b😀c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"﻿bom","resource":"a:b:c","namespace":"key_name-1"}],"ok":"/apis/﻿bom/namespaces/key_name-1/a:b:c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"./x/**/*.json","apiPrefix":"İstanbul","apiGroup":"ünïcödé","apiVersionWithGroup":"line1\nline2"}],"ok":"İstanbul/ünïcödé/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"./x/**/*.json","apiPrefix":"ünïcödé","apiGroup":"a😀b😀c","apiVersionWithGroup":""}],"ok":"ünïcödé/a😀b😀c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"./x/**/*.json","apiVersion":"a:b:c","resource":"./x/**/*.json","name":"ab","namespace":"a.b.ctab\tseparated"}],"ok":"./x/**/*.json/a:b:c/namespaces/a.b.ctab\tseparated/./x/**/*.json/ab","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"éΣΊΣΥΦΟΣ","apiPrefix":"line1\nline2","apiGroup":"a","apiVersionWithGroup":"  padded  line1\nline2"}],"ok":"line1\nline2/a/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ab","apiPrefix":"  padded  ","apiGroup":"﻿bom😀","apiVersionWithGroup":"a.b.chello"}],"ok":"  padded  /﻿bom😀/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"abc","apiPrefix":"abc","apiGroup":"😀","apiVersionWithGroup":"日本語のテキスト"}],"ok":"abc/😀/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"日本語のテキスト","apiPrefix":"HELLO","apiGroup":"emoji 👍🏽 mix","apiVersionWithGroup":"a..b"}],"ok":"HELLO/emoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"key_name-1","apiPrefix":"trailing.","apiGroup":"HELLO","apiVersionWithGroup":"key_name-1a.b.c"}],"ok":"trailing./HELLO/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a..b","apiPrefix":".leading","apiGroup":"日本語のテキスト","apiVersionWithGroup":"ΣΊΣΥΦΟΣ"}],"ok":".leading/日本語のテキスト/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"line1\nline2straße","apiPrefix":"line1\nline2","apiGroup":"Hello Worldemoji 👍🏽 mix","apiVersionWithGroup":"src/a/b.tshello"}],"ok":"line1\nline2/Hello Worldemoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"a","resource":"İstanbul","name":"😀","namespace":"HELLO"}],"ok":"/apis/a/namespaces/HELLO/İstanbul/😀","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":":","apiVersion":"abctab\tseparated","resource":"hello world","name":"  padded  "}],"ok":":/abctab\tseparated/hello world/  padded  ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"hello","apiPrefix":"é","apiGroup":"  padded  ","apiVersionWithGroup":"a:b:cabc"}],"ok":"é/  padded  /undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ΣΊΣΥΦΟΣ😀","apiPrefix":"ab","apiGroup":"ab","apiVersionWithGroup":"ab"}],"ok":"ab/ab/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"Hello World","apiVersion":"emoji 👍🏽 mix","resource":"  padded  abc","name":"abhello","namespace":"./x/**/*.json"}],"ok":"Hello World/emoji 👍🏽 mix/namespaces/./x/**/*.json/  padded  abc/abhello","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"straße","apiPrefix":"Hello World","apiGroup":"ΣΊΣΥΦΟΣ","apiVersionWithGroup":"é"}],"ok":"Hello World/ΣΊΣΥΦΟΣ/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ünïcödéabc","apiVersion":"a:b:c","resource":"😀Hello World","name":"a😀b😀c","namespace":"ünïcödé"}],"ok":"ünïcödéabc/a:b:c/namespaces/ünïcödé/😀Hello World/a😀b😀c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"😀","apiVersion":"a:b:c","resource":"ünïcödé"}],"ok":"😀/a:b:c/ünïcödé","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"é","resource":"İstanbul","name":"Hello Worldİstanbul"}],"ok":"/apis/é/İstanbul/Hello Worldİstanbul","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"src/a/b.ts","apiVersion":"hello world","resource":".leading","name":"é./x/**/*.json","namespace":"tab\tseparated:"}],"ok":"src/a/b.ts/hello world/namespaces/tab\tseparated:/.leading/é./x/**/*.json","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"hello","apiVersion":"emoji 👍🏽 mix","resource":"abc","name":"a..b","namespace":"a.b.c"}],"ok":"hello/emoji 👍🏽 mix/namespaces/a.b.c/abc/a..b","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"日本語のテキスト","resource":"./x/**/*.json{name} has {count} items","name":"😀","namespace":"a.b.c"}],"ok":"/apis/日本語のテキスト/namespaces/a.b.c/./x/**/*.json{name} has {count} items/😀","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a:b:c","apiPrefix":"ünïcödé","apiGroup":"emoji 👍🏽 mix","apiVersionWithGroup":"key_name-1straße"}],"ok":"ünïcödé/emoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"  padded  İstanbul","apiVersion":"a.b.c","resource":":é","name":"😀"}],"ok":"  padded  İstanbul/a.b.c/:é/😀","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"HELLOa.b.c","resource":"hello","name":"a","namespace":"ab"}],"ok":"/apis/HELLOa.b.c/namespaces/ab/hello/a","post":true}
+{"fn":"createKubeApiURL","args":[{}],"ok":"/apis//","post":true}
+{"fn":"createKubeApiURL","args":[0],"error":"Cannot use 'in' operator to search for 'apiGroup' in 0","error_type":"TypeError","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":":","apiVersion":":","resource":"a.b.c","name":"ns:key.pathtab\tseparated","namespace":":hello world"}],"ok":":/:/namespaces/:hello world/a.b.c/ns:key.pathtab\tseparated","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"","apiVersion":"İstanbul","resource":"tab\tseparated","name":"HELLO"}],"ok":"/İstanbul/tab\tseparated/HELLO","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödéa..b","apiPrefix":"trailing.a","apiGroup":"a:b:c","apiVersionWithGroup":"abc"}],"ok":"trailing.a/a:b:c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"İstanbul","apiVersion":"tab\tseparated","resource":"😀hello world","name":"a.b.c"}],"ok":"İstanbul/tab\tseparated/😀hello world/a.b.c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"é","apiVersion":"a.b.c","resource":"ns:key.path","name":"trailing.","namespace":"a"}],"ok":"é/a.b.c/namespaces/a/ns:key.path/trailing.","post":true}
+{"fn":"createKubeApiURL","args":[["a",1]],"ok":"/apis//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"a.b.c","resource":"abc","name":"src/a/b.ts","namespace":"trailing."}],"ok":"/apis/a.b.c/namespaces/trailing./abc/src/a/b.ts","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"{name} has {count} items","apiVersion":"trailing.","resource":"key_name-1","name":""}],"ok":"{name} has {count} items/trailing./key_name-1","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"","apiPrefix":"a:b:c","apiGroup":"HELLO","apiVersionWithGroup":"a"}],"ok":"a:b:c/HELLO/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"tab\tseparated","apiVersion":"﻿bomstraße","resource":"trailing.","name":"a.b.c","namespace":"ns:key.path"}],"ok":"tab\tseparated/﻿bomstraße/namespaces/ns:key.path/trailing./a.b.c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"😀","resource":""}],"ok":"/apis/😀/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"﻿bom😀","apiVersion":"a..ba😀b😀c","resource":"a😀b😀c","name":"trailing.","namespace":"İstanbul"}],"ok":"﻿bom😀/a..ba😀b😀c/namespaces/İstanbul/a😀b😀c/trailing.","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"emoji 👍🏽 mix","apiPrefix":"HELLO","apiGroup":"é","apiVersionWithGroup":"Hello Worldhello"}],"ok":"HELLO/é/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ΣΊΣΥΦΟΣ","apiPrefix":"日本語のテキスト","apiGroup":"emoji 👍🏽 mix","apiVersionWithGroup":"helloab"}],"ok":"日本語のテキスト/emoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ΣΊΣΥΦΟΣ","apiVersion":"key_name-1","resource":"﻿bom","name":":","namespace":".leading:"}],"ok":"ΣΊΣΥΦΟΣ/key_name-1/namespaces/.leading:/﻿bom/:","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"﻿bom","apiPrefix":"ΣΊΣΥΦΟΣ","apiGroup":"abc","apiVersionWithGroup":"tab\tseparated"}],"ok":"ΣΊΣΥΦΟΣ/abc/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a  padded  ","apiVersion":"İstanbul","resource":"é","namespace":"line1\nline2"}],"ok":"a  padded  /İstanbul/namespaces/line1\nline2/é","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"","apiPrefix":"  padded  ","apiGroup":":","apiVersionWithGroup":"./x/**/*.json"}],"ok":"  padded  /:/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ΣΊΣΥΦΟΣ","apiPrefix":"é","apiGroup":"hello","apiVersionWithGroup":"日本語のテキスト"}],"ok":"é/hello/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"😀","apiPrefix":"😀hello world","apiGroup":"  padded  ","apiVersionWithGroup":"ünïcödé"}],"ok":"😀hello world/  padded  /undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"emoji 👍🏽 mix","apiPrefix":"{name} has {count} items","apiGroup":"Hello World","apiVersionWithGroup":"a😀b😀cstraße"}],"ok":"{name} has {count} items/Hello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"straße","apiPrefix":"a..bHELLO","apiGroup":"é","apiVersionWithGroup":"日本語のテキスト"}],"ok":"a..bHELLO/é/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a😀b😀c","apiPrefix":"abc","apiGroup":"src/a/b.ts","apiVersionWithGroup":"straße"}],"ok":"abc/src/a/b.ts/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"{name} has {count} items","apiVersion":"İstanbul","resource":"emoji 👍🏽 mix","name":"a:b:c","namespace":"abc"}],"ok":"{name} has {count} items/İstanbul/namespaces/abc/emoji 👍🏽 mix/a:b:c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a.b.cabc","apiVersion":"a:b:c","resource":".leading","namespace":"Hello World"}],"ok":"a.b.cabc/a:b:c/namespaces/Hello World/.leading","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"./x/**/*.json  padded  ","apiVersion":"","resource":":","name":"tab\tseparated","namespace":"ns:key.path"}],"ok":"./x/**/*.json  padded  //namespaces/ns:key.path/:/tab\tseparated","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":".leading:","apiPrefix":"hellokey_name-1","apiGroup":"😀","apiVersionWithGroup":""}],"ok":"hellokey_name-1/😀/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"Hello World","apiPrefix":".leading","apiGroup":"a.b.c","apiVersionWithGroup":"  padded  key_name-1"}],"ok":".leading/a.b.c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"é","apiVersion":".leading","resource":"﻿bom","name":"a..b","namespace":""}],"ok":"é/.leading/﻿bom/a..b","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"hellokey_name-1","apiPrefix":"😀","apiGroup":"a:b:c","apiVersionWithGroup":"ab"}],"ok":"😀/a:b:c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"straße","apiPrefix":"ahello world","apiGroup":"hello world","apiVersionWithGroup":"{name} has {count} itemsa:b:c"}],"ok":"ahello world/hello world/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"line1\nline2","apiPrefix":"a:b:c","apiGroup":"abc","apiVersionWithGroup":"ünïcödé"}],"ok":"a:b:c/abc/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"","apiPrefix":"a","apiGroup":".leading","apiVersionWithGroup":"abc"}],"ok":"a/.leading/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"ab","resource":"{name} has {count} items","name":"hello world","namespace":":"}],"ok":"/apis/ab/namespaces/:/{name} has {count} items/hello world","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a😀b😀c","apiVersion":"straße","resource":".leadinghello","name":"a"}],"ok":"a😀b😀c/straße/.leadinghello/a","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a","apiVersion":"ns:key.path","resource":"ab﻿bom","name":"﻿bomé","namespace":"trailing."}],"ok":"a/ns:key.path/namespaces/trailing./ab﻿bom/﻿bomé","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"emoji 👍🏽 mix","apiPrefix":"日本語のテキスト","apiGroup":"日本語のテキスト","apiVersionWithGroup":"{name} has {count} items"}],"ok":"日本語のテキスト/日本語のテキスト/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a.b.c","apiPrefix":":","apiGroup":"Hello World","apiVersionWithGroup":"a"}],"ok":":/Hello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a日本語のテキスト","apiVersion":"a..bΣΊΣΥΦΟΣ","resource":"hello worldhello world","name":"日本語のテキスト","namespace":"日本語のテキスト"}],"ok":"a日本語のテキスト/a..bΣΊΣΥΦΟΣ/namespaces/日本語のテキスト/hello worldhello world/日本語のテキスト","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"hello world","resource":"emoji 👍🏽 mix","name":":","namespace":"tab\tseparated"}],"ok":"/apis/hello world/namespaces/tab\tseparated/emoji 👍🏽 mix/:","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":".leading{name} has {count} items","apiPrefix":"a:b:c","apiGroup":"{name} has {count} items","apiVersionWithGroup":"src/a/b.tsa:b:c"}],"ok":"a:b:c/{name} has {count} items/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a😀b😀c","apiVersion":"straße","resource":"a:b:c","name":"abc"}],"ok":"a😀b😀c/straße/a:b:c/abc","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"trailing.","apiVersion":"ns:key.path😀","resource":"﻿bom","name":"straße","namespace":"hello"}],"ok":"trailing./ns:key.path😀/namespaces/hello/﻿bom/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"a..b","apiGroup":"abc","apiVersionWithGroup":"emoji 👍🏽 mix"}],"ok":"a..b/abc/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"İstanbul","apiPrefix":"日本語のテキスト","apiGroup":"key_name-1","apiVersionWithGroup":"tab\tseparated"}],"ok":"日本語のテキスト/key_name-1/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"emoji 👍🏽 mixns:key.path","apiGroup":"a.b.c","apiVersionWithGroup":"./x/**/*.json"}],"ok":"emoji 👍🏽 mixns:key.path/a.b.c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"line1\nline2","apiVersion":"hello","resource":"abc","name":"a..b","namespace":"line1\nline2"}],"ok":"line1\nline2/hello/namespaces/line1\nline2/abc/a..b","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"./x/**/*.json","apiPrefix":"straße","apiGroup":"key_name-1","apiVersionWithGroup":"a.b.c"}],"ok":"straße/key_name-1/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"é","apiPrefix":"emoji 👍🏽 mix","apiGroup":"aa:b:c","apiVersionWithGroup":"straße"}],"ok":"emoji 👍🏽 mix/aa:b:c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ünïcödéHello World","apiVersion":"HELLO","resource":"tab\tseparated","name":"İstanbul","namespace":"abc"}],"ok":"ünïcödéHello World/HELLO/namespaces/abc/tab\tseparated/İstanbul","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"﻿bom","apiGroup":"hello world","apiVersionWithGroup":""}],"ok":"﻿bom/hello world/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"Hello WorldHello World","apiVersion":"straße","resource":"tab\tseparatedab","namespace":"hello world"}],"ok":"Hello WorldHello World/straße/namespaces/hello world/tab\tseparatedab","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"tab\tseparated","apiPrefix":"﻿bomabc","apiGroup":".leadingΣΊΣΥΦΟΣ","apiVersionWithGroup":"İstanbul"}],"ok":"﻿bomabc/.leadingΣΊΣΥΦΟΣ/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ΣΊΣΥΦΟΣ","apiPrefix":"😀","apiGroup":"ünïcödé","apiVersionWithGroup":"straße"}],"ok":"😀/ünïcödé/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"hello world","apiPrefix":"src/a/b.ts","apiGroup":"a:b:c  padded  ","apiVersionWithGroup":"﻿bom"}],"ok":"src/a/b.ts/a:b:c  padded  /undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"  padded  ﻿bom","apiPrefix":"HELLO","apiGroup":"tab\tseparated","apiVersionWithGroup":"key_name-1"}],"ok":"HELLO/tab\tseparated/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"","apiPrefix":"ΣΊΣΥΦΟΣ","apiGroup":"ab","apiVersionWithGroup":"HELLO"}],"ok":"ΣΊΣΥΦΟΣ/ab/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":".leadingΣΊΣΥΦΟΣ","apiPrefix":"a.b.c","apiGroup":"./x/**/*.json","apiVersionWithGroup":"ünïcödé"}],"ok":"a.b.c/./x/**/*.json/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a:b:c﻿bom","apiVersion":"src/a/b.ts","resource":"a..b","namespace":"src/a/b.ts"}],"ok":"a:b:c﻿bom/src/a/b.ts/namespaces/src/a/b.ts/a..b","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"src/a/b.ts","apiVersion":"key_name-1","resource":"a:b:ctab\tseparated","name":"ΣΊΣΥΦΟΣ","namespace":"tab\tseparated"}],"ok":"src/a/b.ts/key_name-1/namespaces/tab\tseparated/a:b:ctab\tseparated/ΣΊΣΥΦΟΣ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"﻿bomline1\nline2","apiPrefix":"straße","apiGroup":"hello world","apiVersionWithGroup":"trailing.abc"}],"ok":"straße/hello world/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":":","apiPrefix":"a😀b😀c","apiGroup":"a..btrailing.","apiVersionWithGroup":"ünïcödé"}],"ok":"a😀b😀c/a..btrailing./undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ns:key.path","apiVersion":"hello","resource":"emoji 👍🏽 mixemoji 👍🏽 mix","name":"a.b.c","namespace":"trailing."}],"ok":"ns:key.path/hello/namespaces/trailing./emoji 👍🏽 mixemoji 👍🏽 mix/a.b.c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"ab","resource":"é","name":"{name} has {count} itemsemoji 👍🏽 mix","namespace":"ünïcödé"}],"ok":"/apis/ab/namespaces/ünïcödé/é/{name} has {count} itemsemoji 👍🏽 mix","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"HELLO","apiPrefix":"a.b.c","apiGroup":"a","apiVersionWithGroup":"{name} has {count} items"}],"ok":"a.b.c/a/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"tab\tseparated","resource":"straße","namespace":"src/a/b.ts"}],"ok":"/apis/tab\tseparated/namespaces/src/a/b.ts/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"HELLO","apiPrefix":"line1\nline2","apiGroup":"abchello world","apiVersionWithGroup":"a.b.c"}],"ok":"line1\nline2/abchello world/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"tab\tseparateda.b.c","apiVersion":"é","resource":"ΣΊΣΥΦΟΣhello world","namespace":"日本語のテキスト"}],"ok":"tab\tseparateda.b.c/é/namespaces/日本語のテキスト/ΣΊΣΥΦΟΣhello world","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"line1\nline2é","apiPrefix":"ns:key.patha😀b😀c","apiGroup":"","apiVersionWithGroup":"emoji 👍🏽 mix"}],"ok":"ns:key.patha😀b😀c//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"a:b:c","resource":"emoji 👍🏽 mix","name":"straße","namespace":"aa😀b😀c"}],"ok":"/apis/a:b:c/namespaces/aa😀b😀c/emoji 👍🏽 mix/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"emoji 👍🏽 mix","apiPrefix":"é","apiGroup":"abckey_name-1","apiVersionWithGroup":"hello world"}],"ok":"é/abckey_name-1/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"line1\nline2","apiPrefix":"😀","apiGroup":"trailing.","apiVersionWithGroup":"ΣΊΣΥΦΟΣa:b:c"}],"ok":"😀/trailing./undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"src/a/b.ts","apiPrefix":"src/a/b.ts","apiGroup":"a:b:cemoji 👍🏽 mix","apiVersionWithGroup":"Hello World"}],"ok":"src/a/b.ts/a:b:cemoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"./x/**/*.json","apiVersion":"straße","resource":"﻿bom","name":"./x/**/*.json"}],"ok":"./x/**/*.json/straße/﻿bom/./x/**/*.json","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a😀b😀c","apiVersion":"{name} has {count} items","resource":"a.b.ckey_name-1"}],"ok":"a😀b😀c/{name} has {count} items/a.b.ckey_name-1","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"é","apiVersion":"hello world","resource":"ΣΊΣΥΦΟΣ","name":"ab日本語のテキスト","namespace":"  padded  "}],"ok":"é/hello world/namespaces/  padded  /ΣΊΣΥΦΟΣ/ab日本語のテキスト","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"😀","apiVersion":"a:b:c","resource":"ünïcödé","name":"ns:key.path","namespace":"日本語のテキストabc"}],"ok":"😀/a:b:c/namespaces/日本語のテキストabc/ünïcödé/ns:key.path","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"key_name-1","apiPrefix":"hello world","apiGroup":"","apiVersionWithGroup":"./x/**/*.json"}],"ok":"hello world//","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ns:key.path","apiVersion":"ns:key.patha","resource":"a😀b😀c","namespace":"line1\nline2"}],"ok":"ns:key.path/ns:key.patha/namespaces/line1\nline2/a😀b😀c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"a..b","apiVersion":"ünïcödéa","resource":"trailing.","name":"key_name-1","namespace":"key_name-1"}],"ok":"a..b/ünïcödéa/namespaces/key_name-1/trailing./key_name-1","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"日本語のテキスト","apiPrefix":"😀","apiGroup":"日本語のテキスト","apiVersionWithGroup":"./x/**/*.json"}],"ok":"😀/日本語のテキスト/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ab","apiVersion":"hello world","resource":"a.b.c","name":"  padded  "}],"ok":"ab/hello world/a.b.c/  padded  ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ns:key.path","apiVersion":"hello world","resource":"line1\nline2","name":"﻿bom"}],"ok":"ns:key.path/hello world/line1\nline2/﻿bom","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"{name} has {count} items  padded  ","apiVersion":"a..b","resource":"hello world日本語のテキスト","name":"hello world"}],"ok":"{name} has {count} items  padded  /a..b/hello world日本語のテキスト/hello world","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"😀","apiPrefix":"{name} has {count} items","apiGroup":"Hello World{name} has {count} items","apiVersionWithGroup":"a..b"}],"ok":"{name} has {count} items/Hello World{name} has {count} items/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"./x/**/*.json","apiPrefix":"hello","apiGroup":"a:b:c","apiVersionWithGroup":"line1\nline2"}],"ok":"hello/a:b:c/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"ab  padded  ","apiVersion":"src/a/b.ts","resource":"a😀b😀c.leading","name":"  padded  ","namespace":"hello world"}],"ok":"ab  padded  /src/a/b.ts/namespaces/hello world/a😀b😀c.leading/  padded  ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a😀b😀c","apiPrefix":"é","apiGroup":"{name} has {count} itemsemoji 👍🏽 mix","apiVersionWithGroup":".leading"}],"ok":"é/{name} has {count} itemsemoji 👍🏽 mix/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"abtab\tseparated","apiPrefix":"trailing.","apiGroup":":","apiVersionWithGroup":"a😀b😀c"}],"ok":"trailing./:/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"﻿bom","apiGroup":"ünïcödé","apiVersionWithGroup":"﻿bom"}],"ok":"﻿bom/ünïcödé/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"{name} has {count} items","apiVersion":"","resource":"line1\nline2tab\tseparated","name":"a..b","namespace":"./x/**/*.json"}],"ok":"{name} has {count} items//namespaces/./x/**/*.json/line1\nline2tab\tseparated/a..b","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"﻿bom","apiVersion":"{name} has {count} items","resource":"hello{name} has {count} items","name":"é","namespace":"﻿bomsrc/a/b.ts"}],"ok":"﻿bom/{name} has {count} items/namespaces/﻿bomsrc/a/b.ts/hello{name} has {count} items/é","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"Hello World","apiPrefix":"emoji 👍🏽 mix😀","apiGroup":"日本語のテキストΣΊΣΥΦΟΣ","apiVersionWithGroup":""}],"ok":"emoji 👍🏽 mix😀/日本語のテキストΣΊΣΥΦΟΣ/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"straßeHELLO","apiVersion":"a.b.c","resource":"src/a/b.ts","name":"{name} has {count} items","namespace":"./x/**/*.json"}],"ok":"straßeHELLO/a.b.c/namespaces/./x/**/*.json/src/a/b.ts/{name} has {count} items","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"straße","apiVersion":"{name} has {count} items","resource":"a:b:c","name":"straße","namespace":"a:b:c"}],"ok":"straße/{name} has {count} items/namespaces/a:b:c/a:b:c/straße","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"trailing.","apiPrefix":"a..b","apiGroup":"ΣΊΣΥΦΟΣ","apiVersionWithGroup":"hellohello world"}],"ok":"a..b/ΣΊΣΥΦΟΣ/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"straße","apiVersion":"a日本語のテキスト","resource":"ΣΊΣΥΦΟΣ","namespace":"ünïcödé"}],"ok":"straße/a日本語のテキスト/namespaces/ünïcödé/ΣΊΣΥΦΟΣ","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"trailing.","apiPrefix":"ns:key.path","apiGroup":"  padded  ","apiVersionWithGroup":"a:b:c"}],"ok":"ns:key.path/  padded  /undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":":","apiPrefix":"a.b.c","apiGroup":"HELLO","apiVersionWithGroup":"tab\tseparated"}],"ok":"a.b.c/HELLO/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"hello world","apiVersion":"ünïcödé","resource":"hello","name":"é"}],"ok":"hello world/ünïcödé/hello/é","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"key_name-1","apiPrefix":"tab\tseparated  padded  ","apiGroup":"😀:","apiVersionWithGroup":"a:b:c"}],"ok":"tab\tseparated  padded  /😀:/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"tab\tseparated","apiVersion":"src/a/b.ts","resource":"{name} has {count} items","namespace":"İstanbul:"}],"ok":"tab\tseparated/src/a/b.ts/namespaces/İstanbul:/{name} has {count} items","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"line1\nline2","apiPrefix":"a:b:c","apiGroup":"key_name-1","apiVersionWithGroup":"line1\nline2"}],"ok":"a:b:c/key_name-1/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a.b.c","apiPrefix":"line1\nline2","apiGroup":"😀","apiVersionWithGroup":"tab\tseparated"}],"ok":"line1\nline2/😀/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"tab\tseparated","apiVersion":"helloa:b:c","resource":"emoji 👍🏽 mix","namespace":"a:b:c"}],"ok":"tab\tseparated/helloa:b:c/namespaces/a:b:c/emoji 👍🏽 mix","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"HELLO","apiPrefix":"Hello World","apiGroup":"abc","apiVersionWithGroup":"ns:key.pathhello"}],"ok":"Hello World/abc/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"ünïcödé","apiPrefix":"key_name-1line1\nline2","apiGroup":"src/a/b.ts","apiVersionWithGroup":"abünïcödé"}],"ok":"key_name-1line1\nline2/src/a/b.ts/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"abc","resource":"abc","name":"trailing."}],"ok":"/apis/abc/abc/trailing.","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"HELLO","resource":"trailing.","name":"tab\tseparated"}],"ok":"/apis/HELLO/trailing./tab\tseparated","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"a..b","apiPrefix":"日本語のテキスト./x/**/*.json","apiGroup":"hello","apiVersionWithGroup":"ΣΊΣΥΦΟΣ"}],"ok":"日本語のテキスト./x/**/*.json/hello/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"","resource":"./x/**/*.json","name":"HELLO","namespace":"src/a/b.ts"}],"ok":"/apis//namespaces/src/a/b.ts/./x/**/*.json/HELLO","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":".leading","apiVersion":"ünïcödéHello World","resource":"a.b.c","namespace":"hello"}],"ok":".leading/ünïcödéHello World/namespaces/hello/a.b.c","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":":","apiPrefix":":","apiGroup":"abctrailing.","apiVersionWithGroup":":"}],"ok":":/abctrailing./undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiBase":"İstanbul","apiPrefix":"trailing.","apiGroup":"abcHello World","apiVersionWithGroup":"trailing."}],"ok":"trailing./abcHello World/undefined/","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"日本語のテキスト","apiVersion":"a😀b😀c","resource":"ΣΊΣΥΦΟΣ","name":"./x/**/*.json","namespace":"a.b.c😀"}],"ok":"日本語のテキスト/a😀b😀c/namespaces/a.b.c😀/ΣΊΣΥΦΟΣ/./x/**/*.json","post":true}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"日本語のテキスト","apiVersion":"ns:key.path:","resource":"ünïcödéline1\nline2","name":"trailing.","namespace":"日本語のテキスト"}],"ok":"日本語のテキスト/ns:key.path:/namespaces/日本語のテキスト/ünïcödéline1\nline2/trailing.","post":true}
+{"fn":"parseKubeApi","args":[{"$undefined":true}],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":1}}
+{"fn":"parseKubeApi","args":[],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":2}}
+{"fn":"parseKubeApi","args":[""],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":3}}
+{"fn":"parseKubeApi","args":[null],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":4}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":5}}
+{"fn":"parseKubeApi","args":["/api/v1/nodes/minikube"],"ok":{"apiBase":"/api/v1/nodes","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"nodes","name":"minikube"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":6}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/kube-system/pods"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"kube-system","resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":7}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/kube-system/pods/coredns-6955765f44-v8p27"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"kube-system","resource":"pods","name":"coredns-6955765f44-v8p27"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":8}}
+{"fn":"parseKubeApi","args":["/apis/stable.example.com/foo1/crontabs"],"ok":{"apiBase":"/apis/stable.example.com/foo1/crontabs","apiPrefix":"/apis","apiGroup":"stable.example.com","apiVersion":"foo1","apiVersionWithGroup":"stable.example.com/foo1","namespace":{"$undefined":true},"resource":"crontabs","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":9}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"apiBase":"/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions","apiPrefix":"/apis","apiGroup":"apiextensions.k8s.io","apiVersion":"v1beta1","apiVersionWithGroup":"apiextensions.k8s.io/v1beta1","namespace":{"$undefined":true},"resource":"customresourcedefinitions","name":"prometheuses.monitoring.coreos.com"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":10}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default/deployments"],"ok":{"apiBase":"/apis/apps/v1/deployments","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":"default","resource":"deployments","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":11}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default/deployments/some-deployment"],"ok":{"apiBase":"/apis/apps/v1/deployments","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":"default","resource":"deployments","name":"some-deployment"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":12}}
+{"fn":"parseKubeApi","args":["http://some-irrelevant-domain/api/v1/secrets?some-irrelevant-parameter=some-irrelevant-value"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":13}}
+{"fn":"parseKubeApi","args":["https://cluster.example.com/apis/apps/v1/namespaces/default/deployments/some-deployment?watch=true#tail"],"ok":{"apiBase":"/apis/apps/v1/deployments","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":"default","resource":"deployments","name":"some-deployment"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":14}}
+{"fn":"parseKubeApi","args":["http://user:pass@host:8080/api/v1/pods?x=1"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":15}}
+{"fn":"parseKubeApi","args":["HTTP://HOST/api/v1/pods"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":16}}
+{"fn":"parseKubeApi","args":["//apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":17}}
+{"fn":"parseKubeApi","args":["some-invalid-path"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":18}}
+{"fn":"parseKubeApi","args":["api/v1/secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":19}}
+{"fn":"parseKubeApi","args":["api/v1/namespaces/default/pods/app"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"default","resource":"pods","name":"app"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":20}}
+{"fn":"parseKubeApi","args":["apis/apps/v1/deployments/x"],"ok":{"apiBase":"/apis/apps/v1/deployments","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":{"$undefined":true},"resource":"deployments","name":"x"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":21}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets/"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":22}}
+{"fn":"parseKubeApi","args":["/api//v1/secrets"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":23}}
+{"fn":"parseKubeApi","args":["/api/v1//secrets"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":24}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets//"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":25}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces//pods"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":26}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/ns/pods/"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":27}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/ns//pods"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":28}}
+{"fn":"parseKubeApi","args":["/apis//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":29}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io//customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":30}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1//prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":31}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":32}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default/deployments/"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":33}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces//deployments/some"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":34}}
+{"fn":"parseKubeApi","args":["/apis/apps//namespaces/default/deployments/some"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":35}}
+{"fn":"parseKubeApi","args":["/apis//v1/namespaces/default/deployments/some"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":36}}
+{"fn":"parseKubeApi","args":["/apis//v1/namespaces/default/deployments"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":37}}
+{"fn":"parseKubeApi","args":["/api/v1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":38}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":39}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default"],"ok":{"apiBase":"/apis/apps/v1/namespaces","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":{"$undefined":true},"resource":"namespaces","name":"default"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":40}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default/deployments/name/extra"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":41}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/default/pods/name/extra"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":42}}
+{"fn":"parseKubeApi","args":["?api=v1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":43}}
+{"fn":"parseKubeApi","args":["#/api/v1/secrets"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":44}}
+{"fn":"parseKubeApi","args":["   "],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":45}}
+{"fn":"parseKubeApi","args":["  /api/v1/secrets  "],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":46}}
+{"fn":"parseKubeApi","args":["/api/v1/./secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":47}}
+{"fn":"parseKubeApi","args":["/api/v1/x/../secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":48}}
+{"fn":"parseKubeApi","args":["http://host\\api\\v1\\secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":49}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/my%20ns/pods/my%20pod"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"my%20ns","resource":"pods","name":"my%20pod"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":50}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets/é"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":"%C3%A9"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":51}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets?x=/apis/apps/v1/deployments"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":52}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets#"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":53}}
+{"fn":"parseKubeApi","args":["/api/v1/pods\n/extra"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"pods","name":"extra"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":54}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/namespaces/pods/namespaces"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"namespaces","resource":"pods","name":"namespaces"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":55}}
+{"fn":"parseKubeApi","args":["/apis/namespaces/v1/namespaces/ns/namespaces/namespaces"],"ok":{"apiBase":"/apis/namespaces/v1/namespaces","apiPrefix":"/apis","apiGroup":"namespaces","apiVersion":"v1","apiVersionWithGroup":"namespaces/v1","namespace":"ns","resource":"namespaces","name":"namespaces"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":56}}
+{"fn":"parseKubeApi","args":["/apis/a/b/namespaces/c"],"ok":{"apiBase":"/apis/a/b/namespaces","apiPrefix":"/apis","apiGroup":"a","apiVersion":"b","apiVersionWithGroup":"a/b","namespace":{"$undefined":true},"resource":"namespaces","name":"c"},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":57}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/default/pods/app/sub"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":58}}
+{"fn":"parseKubeApi","args":["//api/v1/namespaces/default/pods/app"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":59}}
+{"fn":"parseKubeApi","args":["///api/v1/pods"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":60}}
+{"fn":"parseKubeApi","args":["http://["],"error":"Invalid URL","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":61}}
+{"fn":"parseKubeApi","args":["http://a:b"],"error":"Invalid URL","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":62}}
+{"fn":"parseKubeApi","args":["http://"],"error":"Invalid URL","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":63}}
+{"fn":"parseKubeApi","args":["//["],"error":"Invalid URL","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":64}}
+{"fn":"parseKubeApi","args":["http://x/api/v1/pods?%ZZ"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":65}}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":66}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1","resource":"secrets"}],"ok":"/api/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":67}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/apis","apiVersion":"apps/v1","resource":"deployments","namespace":"default"}],"ok":"/apis/apps/v1/namespaces/default/deployments","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":68}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/apis","apiVersion":"apps/v1","resource":"deployments","namespace":"default","name":"some-deployment"}],"ok":"/apis/apps/v1/namespaces/default/deployments/some-deployment","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":69}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/apis","apiVersion":"cluster.k8s.io/v1alpha1","resource":"clusters","name":"my-cluster"}],"ok":"/apis/cluster.k8s.io/v1alpha1/clusters/my-cluster","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":70}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1","resource":"secrets","namespace":"","name":""}],"ok":"/api/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":71}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","resource":"deployments","namespace":"default","name":"some-deployment"}],"ok":"/apis/apps/v1/namespaces/default/deployments/some-deployment","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":72}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":"apps","apiVersion":"v1","resource":"deployments","namespace":"default"}],"ok":"/apis/apps/v1/namespaces/default/deployments","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":73}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","apiBase":"/api/v1/secrets","resource":"secrets"}],"ok":"/api/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":74}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","apiBase":"/apis/apps/v1/deployments","resource":"deployments","namespace":"default","name":"some-deployment"}],"ok":"/apis/apps/v1/namespaces/default/deployments/some-deployment","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":75}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":null,"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":76}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":{"$undefined":true},"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":77}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":"","apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":78}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":0,"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":79}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":false,"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":80}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":5,"apiVersion":6,"resource":"secrets"}],"ok":"/apis/5/6/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":81}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":["a","b"],"apiVersion":{"$undefined":true},"resource":"secrets"}],"ok":"/apis/a,b/undefined/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":82}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":{"x":1},"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/[object Object]/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":83}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":{"$undefined":true},"apiVersion":"v1","resource":"secrets"}],"ok":"/apis/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":84}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":null,"apiVersion":"v1","resource":"secrets"}],"ok":"/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":85}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"","apiVersion":"v1","resource":"secrets"}],"ok":"/v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":86}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/custom/","apiVersion":"v1","resource":"secrets"}],"ok":"/custom//v1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":87}}
+{"fn":"createKubeApiURL","args":[{"resource":"secrets"}],"ok":"/apis//secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":88}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1"}],"ok":"/api/v1/","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":89}}
+{"fn":"createKubeApiURL","args":[{}],"ok":"/apis//","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":90}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1","resource":"pods","namespace":0,"name":false}],"ok":"/api/v1/pods","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":91}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1","resource":"pods","namespace":null,"name":null}],"ok":"/api/v1/pods","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":92}}
+{"fn":"createKubeApiURL","args":[{"apiPrefix":"/api","apiVersion":"v1","resource":"pods","namespace":[],"name":{}}],"ok":"/api/v1/namespaces//pods/[object Object]","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":93}}
+{"fn":"createKubeApiURL","args":[{"apiVersion":1,"resource":"secrets"}],"ok":"/apis/1/secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":94}}
+{"fn":"createKubeApiURL","args":[{"apiVersion":{"$undefined":true},"resource":"secrets"}],"ok":"/apis//secrets","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":95}}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"v1","resource":["a","b"]}],"ok":"/apis/v1/a,b","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":96}}
+{"fn":"createKubeApiURL","args":[{"apiVersion":"v1","resource":"secrets","extra":"ignored","namespace":"default","name":"n"}],"ok":"/apis/v1/namespaces/default/secrets/n","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":97}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":"g","apiVersion":"v","apiPrefix":"/p","resource":"r","namespace":"ns","name":"n","apiBase":"ignored","apiVersionWithGroup":"ignored"}],"ok":"/p/g/v/namespaces/ns/r/n","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":98}}
+{"fn":"createKubeApiURL","args":[{"apiGroup":"g","resource":"r"}],"ok":"/apis/g/undefined/r","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":99}}
+{"fn":"createKubeApiURL","args":[null],"error":"Cannot use 'in' operator to search for 'apiGroup' in null","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":100}}
+{"fn":"createKubeApiURL","args":[{"$undefined":true}],"error":"Cannot use 'in' operator to search for 'apiGroup' in undefined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":101}}
+{"fn":"createKubeApiURL","args":[],"error":"Cannot use 'in' operator to search for 'apiGroup' in undefined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":102}}
+{"fn":"createKubeApiURL","args":[5],"error":"Cannot use 'in' operator to search for 'apiGroup' in 5","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":103}}
+{"fn":"createKubeApiURL","args":["x"],"error":"Cannot use 'in' operator to search for 'apiGroup' in x","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":104}}
+{"fn":"createKubeApiURL","args":[true],"error":"Cannot use 'in' operator to search for 'apiGroup' in true","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":105}}
+{"fn":"createKubeApiURL","args":[[]],"ok":"/apis//","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":106}}
+{"fn":"createKubeApiURL","args":[["a","b"]],"ok":"/apis//","post":true,"from":{"source":"inputs","file":"rust/kube-api-parse-rs/inputs.jsonl","line":107}}
+{"fn":"parseKubeApi","args":["http://some-irrelevant-domain/api/v1/secrets?some-irrelevant-parameter=some-irrelevant-value"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"http://some-irrelevant-domain/api/v1/secrets?some-irrelevant-parameter=some-irrelevant-value\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/secrets"],"ok":{"apiBase":"/api/v1/secrets","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"secrets","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/secrets\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces"],"ok":{"apiBase":"/api/v1/namespaces","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"namespaces","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/namespaces\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/nodes/minikube"],"ok":{"apiBase":"/api/v1/nodes","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"nodes","name":"minikube"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/nodes/minikube\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/foo-bar/nodes/minikube"],"ok":{"apiBase":"/api/foo-bar/nodes","apiPrefix":"/api","apiGroup":"","apiVersion":"foo-bar","apiVersionWithGroup":"foo-bar","namespace":{"$undefined":true},"resource":"nodes","name":"minikube"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/foo-bar/nodes/minikube\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/kube-public"],"ok":{"apiBase":"/api/v1/namespaces","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":{"$undefined":true},"resource":"namespaces","name":"kube-public"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/namespaces/kube-public\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/apis/stable.example.com/foo1/crontabs"],"ok":{"apiBase":"/apis/stable.example.com/foo1/crontabs","apiPrefix":"/apis","apiGroup":"stable.example.com","apiVersion":"foo1","apiVersionWithGroup":"stable.example.com/foo1","namespace":{"$undefined":true},"resource":"crontabs","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/stable.example.com/foo1/crontabs\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/apis/cluster.k8s.io/v1alpha1/clusters"],"ok":{"apiBase":"/apis/cluster.k8s.io/v1alpha1/clusters","apiPrefix":"/apis","apiGroup":"cluster.k8s.io","apiVersion":"v1alpha1","apiVersionWithGroup":"cluster.k8s.io/v1alpha1","namespace":{"$undefined":true},"resource":"clusters","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/cluster.k8s.io/v1alpha1/clusters\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/kube-system/pods/coredns-6955765f44-v8p27"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"kube-system","resource":"pods","name":"coredns-6955765f44-v8p27"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/namespaces/kube-system/pods/coredns-6955765f44-v8p27\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/apis/apps/v1/namespaces/default/deployments/some-deployment"],"ok":{"apiBase":"/apis/apps/v1/deployments","apiPrefix":"/apis","apiGroup":"apps","apiVersion":"v1","apiVersionWithGroup":"apps/v1","namespace":"default","resource":"deployments","name":"some-deployment"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/apps/v1/namespaces/default/deployments/some-deployment\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"apiBase":"/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions","apiPrefix":"/apis","apiGroup":"apiextensions.k8s.io","apiVersion":"v1beta1","apiVersionWithGroup":"apiextensions.k8s.io/v1beta1","namespace":{"$undefined":true},"resource":"customresourcedefinitions","name":"prometheuses.monitoring.coreos.com"},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/api/v1/namespaces/kube-system/pods"],"ok":{"apiBase":"/api/v1/pods","apiPrefix":"/api","apiGroup":"","apiVersion":"v1","apiVersionWithGroup":"v1","namespace":"kube-system","resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1/namespaces/kube-system/pods\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":["/apis/cluster.k8s.io/v1/namespaces/kube-system/pods"],"ok":{"apiBase":"/apis/cluster.k8s.io/v1/pods","apiPrefix":"/apis","apiGroup":"cluster.k8s.io","apiVersion":"v1","apiVersionWithGroup":"cluster.k8s.io/v1","namespace":"kube-system","resource":"pods","name":{"$undefined":true}},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/cluster.k8s.io/v1/namespaces/kube-system/pods\", parses as expected","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":207}}
+{"fn":"parseKubeApi","args":[{"$undefined":true}],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path undefined, parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":[""],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["some-invalid-path"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"some-invalid-path\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["//apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"//apiextensions.k8s.io/v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/apis//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io//customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/apiextensions.k8s.io//customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1//prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/apiextensions.k8s.io/v1beta1//prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/apis/apiextensions.k8s.io/v1beta1/customresourcedefinitions/\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/api//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api//v1beta1/customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/api//customresourcedefinitions/prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api//customresourcedefinitions/prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/api/v1beta1//prometheuses.monitoring.coreos.com"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1beta1//prometheuses.monitoring.coreos.com\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}
+{"fn":"parseKubeApi","args":["/api/v1beta1/customresourcedefinitions/"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"parseApi unit tests > given path \"/api/v1beta1/customresourcedefinitions/\", parses as undefined","file":"packages/utility-features/kube-api/src/kube-api-parse.test.ts","line":210}}

@@ -1,0 +1,126 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: freelens-platform
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: freelens-platform
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:1.27-alpine
+          resources:
+            requests:
+              cpu: 250m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: request-pod
+  namespace: freelens-platform
+spec:
+  containers:
+    - name: sleeper
+      image: busybox:1.36
+      command: ["sh", "-c", "sleep 3600"]
+      resources:
+        requests:
+          cpu: 500m
+          memory: 1Gi
+        limits:
+          cpu: 1
+          memory: 2Gi
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: apps
+  namespace: freelens-platform
+spec:
+  suspend: false
+status:
+  lastAppliedRevision: main@sha1:abc
+  conditions:
+    - type: Ready
+      status: "True"
+      reason: ReconciliationSucceeded
+      message: ok
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: argo-shop
+  namespace: freelens-platform
+status:
+  sync:
+    status: OutOfSync
+    revision: deadbeef
+  health:
+    status: Degraded
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gw
+  namespace: freelens-platform
+spec:
+  gatewayClassName: nginx
+  listeners:
+    - name: http
+      port: 80
+      protocol: HTTP
+status:
+  addresses:
+    - value: 10.0.0.10
+  conditions:
+    - type: Accepted
+      status: "True"
+    - type: Programmed
+      status: "True"
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: web-route
+  namespace: freelens-platform
+spec:
+  parentRefs:
+    - name: gw
+      namespace: freelens-platform
+  hostnames:
+    - shop.example.com
+status:
+  conditions:
+    - type: Accepted
+      status: "True"
+---
+apiVersion: aquasecurity.github.io/v1alpha1
+kind: VulnerabilityReport
+metadata:
+  name: nginx-report
+  namespace: freelens-platform
+report:
+  artifact:
+    repository: nginx:1.27
+  summary:
+    criticalCount: 2
+    highCount: 3
+    mediumCount: 4
+    lowCount: 5
+    unknownCount: 0

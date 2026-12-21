@@ -1,0 +1,216 @@
+# Freelens Rust
+
+A Rust workspace for working with Kubernetes clusters from the terminal, from coding agents, and from a desktop app. All interfaces share one core library, so context handling, redaction, resource discovery, plan approval, audit logging, and cluster access behave the same everywhere.
+
+## Workspace layout
+
+| Path | Purpose |
+| --- | --- |
+| `crates/freelens-core` | Shared Kubernetes core: kubeconfig/contexts, discovery (built-ins and CRDs), list/get, logs, events, metrics, authorization checks, summaries, diagnosis, redaction, streaming watches, action plans, approvals, audit, Helm, remote operations, and read-only insights (GitOps, Gateway API, security posture, cloud metadata, cost estimates). |
+| `crates/freelens-cli` | `freelens` binary: read commands, safe mutations with plan/approval, remote operations, Helm, TUI, schema, extensions, plugins, insights, and bridge commands. |
+| `crates/freelens-mcp` | Model Context Protocol server (stdio and loopback HTTP) exposing 15 read tools, 6 approval-gated write tools, documentation resources, and prompts. |
+| `crates/freelens-bridge` | Local bridge daemon and typed client for out-of-band approvals and events; Unix domain socket on Unix and named-pipe support on Windows. |
+| `crates/freelens-extensions` | Sandboxed extension registry, capability broker, WASM runtime, signing/catalog support, and shell-free CLI/TUI plugin runner. |
+| `crates/freelens-agent-install` | Registration of the MCP server and skills with Claude Code, Codex, and DSH. |
+| `crates/freelens-skills` | Canonical `SKILL.md` guides installed for coding agents. |
+| `apps/desktop` | Tauri 2 desktop application with a React 19 + MobX 7 + TypeScript UI and 64 Tauri commands over the shared core. |
+| `*-rs/` | Standalone napi-rs helper crates with their own `Cargo.toml`, unit tests, and input/case data. |
+
+## Build and test
+
+Prerequisites:
+
+- Rust 1.92 or newer
+- Node.js 24 and pnpm (for the desktop UI)
+- Linux WebKitGTK 4.1 / GTK 3 development libraries for the Tauri app
+- A kubeconfig; `helm` and `kubectl` on `PATH` for Helm and stream/terminal features
+
+```sh
+# Core workspace
+cargo test --workspace
+cargo clippy --workspace --all-targets -- -D warnings
+cargo build --release -p freelens-cli
+
+# Desktop UI + shell
+cd apps/desktop/ui
+pnpm install --ignore-workspace
+pnpm build                 # strict tsc + Vite -> dist/
+cd ../src-tauri
+cargo test                 # 46 tests
+cargo build                # embeds ui/dist
+
+# Standalone helper crate example
+cd formatduration-rs && cargo test
+```
+
+`KUBECONFIG`, `HELM_BIN`, `KUBECTL_BIN`, `FREELENS_STATE_DIR`, `FREELENS_EXTENSIONS_DIR`, and `FREELENS_PLUGINS_DIR` are honored by the workspace. Plans, approvals, and audit records live under `$FREELENS_STATE_DIR`, `$XDG_STATE_HOME/freelens`, or `~/.local/state/freelens` (private `0600` files).
+
+## CLI quick start
+
+Commands support `--output json|yaml|ndjson|table|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
+
+```sh
+# Read and inspect
+freelens contexts list -o json
+freelens get pods -n shop -o wide
+freelens get deployments -n shop -o yaml
+freelens describe deploy/checkout -n shop
+freelens logs checkout-abc -n shop --tail 200
+freelens events -n shop --warning-only
+freelens top pods -n shop
+freelens auth can-i create deployments -n shop
+freelens diagnose deploy/checkout -n shop
+freelens schema --json
+freelens doctor
+
+# Streaming and insights
+freelens get pods -n shop -o ndjson -w --output-watch-events
+freelens events -n shop -w --output-watch-events
+freelens gitops status -o json
+freelens gateway status -o json
+freelens security summary -o json
+freelens cloud status -o json
+freelens cost estimate -n shop -o json
+
+# Safe changes: plan -> approval -> apply
+freelens plan scale deployment/web -n shop --replicas 3 -o json
+freelens approvals approve <plan_id>
+freelens apply-plan <plan_id> --approval-id <approval_id>
+# Or with direct confirmation in a TTY / --yes:
+freelens scale deployment/web -n shop --replicas 3 --yes
+
+# Other writes
+freelens apply -f manifests/ -n shop --yes
+freelens delete configmap/old -n shop --yes
+freelens rollout restart deployment/web -n shop --yes
+freelens patch deployment/web -n shop -p '{"spec":{"paused":false}}' --yes
+freelens cordon node-1 --yes
+freelens drain node-1 --ignore-daemonsets --delete-emptydir-data --yes
+freelens gitops reconcile kustomization flux-system/apps --yes
+freelens gitops sync argocd/shop --yes
+freelens gitops refresh argocd/shop --mode hard --yes
+freelens helm list -A
+freelens helm upgrade shop ./chart -n shop --yes
+
+# Remote operations
+freelens exec deploy/web -n shop -- env
+freelens port-forward svc/web -n shop 8080:80
+freelens cp ./local.txt shop/pod:/tmp/remote.txt
+freelens debug pod/checkout -n shop --image busybox:1.36
+```
+
+Every change builds an `ActionPlan` with a deterministic diff, risk, target identity, UID/resourceVersion preconditions, expiry, and a one-shot approval bound to the plan hash. Non-interactive execution without approval fails closed. Audit records are append-only JSONL with redacted metadata.
+
+## MCP and coding-agent integration
+
+```sh
+# Stdio server (default)
+freelens mcp
+freelens mcp --read-only        # 15 read-only tools
+
+# Loopback Streamable HTTP server
+freelens mcp --transport http --bind 127.0.0.1:38471 --token-file ~/.local/state/freelens/mcp.http.token
+
+# Register with coding agents (dry-run by default; --apply writes config and skills)
+freelens agent install claude --apply
+freelens agent install codex --apply
+freelens agent install dsh --profile dsh-tui --apply
+freelens agent status claude
+```
+
+The MCP server exposes read tools, approval-gated write tools (`change_plan`, `change_apply`, `approval_status`, `pod_exec`, `helm_plan`, `helm_apply`), documentation resources under `freelens://docs/...`, and prompts (`diagnose_workload`, `plan_change`). Write tools never approve themselves: when the bridge daemon is running they can create plans, wait for a human with `wait_seconds`, and execute the human-approved plan; when the MCP client supports elicitation, `elicitation: true` asks the human through a form or MRTR request bound to the plan hash and request digest.
+
+HTTP mode is loopback-only, requires a bearer token file (`0600`), validates `Host` and `Origin`, and rejects non-loopback bind addresses. `FREELENS_BRIDGE=auto|on|off` controls whether MCP uses the local bridge.
+
+## Bridge daemon
+
+```sh
+freelens daemon                     # foreground; SIGINT/SIGTERM cleans socket, token, lock
+freelens bridge status -o json
+freelens bridge call health
+freelens approvals wait <plan_id> --timeout 60
+```
+
+The daemon listens on a Unix socket (`$XDG_RUNTIME_DIR/freelens/agent.sock` or the state directory) with a per-launch token (`0600`) and peer UID verification on Unix. It uses an `agent.lock` file to prevent concurrent daemons and streams events (`plan.created`, `approval.decided`, `action.executed`, `action.failed`) to subscribers. `approvals approve`/`deny` and `apply-plan` route through the bridge when it is running so the desktop app sees decisions immediately.
+
+## Extensions and plugins
+
+Extensions use a capability-brokered manifest (`freelens-extension.json`):
+
+- strict manifest validation, allowlisted permissions (`cluster.read`, `resources.read`, `logs.read`, `events.read`, `metrics.read`, `actions.plan`, `audit.read`)
+- SHA-256 checksums, optional Ed25519 signatures and trusted-key verification
+- sandboxed UI HTML with a locked Content Security Policy and an opaque-origin iframe host
+- pure-compute WASM modules with fuel, memory, and I/O limits and no host imports
+- local or `.tar.gz` catalog installation with archive safety checks
+- capability broker for redacted reads and plan creation (never approval/execution)
+
+```sh
+freelens extensions install ./my-extension
+freelens extensions list
+freelens extensions ui my-extension
+freelens extensions broker my-extension contexts.list
+freelens extensions run-wasm my-extension echo --params '{"value":1}'
+freelens extensions verify my-extension
+freelens extensions catalog --path marketplace.json
+freelens extensions catalog-install my-extension --path marketplace.json
+```
+
+CLI/TUI plugins use declarative JSON or YAML manifests with placeholders, `read_only`/`mutating` risk, timeouts, bounded output capture, optional environment allowlists, and process-group cleanup. Mutating plugins require a TTY confirmation or `--yes`.
+
+## Desktop app
+
+The Tauri app lives in `apps/desktop/`. It starts the bridge daemon in-process, forwards bridge events to the UI, and provides:
+
+- overview with usage charts, catalog, and context management
+- resource tables for built-ins and CRDs with filtering, sorting, selection, live watch updates, and metadata-only Secrets
+- inspector with overview, YAML (Monaco editor and diff), events, logs, metrics, and diagnosis
+- plan review and approval modal for every mutation, plus approvals/audit views
+- Helm releases, repositories, charts, templates, history, values, and manifests
+- GitOps, Gateway API, security, and cost insights
+- extension manager/marketplace with sandboxed frame broker, and plugin runner
+- preferences (eight sections), themes (eight built-ins plus custom YAML), command palette, hotkeys/hotbar, favorites, tabs, split view, and resizable dock
+- logs streaming, xterm terminal sessions, port-forward management, resource templates, and a local assistant context builder
+
+The desktop app includes automatic update checks through Tauri's updater against the latest GitHub release manifest (`latest.json`). Updates are verified with the configured public key; Preferences shows the current version, checks for updates, installs them, and restarts the app. Release builds are produced by the repository workflows for Linux x86_64, macOS universal (Developer ID signed and notarized), and Windows x86_64, alongside cross-platform CLI archives.
+
+See `apps/desktop/README.md` and `apps/desktop/ui/DESIGN.md` for architecture, commands, design system, keyboard map, and boundaries.
+
+## Verification scripts
+
+The scripts under `scripts/` run against a local kind cluster with metrics-server and clean up their namespaces and CRDs:
+
+- `scripts/e2e-read.sh` — read-only CLI and MCP smoke checks
+- `scripts/e2e-mutations.sh` — plan/approval/precondition, mutations, remote operations, Helm, approvals/audit, MCP write flow
+- `scripts/e2e-integrations.sh` — insights, extensions, plugins, bridge/MCP events and wait flow, HTTP MCP, desktop bridge smoke
+- `scripts/e2e-platform.sh` — insights + cloud + RBAC hardening, GitOps actions, streaming watch, extension catalog/verify, plugin env allowlist, bridge lock/dual-daemon refusal, MCP resources/prompts/elicitation schema, desktop smoke
+
+```sh
+export KUBECONFIG=/path/to/kind-kubeconfig
+FREELENS_BIN=./target/release/freelens ./scripts/e2e-read.sh
+FREELENS_BIN=./target/release/freelens ./scripts/e2e-mutations.sh
+FREELENS_BIN=./target/release/freelens ./scripts/e2e-integrations.sh
+FREELENS_BIN=./target/release/freelens ./scripts/e2e-platform.sh
+```
+
+## Design notes and limitations
+
+See `DECISIONS.md` and `GLOSSARY.md` for architecture decisions and terminology.
+
+- Desktop watch updates use two-second polling; CLI `get -w` uses the Kubernetes watch API with reconnect and relist.
+- Desktop logs cover a single pod; terminals, port-forwards, streams, and Helm repository actions require `kubectl`/`helm` on `PATH`.
+- Local YAML validation in the desktop editor is advisory; the API server remains authoritative.
+- Saved kubeconfigs in the desktop catalog are previewed by path until added to the host `KUBECONFIG`.
+- Desktop auto-updates are delivered from GitHub Releases (`latest.json`): Linux AppImage, macOS app bundle, and Windows NSIS builds. Other package formats (`.deb`, `.dmg`) are available for manual installation.
+- Interactive pod shells require explicit direct confirmation rather than per-keystroke plans.
+- The desktop assistant is offline and makes no external network calls.
+- WASM extensions are pure compute with no host broker imports; catalog remote HTTP archive fetching is implemented but not exercised live by tests.
+- Plugins run in a separate process group with optional environment allowlisting; OS-level sandboxing (cgroups/namespaces/seccomp) is not implemented.
+- Windows named-pipe bridge code is present behind `cfg(windows)` and is not exercised on Linux; the Unix socket path is tested.
+- HTTP MCP is loopback plaintext and stateless (no session id; GET/DELETE/OPTIONS return 405).
+- Freelens v2 npm/Electron extensions are not loadable by the sandboxed extension host.
+- Upstream Electron-only UI features such as multi-window layouts, full marketplace infrastructure, and merged workload logs/attach are not included.
+
+
+## License
+
+MIT. See `LICENSE` and `NOTICE`. Freelens Rust is an independent project and is not affiliated with the Freelens project or its maintainers.

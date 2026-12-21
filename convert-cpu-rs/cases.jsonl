@@ -1,0 +1,394 @@
+{"fn":"cpuUnitsToNumber","args":["hello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ab"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["😀:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abctab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ns:key.patha"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["😀a"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["line1\nline2HELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödéünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödé😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["line1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparatedHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[""],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["straße"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["emoji 👍🏽 mixa:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.ts./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.cİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[":"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worldkey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1emoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a..bİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abckey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[".leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["é"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbula..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[":a😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparated{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.c日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLO.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["emoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[".leading./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["aa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:ca:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキスト./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.ca.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀ca..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["straßeabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worldline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[":é"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödé日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hellons:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.ts.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキストİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["éa😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tstab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["straßeemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["./x/**/*.jsona😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["étrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.line1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキストa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbula.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.cé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀cΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキストsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキストtrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.cab"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbula:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello worlda😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["./x/**/*.json  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["  padded  key_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["é:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsa"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[":日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[".leading{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[".leadingtrailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:cİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLOhello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbul.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.c.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキストstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsa..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.c﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.cHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["😀trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLO:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀c:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキスト:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello world﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["  padded  a.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worldünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣ:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["{name} has {count} items{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿bomline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a..bsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.src/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello World./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:chello"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀ctab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["./x/**/*.json😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["emoji 👍🏽 mixemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:c./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":[".leadinghello"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a..b{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀c日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.trailing."],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["helloa.b.c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a..bhello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿bomHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["éHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.hello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀chello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a.b.ctab\tseparated"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparatedHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worldhello"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["helloa:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿bomé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello WorldHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello worldHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:c😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["helloa😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worlda"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["{name} has {count} itemsemoji 👍🏽 mix"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣa"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀cünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿boma:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tskey_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello WorldHELLO"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["line1\nline2.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worlda:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello worldline1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abchello"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLO日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödé.leading"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödéHello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["line1\nline2😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["{name} has {count} itemsabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["line1\nline2Hello World"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["HELLO😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["emoji 👍🏽 mixns:key.path"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.ts{name} has {count} items"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1key_name-1"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語のテキスト﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["{name} has {count} itemsstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ünïcödéa"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΊΣΥΦΟΣ  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1a..b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbul:"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.İstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["src/a/b.tsa😀b😀c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["./x/**/*.jsonsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello Worldabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ns:key.pathhello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1line1\nline2"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Hello World😀"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1./x/**/*.json"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abcé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["hello日本語のテキスト"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["trailing.ünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abİstanbul"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparatedsrc/a/b.ts"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["﻿bom  padded  "],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["İstanbulünïcödé"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b😀c﻿bom"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["tab\tseparatedhello world"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abca:b:c"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["abcabc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["key_name-1abc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a:b:cstraße"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["héllo wörld"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["👍🏽 thumbs"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["日本語"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ılık ırmak"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["👨‍👩‍👧 family"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a😀b"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a²b x½ y①"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["aⅠb Ⅻ"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a𐐀b 𝐀bc"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["कि ٣٤"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["Iı İi"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["K K k"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ſ s S"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["x‍y 👨‍👩‍👧"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["a b c　d"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["١٢٣ ٤٥"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["𝟘𝟙 ²³"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["snake_case foo-bar o'neil"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ǅungla Ǆ"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["one\r\ntwo threefour"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["café café"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["ΣΑΣ σας ς"],"ok":{"$undefined":true},"post":true}
+{"fn":"cpuUnitsToNumber","args":["0"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":1}}
+{"fn":"cpuUnitsToNumber","args":["-0"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":2}}
+{"fn":"cpuUnitsToNumber","args":["+0"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":3}}
+{"fn":"cpuUnitsToNumber","args":["-0.0"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":4}}
+{"fn":"cpuUnitsToNumber","args":["-.0"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":5}}
+{"fn":"cpuUnitsToNumber","args":["-0e10"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":6}}
+{"fn":"cpuUnitsToNumber","args":["1"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":7}}
+{"fn":"cpuUnitsToNumber","args":["-1"],"ok":-1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":8}}
+{"fn":"cpuUnitsToNumber","args":["+1"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":9}}
+{"fn":"cpuUnitsToNumber","args":["0.5"],"ok":0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":10}}
+{"fn":"cpuUnitsToNumber","args":[".5"],"ok":0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":11}}
+{"fn":"cpuUnitsToNumber","args":["5."],"ok":5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":12}}
+{"fn":"cpuUnitsToNumber","args":["+.5"],"ok":0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":13}}
+{"fn":"cpuUnitsToNumber","args":["-.5"],"ok":-0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":14}}
+{"fn":"cpuUnitsToNumber","args":["0001"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":15}}
+{"fn":"cpuUnitsToNumber","args":["1e3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":16}}
+{"fn":"cpuUnitsToNumber","args":["1e+3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":17}}
+{"fn":"cpuUnitsToNumber","args":["1e-3"],"ok":0.001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":18}}
+{"fn":"cpuUnitsToNumber","args":["1.5e2"],"ok":150,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":19}}
+{"fn":"cpuUnitsToNumber","args":[".5e1"],"ok":5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":20}}
+{"fn":"cpuUnitsToNumber","args":["5.e1"],"ok":50,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":21}}
+{"fn":"cpuUnitsToNumber","args":["1.e3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":22}}
+{"fn":"cpuUnitsToNumber","args":["-1e-3"],"ok":-0.001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":23}}
+{"fn":"cpuUnitsToNumber","args":["2e0"],"ok":2,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":24}}
+{"fn":"cpuUnitsToNumber","args":["1e03"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":25}}
+{"fn":"cpuUnitsToNumber","args":["1n"],"ok":1e-9,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":26}}
+{"fn":"cpuUnitsToNumber","args":["1u"],"ok":0.000001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":27}}
+{"fn":"cpuUnitsToNumber","args":["1m"],"ok":0.001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":28}}
+{"fn":"cpuUnitsToNumber","args":["1k"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":29}}
+{"fn":"cpuUnitsToNumber","args":["1M"],"ok":1000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":30}}
+{"fn":"cpuUnitsToNumber","args":["1G"],"ok":1000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":31}}
+{"fn":"cpuUnitsToNumber","args":["1T"],"ok":1000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":32}}
+{"fn":"cpuUnitsToNumber","args":["1P"],"ok":1000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":33}}
+{"fn":"cpuUnitsToNumber","args":["1E"],"ok":1000000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":34}}
+{"fn":"cpuUnitsToNumber","args":["500m"],"ok":0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":35}}
+{"fn":"cpuUnitsToNumber","args":["250000u"],"ok":0.25,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":36}}
+{"fn":"cpuUnitsToNumber","args":["100000000n"],"ok":0.1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":37}}
+{"fn":"cpuUnitsToNumber","args":["2k"],"ok":2000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":38}}
+{"fn":"cpuUnitsToNumber","args":["2M"],"ok":2000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":39}}
+{"fn":"cpuUnitsToNumber","args":["2G"],"ok":2000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":40}}
+{"fn":"cpuUnitsToNumber","args":["2T"],"ok":2000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":41}}
+{"fn":"cpuUnitsToNumber","args":["2P"],"ok":2000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":42}}
+{"fn":"cpuUnitsToNumber","args":["2E"],"ok":2000000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":43}}
+{"fn":"cpuUnitsToNumber","args":["-500m"],"ok":-0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":44}}
+{"fn":"cpuUnitsToNumber","args":["+500m"],"ok":0.5,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":45}}
+{"fn":"cpuUnitsToNumber","args":["-0m"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":46}}
+{"fn":"cpuUnitsToNumber","args":["0n"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":47}}
+{"fn":"cpuUnitsToNumber","args":["-0n"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":48}}
+{"fn":"cpuUnitsToNumber","args":["-0E"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":49}}
+{"fn":"cpuUnitsToNumber","args":["1.5m"],"ok":0.0015,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":50}}
+{"fn":"cpuUnitsToNumber","args":["1e3m"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":51}}
+{"fn":"cpuUnitsToNumber","args":["1e-3m"],"ok":0.000001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":52}}
+{"fn":"cpuUnitsToNumber","args":["1.2e3m"],"ok":1.2,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":53}}
+{"fn":"cpuUnitsToNumber","args":["2.5E"],"ok":2500000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":54}}
+{"fn":"cpuUnitsToNumber","args":["1e999m"],"ok":{"$num":"Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":55}}
+{"fn":"cpuUnitsToNumber","args":["1e999n"],"ok":{"$num":"Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":56}}
+{"fn":"cpuUnitsToNumber","args":["1e-999m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":57}}
+{"fn":"cpuUnitsToNumber","args":["-1e-999"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":58}}
+{"fn":"cpuUnitsToNumber","args":["-1e-999m"],"ok":{"$num":"-0"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":59}}
+{"fn":"cpuUnitsToNumber","args":["0.1"],"ok":0.1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":60}}
+{"fn":"cpuUnitsToNumber","args":["0.2"],"ok":0.2,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":61}}
+{"fn":"cpuUnitsToNumber","args":["0.3"],"ok":0.3,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":62}}
+{"fn":"cpuUnitsToNumber","args":["100000000n"],"ok":0.1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":63}}
+{"fn":"cpuUnitsToNumber","args":["999999999n"],"ok":0.999999999,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":64}}
+{"fn":"cpuUnitsToNumber","args":["0.000000001"],"ok":1e-9,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":65}}
+{"fn":"cpuUnitsToNumber","args":["0.0000000001"],"ok":1e-10,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":66}}
+{"fn":"cpuUnitsToNumber","args":["123456789n"],"ok":0.12345678900000001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":67}}
+{"fn":"cpuUnitsToNumber","args":["1.1m"],"ok":0.0011,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":68}}
+{"fn":"cpuUnitsToNumber","args":["0.1m"],"ok":0.0001,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":69}}
+{"fn":"cpuUnitsToNumber","args":["1e308"],"ok":1e+308,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":70}}
+{"fn":"cpuUnitsToNumber","args":["1e309"],"ok":{"$num":"Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":71}}
+{"fn":"cpuUnitsToNumber","args":["-1e309"],"ok":{"$num":"-Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":72}}
+{"fn":"cpuUnitsToNumber","args":["1.7976931348623157e308"],"ok":1.7976931348623157e+308,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":73}}
+{"fn":"cpuUnitsToNumber","args":["1e-323"],"ok":1e-323,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":74}}
+{"fn":"cpuUnitsToNumber","args":["5e-324"],"ok":5e-324,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":75}}
+{"fn":"cpuUnitsToNumber","args":["2.2250738585072014e-308"],"ok":2.2250738585072014e-308,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":76}}
+{"fn":"cpuUnitsToNumber","args":["123456789012345678901234567890"],"ok":1.2345678901234568e+29,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":77}}
+{"fn":"cpuUnitsToNumber","args":["123456789012345678901234567890m"],"ok":1.2345678901234568e+26,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":78}}
+{"fn":"cpuUnitsToNumber","args":["0.000000000000000000001"],"ok":1e-21,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":79}}
+{"fn":"cpuUnitsToNumber","args":["1e00000000000000000000001"],"ok":10,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":80}}
+{"fn":"cpuUnitsToNumber","args":["1e9999999999999999999999"],"ok":{"$num":"Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":81}}
+{"fn":"cpuUnitsToNumber","args":["1e-9999999999999999999999"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":82}}
+{"fn":"cpuUnitsToNumber","args":["1e0000000000000000000000000000001m"],"ok":0.01,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":83}}
+{"fn":"cpuUnitsToNumber","args":["1x"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":84}}
+{"fn":"cpuUnitsToNumber","args":["1K"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":85}}
+{"fn":"cpuUnitsToNumber","args":["1i"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":86}}
+{"fn":"cpuUnitsToNumber","args":["1ki"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":87}}
+{"fn":"cpuUnitsToNumber","args":["1mm"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":88}}
+{"fn":"cpuUnitsToNumber","args":["1kk"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":89}}
+{"fn":"cpuUnitsToNumber","args":["1kM"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":90}}
+{"fn":"cpuUnitsToNumber","args":["1Ei"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":91}}
+{"fn":"cpuUnitsToNumber","args":["1nM"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":92}}
+{"fn":"cpuUnitsToNumber","args":["1Mk"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":93}}
+{"fn":"cpuUnitsToNumber","args":["abc"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":94}}
+{"fn":"cpuUnitsToNumber","args":[""],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":95}}
+{"fn":"cpuUnitsToNumber","args":[" "],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":96}}
+{"fn":"cpuUnitsToNumber","args":[" 1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":97}}
+{"fn":"cpuUnitsToNumber","args":["1 "],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":98}}
+{"fn":"cpuUnitsToNumber","args":["1 m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":99}}
+{"fn":"cpuUnitsToNumber","args":["1_m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":100}}
+{"fn":"cpuUnitsToNumber","args":["1µ"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":101}}
+{"fn":"cpuUnitsToNumber","args":["１"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":102}}
+{"fn":"cpuUnitsToNumber","args":["١"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":103}}
+{"fn":"cpuUnitsToNumber","args":["1e"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":104}}
+{"fn":"cpuUnitsToNumber","args":["1e+"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":105}}
+{"fn":"cpuUnitsToNumber","args":["1e-"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":106}}
+{"fn":"cpuUnitsToNumber","args":["e3"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":107}}
+{"fn":"cpuUnitsToNumber","args":["m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":108}}
+{"fn":"cpuUnitsToNumber","args":["E"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":109}}
+{"fn":"cpuUnitsToNumber","args":["."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":110}}
+{"fn":"cpuUnitsToNumber","args":[".."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":111}}
+{"fn":"cpuUnitsToNumber","args":["..."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":112}}
+{"fn":"cpuUnitsToNumber","args":["+"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":113}}
+{"fn":"cpuUnitsToNumber","args":["-"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":114}}
+{"fn":"cpuUnitsToNumber","args":["+."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":115}}
+{"fn":"cpuUnitsToNumber","args":["-."],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":116}}
+{"fn":"cpuUnitsToNumber","args":[".m"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":117}}
+{"fn":"cpuUnitsToNumber","args":["+.m"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":118}}
+{"fn":"cpuUnitsToNumber","args":["-.m"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":119}}
+{"fn":"cpuUnitsToNumber","args":["1..2"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":120}}
+{"fn":"cpuUnitsToNumber","args":["1.2.3"],"ok":1.2,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":121}}
+{"fn":"cpuUnitsToNumber","args":["1.2.3m"],"ok":0.0012,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":122}}
+{"fn":"cpuUnitsToNumber","args":["1.2.3e4"],"ok":1.2,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":123}}
+{"fn":"cpuUnitsToNumber","args":["1.2.3e4m"],"ok":0.0012,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":124}}
+{"fn":"cpuUnitsToNumber","args":["1.e3m"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":125}}
+{"fn":"cpuUnitsToNumber","args":["1e3e4"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":126}}
+{"fn":"cpuUnitsToNumber","args":["1e3m4"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":127}}
+{"fn":"cpuUnitsToNumber","args":["1E3"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":128}}
+{"fn":"cpuUnitsToNumber","args":["1em"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":129}}
+{"fn":"cpuUnitsToNumber","args":["1e+m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":130}}
+{"fn":"cpuUnitsToNumber","args":["1e-m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":131}}
+{"fn":"cpuUnitsToNumber","args":["+-1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":132}}
+{"fn":"cpuUnitsToNumber","args":["--1"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":133}}
+{"fn":"cpuUnitsToNumber","args":["1-"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":134}}
+{"fn":"cpuUnitsToNumber","args":["1+"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":135}}
+{"fn":"cpuUnitsToNumber","args":[".e3"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":136}}
+{"fn":"cpuUnitsToNumber","args":["+.e3"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":137}}
+{"fn":"cpuUnitsToNumber","args":["1e3.5"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":138}}
+{"fn":"cpuUnitsToNumber","args":["1.2e3.4"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":139}}
+{"fn":"cpuUnitsToNumber","args":["1.2e3.4m"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":140}}
+{"fn":"cpuUnitsToNumber","args":["NaN"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":141}}
+{"fn":"cpuUnitsToNumber","args":["Infinity"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":142}}
+{"fn":"cpuUnitsToNumber","args":["-Infinity"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":143}}
+{"fn":"cpuUnitsToNumber","args":["0x10"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":144}}
+{"fn":"cpuUnitsToNumber","args":["0b10"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":145}}
+{"fn":"cpuUnitsToNumber","args":["1_000"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":146}}
+{"fn":"cpuUnitsToNumber","args":["1,5"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":147}}
+{"fn":"cpuUnitsToNumber","args":["1é"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":148}}
+{"fn":"cpuUnitsToNumber","args":["1ｍ"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":149}}
+{"fn":"cpuUnitsToNumber","args":["1ᵐ"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":150}}
+{"fn":"cpuUnitsToNumber","args":["1Μ"],"ok":{"$undefined":true},"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":151}}
+{"fn":"cpuUnitsToNumber","args":["+1e+2G"],"ok":100000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":152}}
+{"fn":"cpuUnitsToNumber","args":["-1.25e-2T"],"ok":-12500000000,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":153}}
+{"fn":"cpuUnitsToNumber","args":["1000m"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":154}}
+{"fn":"cpuUnitsToNumber","args":["1000000u"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":155}}
+{"fn":"cpuUnitsToNumber","args":["1000000000n"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-cpu-rs/inputs.jsonl","line":156}}
+{"fn":"cpuUnitsToNumber","args":["1"],"ok":1,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 1 to 1 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["0.5"],"ok":0.5,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 0.5 to 0.5 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["500m"],"ok":0.5,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 500m to 0.5 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["250000u"],"ok":0.25,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 250000u to 0.25 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["100000000n"],"ok":0.1,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 100000000n to 0.1 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2k"],"ok":2000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2k to 2000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2M"],"ok":2000000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2M to 2000000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2G"],"ok":2000000000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2G to 2000000000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2T"],"ok":2000000000000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2T to 2000000000000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2P"],"ok":2000000000000000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2P to 2000000000000000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["2E"],"ok":2000000000000000000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 2E to 2000000000000000000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":["1e3"],"ok":1000,"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > converts 1e3 to 1000 cores","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":24}}
+{"fn":"cpuUnitsToNumber","args":[""],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > returns undefined for \"\"","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":28}}
+{"fn":"cpuUnitsToNumber","args":["abc"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > returns undefined for \"abc\"","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":28}}
+{"fn":"cpuUnitsToNumber","args":["1x"],"ok":{"$undefined":true},"post":true,"from":{"source":"tests","test":"cpuUnitsToNumber > returns undefined for \"1x\"","file":"packages/utility-features/utilities/src/convert-cpu.test.ts","line":28}}

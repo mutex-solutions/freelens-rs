@@ -1,0 +1,141 @@
+{"fn": "isString", "args": [null]}
+{"fn": "isString", "args": [true]}
+{"fn": "isString", "args": [false]}
+{"fn": "isString", "args": [0]}
+{"fn": "isString", "args": [{"$num": "-0"}]}
+{"fn": "isString", "args": [1]}
+{"fn": "isString", "args": [-1]}
+{"fn": "isString", "args": [3.14]}
+{"fn": "isString", "args": [{"$num": "NaN"}]}
+{"fn": "isString", "args": [{"$num": "Infinity"}]}
+{"fn": "isString", "args": [{"$num": "-Infinity"}]}
+{"fn": "isString", "args": [9007199254740991]}
+{"fn": "isString", "args": [1e+21]}
+{"fn": "isString", "args": [1e-07]}
+{"fn": "isString", "args": [""]}
+{"fn": "isString", "args": ["abc"]}
+{"fn": "isString", "args": ["0"]}
+{"fn": "isString", "args": ["false"]}
+{"fn": "isString", "args": ["true"]}
+{"fn": "isString", "args": ["null"]}
+{"fn": "isString", "args": ["undefined"]}
+{"fn": "isString", "args": ["NaN"]}
+{"fn": "isString", "args": ["Infinity"]}
+{"fn": "isString", "args": ["🚀"]}
+{"fn": "isString", "args": ["a\u0000b"]}
+{"fn": "isString", "args": [{"$utf16": [55296]}]}
+{"fn": "isString", "args": [{"$utf16": [56320]}]}
+{"fn": "isString", "args": [{"$utf16": [65, 55357]}]}
+{"fn": "isString", "args": [{"$bigint": "123"}]}
+{"fn": "isString", "args": [{"$bigint": "0"}]}
+{"fn": "isString", "args": [{"$undefined": true}]}
+{"fn": "isString", "args": [[]]}
+{"fn": "isString", "args": [[1, 2]]}
+{"fn": "isString", "args": [["a"]]}
+{"fn": "isString", "args": [[null]]}
+{"fn": "isString", "args": [{}]}
+{"fn": "isString", "args": [{"a": 1}]}
+{"fn": "isString", "args": [{"$object": {"$utf16": [65]}}]}
+{"fn": "isString", "args": [{"$object": {"$num": "NaN"}}]}
+{"fn": "isString", "args": [{"$object": {"$undefined": true}}]}
+{"fn": "isString", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "isString", "args": [{"$regexp": {"source": "a", "flags": "g"}}]}
+{"fn": "isString", "args": [{"$buffer": [65, 66]}]}
+{"fn": "isString", "args": [{"$bytes": [1, 2]}]}
+{"fn": "isString", "args": [{"$map": [["a", 1]]}]}
+{"fn": "isString", "args": [{"$set": [1, 2]}]}
+{"fn": "isString", "args": [{"a": {"b": "c"}}]}
+{"fn": "isNumber", "args": [null]}
+{"fn": "isNumber", "args": [true]}
+{"fn": "isNumber", "args": [false]}
+{"fn": "isNumber", "args": [0]}
+{"fn": "isNumber", "args": [{"$num": "-0"}]}
+{"fn": "isNumber", "args": [1]}
+{"fn": "isNumber", "args": [-1]}
+{"fn": "isNumber", "args": [3.14]}
+{"fn": "isNumber", "args": [{"$num": "NaN"}]}
+{"fn": "isNumber", "args": [{"$num": "Infinity"}]}
+{"fn": "isNumber", "args": [{"$num": "-Infinity"}]}
+{"fn": "isNumber", "args": [9007199254740991]}
+{"fn": "isNumber", "args": [1e+21]}
+{"fn": "isNumber", "args": [1e-07]}
+{"fn": "isNumber", "args": [""]}
+{"fn": "isNumber", "args": ["abc"]}
+{"fn": "isNumber", "args": ["0"]}
+{"fn": "isNumber", "args": ["false"]}
+{"fn": "isNumber", "args": ["true"]}
+{"fn": "isNumber", "args": ["null"]}
+{"fn": "isNumber", "args": ["undefined"]}
+{"fn": "isNumber", "args": ["NaN"]}
+{"fn": "isNumber", "args": ["Infinity"]}
+{"fn": "isNumber", "args": ["🚀"]}
+{"fn": "isNumber", "args": ["a\u0000b"]}
+{"fn": "isNumber", "args": [{"$utf16": [55296]}]}
+{"fn": "isNumber", "args": [{"$utf16": [56320]}]}
+{"fn": "isNumber", "args": [{"$utf16": [65, 55357]}]}
+{"fn": "isNumber", "args": [{"$bigint": "123"}]}
+{"fn": "isNumber", "args": [{"$bigint": "0"}]}
+{"fn": "isNumber", "args": [{"$undefined": true}]}
+{"fn": "isNumber", "args": [[]]}
+{"fn": "isNumber", "args": [[1, 2]]}
+{"fn": "isNumber", "args": [["a"]]}
+{"fn": "isNumber", "args": [[null]]}
+{"fn": "isNumber", "args": [{}]}
+{"fn": "isNumber", "args": [{"a": 1}]}
+{"fn": "isNumber", "args": [{"$object": {"$utf16": [65]}}]}
+{"fn": "isNumber", "args": [{"$object": {"$num": "NaN"}}]}
+{"fn": "isNumber", "args": [{"$object": {"$undefined": true}}]}
+{"fn": "isNumber", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "isNumber", "args": [{"$regexp": {"source": "a", "flags": "g"}}]}
+{"fn": "isNumber", "args": [{"$buffer": [65, 66]}]}
+{"fn": "isNumber", "args": [{"$bytes": [1, 2]}]}
+{"fn": "isNumber", "args": [{"$map": [["a", 1]]}]}
+{"fn": "isNumber", "args": [{"$set": [1, 2]}]}
+{"fn": "isNumber", "args": [{"a": {"b": "c"}}]}
+{"fn": "isBoolean", "args": [null]}
+{"fn": "isBoolean", "args": [true]}
+{"fn": "isBoolean", "args": [false]}
+{"fn": "isBoolean", "args": [0]}
+{"fn": "isBoolean", "args": [{"$num": "-0"}]}
+{"fn": "isBoolean", "args": [1]}
+{"fn": "isBoolean", "args": [-1]}
+{"fn": "isBoolean", "args": [3.14]}
+{"fn": "isBoolean", "args": [{"$num": "NaN"}]}
+{"fn": "isBoolean", "args": [{"$num": "Infinity"}]}
+{"fn": "isBoolean", "args": [{"$num": "-Infinity"}]}
+{"fn": "isBoolean", "args": [9007199254740991]}
+{"fn": "isBoolean", "args": [1e+21]}
+{"fn": "isBoolean", "args": [1e-07]}
+{"fn": "isBoolean", "args": [""]}
+{"fn": "isBoolean", "args": ["abc"]}
+{"fn": "isBoolean", "args": ["0"]}
+{"fn": "isBoolean", "args": ["false"]}
+{"fn": "isBoolean", "args": ["true"]}
+{"fn": "isBoolean", "args": ["null"]}
+{"fn": "isBoolean", "args": ["undefined"]}
+{"fn": "isBoolean", "args": ["NaN"]}
+{"fn": "isBoolean", "args": ["Infinity"]}
+{"fn": "isBoolean", "args": ["🚀"]}
+{"fn": "isBoolean", "args": ["a\u0000b"]}
+{"fn": "isBoolean", "args": [{"$utf16": [55296]}]}
+{"fn": "isBoolean", "args": [{"$utf16": [56320]}]}
+{"fn": "isBoolean", "args": [{"$utf16": [65, 55357]}]}
+{"fn": "isBoolean", "args": [{"$bigint": "123"}]}
+{"fn": "isBoolean", "args": [{"$bigint": "0"}]}
+{"fn": "isBoolean", "args": [{"$undefined": true}]}
+{"fn": "isBoolean", "args": [[]]}
+{"fn": "isBoolean", "args": [[1, 2]]}
+{"fn": "isBoolean", "args": [["a"]]}
+{"fn": "isBoolean", "args": [[null]]}
+{"fn": "isBoolean", "args": [{}]}
+{"fn": "isBoolean", "args": [{"a": 1}]}
+{"fn": "isBoolean", "args": [{"$object": {"$utf16": [65]}}]}
+{"fn": "isBoolean", "args": [{"$object": {"$num": "NaN"}}]}
+{"fn": "isBoolean", "args": [{"$object": {"$undefined": true}}]}
+{"fn": "isBoolean", "args": [{"$date": "2020-01-01T00:00:00.000Z"}]}
+{"fn": "isBoolean", "args": [{"$regexp": {"source": "a", "flags": "g"}}]}
+{"fn": "isBoolean", "args": [{"$buffer": [65, 66]}]}
+{"fn": "isBoolean", "args": [{"$bytes": [1, 2]}]}
+{"fn": "isBoolean", "args": [{"$map": [["a", 1]]}]}
+{"fn": "isBoolean", "args": [{"$set": [1, 2]}]}
+{"fn": "isBoolean", "args": [{"a": {"b": "c"}}]}

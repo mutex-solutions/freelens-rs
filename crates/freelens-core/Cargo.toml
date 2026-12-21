@@ -1,0 +1,31 @@
+[package]
+name = "freelens-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+crossterm.workspace = true
+either.workspace = true
+futures.workspace = true
+hex.workspace = true
+http.workspace = true
+json-patch.workspace = true
+k8s-openapi.workspace = true
+kube.workspace = true
+regex.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+similar.workspace = true
+serde_yaml_ng.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tar.workspace = true
+tempfile.workspace = true
+uuid.workspace = true
+

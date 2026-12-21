@@ -1,0 +1,682 @@
+{"fn":"unitsToBytes","args":["ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["é"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["HELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.tsabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["abc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["tab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["atrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["key_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bomsrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello Worldemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ns:key.path日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.c.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["emoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["abca..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[""],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキストa.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  HELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["İstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[":"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["trailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["emoji 👍🏽 mixstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["line1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["a..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["trailing.:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ns:key.path./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bsrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello worldstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello World😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödé:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello World﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキストtab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀cHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["trailing.ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣa:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßesrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  a..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["aa..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["HELLO日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["trailing.hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.jsonHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["İstanbulkey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["İstanbulemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a:b:cns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  {name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadingé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["aHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.ts  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[":ünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.cİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello Worldhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["HELLO﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキストa:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["line1\nline2trailing."],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["😀a😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadinga..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀ΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödéΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["HELLOtab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.json./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a:b:csrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["tab\tseparatedstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadingsrc/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["emoji 👍🏽 mix./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["key_name-1tab\tseparated"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["ünïcödéstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキスト{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.cHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀abc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadingemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["{name} has {count} items.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀c.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bhello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["  padded  a😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bHELLO"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bomİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ab.leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.tskey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["helloline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["aé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["key_name-1abc"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["{name} has {count} itemsa:b:c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀ns:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.ca.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello Worldtrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello worldkey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["trailing..leading"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödéhello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadinga"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a.b.ca"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[":src/a/b.ts"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["key_name-1emoji 👍🏽 mix"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["a:b:chello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello worldHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["abc😀"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[":hello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["abcab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödétab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello Worldİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello worldhello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a:b:c{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["HELLOa..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bomemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀ckey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["straßeemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßehello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["tab\tseparatedé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.ts日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["trailing.trailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["abΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキストtrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßeünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["helloa😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀ca😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leading﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["line1\nline2HELLO"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["straßeé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["line1\nline2hello world"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["ns:key.pathtrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello world./x/**/*.json"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hellons:key.path"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.tsé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["{name} has {count} itemsemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["İstanbulé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣhello"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["hello worldΣΊΣΥΦΟΣ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語のテキストa😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leading  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["{name} has {count} itemsab"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bom  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Hello Worldünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣ日本語のテキスト"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["aa.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éa😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßea.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßeİstanbul"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["src/a/b.tstrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a..bkey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["ünïcödéa..b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["line1\nline2.leading"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["a:b:cstraße"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßeline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["abé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straße  padded  "],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ns:key.pathemoji 👍🏽 mix"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":[".leadingünïcödé"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b😀chello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.json{name} has {count} items"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ünïcödékey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.jsonHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bomline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["abline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["ns:key.path:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["éline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["aba😀b😀c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["straßeabc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["aline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":[":é"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["😀hello world"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ab﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["./x/**/*.jsontrailing."],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["emoji 👍🏽 mixa.b.c"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΊΣΥΦΟΣline1\nline2"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["a.b.c﻿bom"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["İstanbultab\tseparated"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["﻿bomkey_name-1"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["key_name-1hello"],"ok":1,"post":true}
+{"fn":"unitsToBytes","args":["a..bHello World"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["é:"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["héllo wörld"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["👍🏽 thumbs"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["日本語"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ılık ırmak"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["👨‍👩‍👧 family"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a😀b"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a²b x½ y①"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["aⅠb Ⅻ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a𐐀b 𝐀bc"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["कि ٣٤"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["Iı İi"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["K K k"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ſ s S"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["x‍y 👨‍👩‍👧"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["a b c　d"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["١٢٣ ٤٥"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["𝟘𝟙 ²³"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["snake_case foo-bar o'neil"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ǅungla Ǆ"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["one\r\ntwo threefour"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["café café"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"unitsToBytes","args":["ΣΑΣ σας ς"],"ok":{"$num":"NaN"},"post":true}
+{"fn":"bytesToUnits","args":[0,{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":100}],"ok":"0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[100,["a",1]],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[100,{}],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":{"$num":"NaN"}}],"ok":"3B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":{"$num":"-0"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2147483648,[]],"ok":"2.0GiB","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":42}],"ok":"2.000000000000000000000000000000000000000000GiB","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":1000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1,{}],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"a":"b"}],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":2147483648}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"$undefined":true}],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":10}],"ok":"8.0000000000PiB","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":-1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1000,{}],"ok":"1000.0B","post":true}
+{"fn":"bytesToUnits","args":[100,true],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":3}],"ok":"2.000GiB","post":true}
+{"fn":"bytesToUnits","args":[10,{}],"ok":"10.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":100}],"ok":"976.5625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000KiB","post":true}
+{"fn":"bytesToUnits","args":[10,{"precision":3}],"ok":"10.000B","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"a":{"b":"c"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[100,{"precision":{"$num":"-0"}}],"ok":"100B","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":100}],"ok":"2.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[3,{}],"ok":"3.0B","post":true}
+{"fn":"bytesToUnits","args":[-2.5],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000000,["a",1]],"ok":"976.6KiB","post":true}
+{"fn":"bytesToUnits","args":[-1,["a",1]],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":-2.5}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":{"$num":"NaN"}}],"ok":"8PiB","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[2147483648],"ok":"2.0GiB","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":1000}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":-2.5}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1000,{"precision":0}],"ok":"1000B","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":{"$num":"NaN"}}],"ok":"1B","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":1000000}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[42,0],"ok":"42.0B","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":{"$num":"NaN"}}],"ok":"42B","post":true}
+{"fn":"bytesToUnits","args":[1000000,{}],"ok":"976.6KiB","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":2147483648}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0,{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":0.5}],"ok":"1B","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":9007199254740992}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-1,{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[10,{"precision":{"$num":"-Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[100,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1000,[]],"ok":"1000.0B","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":0.5}],"ok":"8PiB","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":-2.5}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[42],"ok":"42.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":100}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":42}],"ok":"8.000000000000000000000000000000000000000000PiB","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"$undefined":true}],"ok":"976.6KiB","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":{"$num":"-0"}}],"ok":"3B","post":true}
+{"fn":"bytesToUnits","args":[10,{"a":"b"}],"ok":"10.0B","post":true}
+{"fn":"bytesToUnits","args":[3],"ok":"3.0B","post":true}
+{"fn":"bytesToUnits","args":[1000,{"precision":1000000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1,true],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":3}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":3}],"ok":"2.000B","post":true}
+{"fn":"bytesToUnits","args":[1000,{"precision":100}],"ok":"1000.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":1000000}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":2}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[10,null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":3}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-1,{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,{}],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":{"$num":"-0"}}],"ok":"2GiB","post":true}
+{"fn":"bytesToUnits","args":[10],"ok":"10.0B","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":42}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"$undefined":true}],"ok":"8.0PiB","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":100}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":9007199254740992}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[-1],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":1000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":1000}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{}],"ok":"8.0PiB","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":-1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":10}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":0.5}],"ok":"2GiB","post":true}
+{"fn":"bytesToUnits","args":[2,null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true}
+{"fn":"bytesToUnits","args":[10,{"precision":{"$num":"-0"}}],"ok":"10B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":{"$num":"Infinity"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":42}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":9007199254740992}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":10}],"ok":"1.0000000000B","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"$undefined":true}],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[1000,{"$undefined":true}],"ok":"1000.0B","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":42}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":3}],"ok":"8.000PiB","post":true}
+{"fn":"bytesToUnits","args":[1,["a",1]],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":100}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":-1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":10}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"a":{"b":"c"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{}],"ok":"2.0GiB","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":42}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"$undefined":true}],"ok":"2.0B","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":2}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[42,{"$undefined":true}],"ok":"42.0B","post":true}
+{"fn":"bytesToUnits","args":[0.5,"x"],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,[]],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":10}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":1}],"ok":"42.0B","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":9007199254740992}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":{"$num":"NaN"}}],"ok":"977KiB","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[42,{}],"ok":"42.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":2}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":-2.5}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":0.5}],"ok":"42B","post":true}
+{"fn":"bytesToUnits","args":[0],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":10}],"ok":"2.0000000000B","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":{"$num":"-Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":100}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":0.5}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[100],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":{"$num":"-0"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":-1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":42}],"ok":"1.000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[100,"x"],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[2],"ok":"2.0B","post":true}
+{"fn":"bytesToUnits","args":[1000],"ok":"1000.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":42}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[100,{"precision":42}],"ok":"100.000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[2,0],"ok":"2.0B","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992],"ok":"8.0PiB","post":true}
+{"fn":"bytesToUnits","args":[1000,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":2147483648}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":1000000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":1000000}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":100}],"ok":"1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000B","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":-2.5}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[0.5],"ok":"0.5B","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,{"precision":2}],"ok":"8.00PiB","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":2147483648}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":{"$num":"NaN"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000,{"precision":2}],"ok":"1000.00B","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":1000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[9007199254740992,null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},"x"],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[3,{"$undefined":true}],"ok":"3.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":{"$num":"Infinity"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":2147483648}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":-2.5}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[10,{"precision":2}],"ok":"10.00B","post":true}
+{"fn":"bytesToUnits","args":[100,null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":10}],"ok":"3.0000000000B","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":1000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":2147483648}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":3}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":10}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.5,{"precision":3}],"ok":"0.500B","post":true}
+{"fn":"bytesToUnits","args":[1,"x"],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[2,{}],"ok":"2.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":0.5}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"$undefined":true}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":3}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":0.5}],"ok":"2B","post":true}
+{"fn":"bytesToUnits","args":[42,{"precision":{"$num":"-Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":0}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"},{"precision":1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},{"precision":3}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":0}],"ok":"3B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-0"},{"precision":0}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[3,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[1000000,0],"ok":"976.6KiB","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"},{"precision":{"$num":"-0"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000,true],"ok":"1000.0B","post":true}
+{"fn":"bytesToUnits","args":[0,0],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1000000,{"precision":-2.5}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[2,{"precision":{"$num":"-0"}}],"ok":"2B","post":true}
+{"fn":"bytesToUnits","args":[2147483648,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true}
+{"fn":"bytesToUnits","args":[0,{"precision":-2.5}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-1,{"precision":{"$num":"-0"}}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[10,{"$undefined":true}],"ok":"10.0B","post":true}
+{"fn":"bytesToUnits","args":[100,{"$undefined":true}],"ok":"100.0B","post":true}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"},true],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[1,{"precision":1}],"ok":"1.0B","post":true}
+{"fn":"bytesToUnits","args":[-2.5,{"precision":-1}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[-7.5,{}],"ok":"N/A","post":true}
+{"fn":"bytesToUnits","args":[0.1,{}],"ok":"0.1B","post":true}
+{"fn":"bytesToUnits","args":[0.30000000000000004,{}],"ok":"0.3B","post":true}
+{"fn":"bytesToUnits","args":[1e+21,{}],"ok":"867.4EiB","post":true}
+{"fn":"bytesToUnits","args":[1e-7,{}],"ok":"0.0B","post":true}
+{"fn":"bytesToUnits","args":[5e-324,{}],"ok":"0.0B","post":true}
+{"fn":"bytesToUnits","args":[1.7976931348623157e+308,{}],"ok":"1.5592502418239997e+290EiB","post":true}
+{"fn":"unitsToBytes","args":["1234"],"ok":1234,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":1}}
+{"fn":"unitsToBytes","args":["0"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":2}}
+{"fn":"unitsToBytes","args":["00"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":3}}
+{"fn":"unitsToBytes","args":["0.1"],"ok":0.1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":4}}
+{"fn":"unitsToBytes","args":["1."],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":5}}
+{"fn":"unitsToBytes","args":[".5"],"ok":5,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":6}}
+{"fn":"unitsToBytes","args":[".1.2"],"ok":1.2,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":7}}
+{"fn":"unitsToBytes","args":["1.2.3"],"ok":1.2,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":8}}
+{"fn":"unitsToBytes","args":["-5"],"ok":5,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":9}}
+{"fn":"unitsToBytes","args":["-1.5e3"],"ok":1500,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":10}}
+{"fn":"unitsToBytes","args":["+5"],"ok":5,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":11}}
+{"fn":"unitsToBytes","args":[" 12 "],"ok":12,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":12}}
+{"fn":"unitsToBytes","args":["\t42\n"],"ok":42,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":13}}
+{"fn":"unitsToBytes","args":[""],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":14}}
+{"fn":"unitsToBytes","args":["   "],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":15}}
+{"fn":"unitsToBytes","args":["abc"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":16}}
+{"fn":"unitsToBytes","args":["I am not a number"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":17}}
+{"fn":"unitsToBytes","args":["I am not a number, but this is 0.1"],"ok":0.1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":18}}
+{"fn":"unitsToBytes","args":["1e3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":19}}
+{"fn":"unitsToBytes","args":["1E3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":20}}
+{"fn":"unitsToBytes","args":["1.5e3"],"ok":1500,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":21}}
+{"fn":"unitsToBytes","args":["1e-3"],"ok":0.001,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":22}}
+{"fn":"unitsToBytes","args":["1e+3"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":23}}
+{"fn":"unitsToBytes","args":["129e6"],"ok":129000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":24}}
+{"fn":"unitsToBytes","args":["1e"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":25}}
+{"fn":"unitsToBytes","args":["1e+"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":26}}
+{"fn":"unitsToBytes","args":["1e-"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":27}}
+{"fn":"unitsToBytes","args":["1e999"],"ok":{"$num":"Infinity"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":28}}
+{"fn":"unitsToBytes","args":["1e-999"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":29}}
+{"fn":"unitsToBytes","args":["1e21"],"ok":1e+21,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":30}}
+{"fn":"unitsToBytes","args":["1e21Ki"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":31}}
+{"fn":"unitsToBytes","args":["1e999Ki"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":32}}
+{"fn":"unitsToBytes","args":["1e999B"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":33}}
+{"fn":"unitsToBytes","args":["1B"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":34}}
+{"fn":"unitsToBytes","args":["0B"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":35}}
+{"fn":"unitsToBytes","args":["1234B"],"ok":1234,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":36}}
+{"fn":"unitsToBytes","args":["1Ki"],"ok":1024,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":37}}
+{"fn":"unitsToBytes","args":["1KiB"],"ok":1024,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":38}}
+{"fn":"unitsToBytes","args":["1Mi"],"ok":1048576,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":39}}
+{"fn":"unitsToBytes","args":["1MiB"],"ok":1048576,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":40}}
+{"fn":"unitsToBytes","args":["1Gi"],"ok":1073741824,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":41}}
+{"fn":"unitsToBytes","args":["1GiB"],"ok":1073741824,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":42}}
+{"fn":"unitsToBytes","args":["1Ti"],"ok":1099511627776,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":43}}
+{"fn":"unitsToBytes","args":["1TiB"],"ok":1099511627776,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":44}}
+{"fn":"unitsToBytes","args":["1Pi"],"ok":1125899906842624,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":45}}
+{"fn":"unitsToBytes","args":["1PiB"],"ok":1125899906842624,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":46}}
+{"fn":"unitsToBytes","args":["1Ei"],"ok":1152921504606847000.0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":47}}
+{"fn":"unitsToBytes","args":["1EiB"],"ok":1152921504606847000.0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":48}}
+{"fn":"unitsToBytes","args":["1234Ki"],"ok":1263616,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":49}}
+{"fn":"unitsToBytes","args":["1234KiB"],"ok":1263616,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":50}}
+{"fn":"unitsToBytes","args":["1234Mi"],"ok":1293942784,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":51}}
+{"fn":"unitsToBytes","args":["1234Gi"],"ok":1324997410816,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":52}}
+{"fn":"unitsToBytes","args":["1234Ti"],"ok":1356797348675584,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":53}}
+{"fn":"unitsToBytes","args":["1234Pi"],"ok":1389360485043798000.0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":54}}
+{"fn":"unitsToBytes","args":["1234Ei"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":55}}
+{"fn":"unitsToBytes","args":["1Bi"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":56}}
+{"fn":"unitsToBytes","args":["1KB"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":57}}
+{"fn":"unitsToBytes","args":["1ki"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":58}}
+{"fn":"unitsToBytes","args":["1kib"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":59}}
+{"fn":"unitsToBytes","args":["1K"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":60}}
+{"fn":"unitsToBytes","args":["1m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":61}}
+{"fn":"unitsToBytes","args":["500m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":62}}
+{"fn":"unitsToBytes","args":["1000m"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":63}}
+{"fn":"unitsToBytes","args":["1500m"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":64}}
+{"fn":"unitsToBytes","args":["3000m"],"ok":3,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":65}}
+{"fn":"unitsToBytes","args":["1288490188800m"],"ok":1288490188,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":66}}
+{"fn":"unitsToBytes","args":["500k"],"ok":500000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":67}}
+{"fn":"unitsToBytes","args":["1k"],"ok":1000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":68}}
+{"fn":"unitsToBytes","args":["2.5k"],"ok":2500,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":69}}
+{"fn":"unitsToBytes","args":["128M"],"ok":128000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":70}}
+{"fn":"unitsToBytes","args":["1M"],"ok":1000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":71}}
+{"fn":"unitsToBytes","args":["1G"],"ok":1000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":72}}
+{"fn":"unitsToBytes","args":["1T"],"ok":1000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":73}}
+{"fn":"unitsToBytes","args":["1P"],"ok":1000000000000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":74}}
+{"fn":"unitsToBytes","args":["1E"],"ok":1000000000000000000.0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":75}}
+{"fn":"unitsToBytes","args":["1.5G"],"ok":1500000000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":76}}
+{"fn":"unitsToBytes","args":["0.95B"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":77}}
+{"fn":"unitsToBytes","args":["0.98B"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":78}}
+{"fn":"unitsToBytes","args":["0.99B"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":79}}
+{"fn":"unitsToBytes","args":["1.999B"],"ok":2,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":80}}
+{"fn":"unitsToBytes","args":["0.999Gi"],"ok":1072668082,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":81}}
+{"fn":"unitsToBytes","args":["1.0009765625Ki"],"ok":1025,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":82}}
+{"fn":"unitsToBytes","args":["0.0001m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":83}}
+{"fn":"unitsToBytes","args":["0.0005m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":84}}
+{"fn":"unitsToBytes","args":["0.0006m"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":85}}
+{"fn":"unitsToBytes","args":["1.5"],"ok":1.5,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":86}}
+{"fn":"unitsToBytes","args":["1.5B"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":87}}
+{"fn":"unitsToBytes","args":["1.5Ki"],"ok":1536,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":88}}
+{"fn":"unitsToBytes","args":["1.5KiB"],"ok":1536,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":89}}
+{"fn":"unitsToBytes","args":["1.5e2Gi"],"ok":161061273600,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":90}}
+{"fn":"unitsToBytes","args":["1E-3Gi"],"ok":1073741,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":91}}
+{"fn":"unitsToBytes","args":["1E+3Ki"],"ok":1024000,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":92}}
+{"fn":"unitsToBytes","args":["0.1Gi"],"ok":107374182,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":93}}
+{"fn":"unitsToBytes","args":["0.123456789Mi"],"ok":129453,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":94}}
+{"fn":"unitsToBytes","args":["1024Gi"],"ok":1099511627776,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":95}}
+{"fn":"unitsToBytes","args":["1048576Ki"],"ok":1073741824,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":96}}
+{"fn":"unitsToBytes","args":["999999999999999999999999"],"ok":1e+24,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":97}}
+{"fn":"unitsToBytes","args":["999999999999999999999999Ki"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":98}}
+{"fn":"unitsToBytes","args":["١٢"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":99}}
+{"fn":"unitsToBytes","args":["１２"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":100}}
+{"fn":"unitsToBytes","args":["1_000"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":101}}
+{"fn":"unitsToBytes","args":["1,000"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":102}}
+{"fn":"unitsToBytes","args":["1 GiB"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":103}}
+{"fn":"unitsToBytes","args":["1\tKiB"],"ok":1,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":104}}
+{"fn":"unitsToBytes","args":["NaN"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":105}}
+{"fn":"unitsToBytes","args":["Infinity"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":106}}
+{"fn":"unitsToBytes","args":["0x10"],"ok":0,"post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":107}}
+{"fn":"unitsToBytes","args":[123],"error":"value.match is not a function","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":108}}
+{"fn":"bytesToUnits","args":[-1],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":109}}
+{"fn":"bytesToUnits","args":[0],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":110}}
+{"fn":"bytesToUnits","args":[{"$num":"-0"}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":111}}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":112}}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":113}}
+{"fn":"bytesToUnits","args":[{"$num":"-Infinity"}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":114}}
+{"fn":"bytesToUnits","args":[100],"ok":"100.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":115}}
+{"fn":"bytesToUnits","args":[1],"ok":"1.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":116}}
+{"fn":"bytesToUnits","args":[0.5],"ok":"0.5B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":117}}
+{"fn":"bytesToUnits","args":[0.1],"ok":"0.1B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":118}}
+{"fn":"bytesToUnits","args":[1e-300],"ok":"0.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":119}}
+{"fn":"bytesToUnits","args":[5e-324],"ok":"0.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":120}}
+{"fn":"bytesToUnits","args":[1023],"ok":"1023.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":121}}
+{"fn":"bytesToUnits","args":[1024],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":122}}
+{"fn":"bytesToUnits","args":[1024,{}],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":123}}
+{"fn":"bytesToUnits","args":[1024,{"precision":{"$undefined":true}}],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":124}}
+{"fn":"bytesToUnits","args":[1024,{"precision":2}],"ok":"1.00KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":125}}
+{"fn":"bytesToUnits","args":[1024,{"precision":0}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":126}}
+{"fn":"bytesToUnits","args":[1024,{"precision":20}],"ok":"1.00000000000000000000KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":127}}
+{"fn":"bytesToUnits","args":[1024,{"precision":100}],"ok":"1.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":128}}
+{"fn":"bytesToUnits","args":[1024,{"precision":1.9}],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":129}}
+{"fn":"bytesToUnits","args":[1024,{"precision":-0.5}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":130}}
+{"fn":"bytesToUnits","args":[1024,{"precision":-1}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":131}}
+{"fn":"bytesToUnits","args":[1024,{"precision":101}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":132}}
+{"fn":"bytesToUnits","args":[1024,{"precision":1000000000}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":133}}
+{"fn":"bytesToUnits","args":[1024,{"precision":{"$num":"NaN"}}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":134}}
+{"fn":"bytesToUnits","args":[1024,{"precision":{"$num":"Infinity"}}],"error":"toFixed() digits argument must be between 0 and 100","error_type":"RangeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":135}}
+{"fn":"bytesToUnits","args":[1024,{"precision":null}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":136}}
+{"fn":"bytesToUnits","args":[1024,{"precision":"2"}],"ok":"1.00KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":137}}
+{"fn":"bytesToUnits","args":[1024,{"precision":true}],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":138}}
+{"fn":"bytesToUnits","args":[1024,{"precision":[2]}],"ok":"1.00KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":139}}
+{"fn":"bytesToUnits","args":[1024,{"precision":[]}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":140}}
+{"fn":"bytesToUnits","args":[1024,{"precision":{}}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":141}}
+{"fn":"bytesToUnits","args":[1024,null],"error":"Cannot read properties of null (reading 'precision')","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":142}}
+{"fn":"bytesToUnits","args":[1024,5],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":143}}
+{"fn":"bytesToUnits","args":[1024,"x"],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":144}}
+{"fn":"bytesToUnits","args":[1024,[]],"ok":"1.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":145}}
+{"fn":"bytesToUnits","args":[-1,{"precision":-1}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":146}}
+{"fn":"bytesToUnits","args":[0,{"precision":101}],"ok":"N/A","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":147}}
+{"fn":"bytesToUnits","args":[1280],"ok":"1.3KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":148}}
+{"fn":"bytesToUnits","args":[2304],"ok":"2.3KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":149}}
+{"fn":"bytesToUnits","args":[1792],"ok":"1.8KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":150}}
+{"fn":"bytesToUnits","args":[1280,{"precision":0}],"ok":"1KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":151}}
+{"fn":"bytesToUnits","args":[1280,{"precision":2}],"ok":"1.25KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":152}}
+{"fn":"bytesToUnits","args":[1048575],"ok":"1024.0KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":153}}
+{"fn":"bytesToUnits","args":[1048576],"ok":"1.0MiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":154}}
+{"fn":"bytesToUnits","args":[1048577],"ok":"1.0MiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":155}}
+{"fn":"bytesToUnits","args":[1073741824],"ok":"1.0GiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":156}}
+{"fn":"bytesToUnits","args":[1099511627776],"ok":"1.0TiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":157}}
+{"fn":"bytesToUnits","args":[1125899906842624],"ok":"1.0PiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":158}}
+{"fn":"bytesToUnits","args":[1152921504606847000.0],"ok":"1.0EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":159}}
+{"fn":"bytesToUnits","args":[1.1805916207174113e+21],"ok":"1024.0EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":160}}
+{"fn":"bytesToUnits","args":[1e+21],"ok":"867.4EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":161}}
+{"fn":"bytesToUnits","args":[1e+300],"ok":"8.673617379884036e+281EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":162}}
+{"fn":"bytesToUnits","args":[1.7976931348623157e+308],"ok":"1.5592502418239997e+290EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":163}}
+{"fn":"bytesToUnits","args":[1125899906842623],"ok":"1.0PiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":164}}
+{"fn":"bytesToUnits","args":[1152921504606847000.0],"ok":"1.0EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":165}}
+{"fn":"bytesToUnits","args":[123],"ok":"123.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":166}}
+{"fn":"bytesToUnits","args":[1025,{"precision":3}],"ok":"1.001KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":167}}
+{"fn":"bytesToUnits","args":[1026,{"precision":3}],"ok":"1.002KiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":168}}
+{"fn":"bytesToUnits","args":[1048579,{"precision":6}],"ok":"1.000003MiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":169}}
+{"fn":"bytesToUnits","args":[1073741828,{"precision":9}],"ok":"1.000000004GiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":170}}
+{"fn":"bytesToUnits","args":[1099511627781,{"precision":12}],"ok":"1.000000000005TiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":171}}
+{"fn":"bytesToUnits","args":[1125899906842630,{"precision":16}],"ok":"1.0000000000000053PiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":172}}
+{"fn":"bytesToUnits","args":[1152921504606847000.0,{"precision":20}],"ok":"1.00000000000000000000EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":173}}
+{"fn":"bytesToUnits","args":[57646075230342350000.0],"ok":"50.0EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":174}}
+{"fn":"bytesToUnits","args":[2139209823000985600.0],"ok":"1.9EiB","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":175}}
+{"fn":"bytesToUnits","args":[1e-10],"ok":"0.0B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":176}}
+{"fn":"bytesToUnits","args":[1e-10,{"precision":100}],"ok":"0.0000000001000000000000000036432197315497741579165547065599639608990401029586791992187500000000000000B","post":true,"from":{"source":"inputs","file":"rust/convert-memory-rs/inputs.jsonl","line":177}}
+{"fn":"bytesToUnits","args":[-1],"ok":"N/A","post":true,"from":{"source":"tests","test":"bytesToUnits > should return N/A for invalid bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":100}}
+{"fn":"bytesToUnits","args":[{"$num":"Infinity"}],"ok":"N/A","post":true,"from":{"source":"tests","test":"bytesToUnits > should return N/A for invalid bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":101}}
+{"fn":"bytesToUnits","args":[{"$num":"NaN"}],"ok":"N/A","post":true,"from":{"source":"tests","test":"bytesToUnits > should return N/A for invalid bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":102}}
+{"fn":"bytesToUnits","args":[100],"ok":"100.0B","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 0..124, format with B","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":106}}
+{"fn":"bytesToUnits","args":[1024],"ok":"1.0KiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024..1024^2, format with KiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":110}}
+{"fn":"bytesToUnits","args":[2048],"ok":"2.0KiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024..1024^2, format with KiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":111}}
+{"fn":"bytesToUnits","args":[1900],"ok":"1.9KiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024..1024^2, format with KiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":112}}
+{"fn":"bytesToUnits","args":[51201],"ok":"50.0KiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024..1024^2, format with KiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":113}}
+{"fn":"bytesToUnits","args":[1048576],"ok":"1.0MiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^2..1024^3, format with MiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":117}}
+{"fn":"bytesToUnits","args":[4194304],"ok":"4.0MiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^2..1024^3, format with MiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":118}}
+{"fn":"bytesToUnits","args":[1945600],"ok":"1.9MiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^2..1024^3, format with MiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":119}}
+{"fn":"bytesToUnits","args":[52428801],"ok":"50.0MiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^2..1024^3, format with MiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":120}}
+{"fn":"bytesToUnits","args":[1073741824],"ok":"1.0GiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^3..1024^4, format with GiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":124}}
+{"fn":"bytesToUnits","args":[8589934592],"ok":"8.0GiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^3..1024^4, format with GiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":125}}
+{"fn":"bytesToUnits","args":[1992294400],"ok":"1.9GiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^3..1024^4, format with GiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":126}}
+{"fn":"bytesToUnits","args":[53687091201],"ok":"50.0GiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^3..1024^4, format with GiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":127}}
+{"fn":"bytesToUnits","args":[1099511627776],"ok":"1.0TiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^4..1024^5, format with TiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":131}}
+{"fn":"bytesToUnits","args":[17592186044416],"ok":"16.0TiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^4..1024^5, format with TiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":132}}
+{"fn":"bytesToUnits","args":[2040109465600],"ok":"1.9TiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^4..1024^5, format with TiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":133}}
+{"fn":"bytesToUnits","args":[54975581388801],"ok":"50.0TiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^4..1024^5, format with TiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":134}}
+{"fn":"bytesToUnits","args":[1125899906842624],"ok":"1.0PiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^5..1024^6, format with PiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":138}}
+{"fn":"bytesToUnits","args":[36028797018963970],"ok":"32.0PiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^5..1024^6, format with PiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":139}}
+{"fn":"bytesToUnits","args":[2089072092774400],"ok":"1.9PiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^5..1024^6, format with PiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":140}}
+{"fn":"bytesToUnits","args":[56294995342131200],"ok":"50.0PiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^5..1024^6, format with PiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":141}}
+{"fn":"bytesToUnits","args":[1152921504606847000.0],"ok":"1.0EiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^6..1024^7, format with EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":145}}
+{"fn":"bytesToUnits","args":[73786976294838210000.0],"ok":"64.0EiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^6..1024^7, format with EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":146}}
+{"fn":"bytesToUnits","args":[2139209823000985600.0],"ok":"1.9EiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^6..1024^7, format with EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":147}}
+{"fn":"bytesToUnits","args":[57646075230342350000.0],"ok":"50.0EiB","post":true,"from":{"source":"tests","test":"bytesToUnits > given a number within the magnitude of 1024^6..1024^7, format with EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":148}}
+{"fn":"bytesToUnits","args":[123],"ok":"123.0B","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":154}}
+{"fn":"bytesToUnits","args":[2,{"precision":2}],"ok":"2.00B","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":155}}
+{"fn":"bytesToUnits","args":[1026,{"precision":3}],"ok":"1.002KiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":156}}
+{"fn":"bytesToUnits","args":[1048579,{"precision":6}],"ok":"1.000003MiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":157}}
+{"fn":"bytesToUnits","args":[1073741828,{"precision":9}],"ok":"1.000000004GiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":158}}
+{"fn":"bytesToUnits","args":[1099511627781,{"precision":12}],"ok":"1.000000000005TiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":159}}
+{"fn":"bytesToUnits","args":[1125899906842630,{"precision":16}],"ok":"1.0000000000000053PiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":160}}
+{"fn":"bytesToUnits","args":[1152921504606847000.0,{"precision":20}],"ok":"1.00000000000000000000EiB","post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":161}}
+{"fn":"unitsToBytes","args":["1234"],"ok":1234,"post":true,"from":{"source":"tests","test":"unitsToBytes > without any units, just parse as float","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":12}}
+{"fn":"unitsToBytes","args":["1234B"],"ok":1234,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with B suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":16}}
+{"fn":"unitsToBytes","args":["1234Ki"],"ok":1263616,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ki suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":20}}
+{"fn":"unitsToBytes","args":["1234KiB"],"ok":1263616,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ki suffix as the same as KiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":24}}
+{"fn":"unitsToBytes","args":["1234Mi"],"ok":1293942784,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Mi suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":28}}
+{"fn":"unitsToBytes","args":["1234MiB"],"ok":1293942784,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Mi suffix as the same as MiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":32}}
+{"fn":"unitsToBytes","args":["1234Gi"],"ok":1324997410816,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Gi suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":36}}
+{"fn":"unitsToBytes","args":["1234GiB"],"ok":1324997410816,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Gi suffix as the same as GiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":40}}
+{"fn":"unitsToBytes","args":["1234Ti"],"ok":1356797348675584,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ti suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":44}}
+{"fn":"unitsToBytes","args":["1234TiB"],"ok":1356797348675584,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ti suffix as the same as TiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":48}}
+{"fn":"unitsToBytes","args":["1234Pi"],"ok":1389360485043798000.0,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Pi suffix","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":52}}
+{"fn":"unitsToBytes","args":["1234PiB"],"ok":1389360485043798000.0,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Pi suffix as the same as PiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":56}}
+{"fn":"unitsToBytes","args":["1234Ei"],"ok":1,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ei suffix as the same as EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":60}}
+{"fn":"unitsToBytes","args":["1234EiB"],"ok":1,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse with Ei suffix as the same as EiB","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":60}}
+{"fn":"unitsToBytes","args":["500k"],"ok":500000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":64}}
+{"fn":"unitsToBytes","args":["128M"],"ok":128000000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":65}}
+{"fn":"unitsToBytes","args":["1G"],"ok":1000000000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":66}}
+{"fn":"unitsToBytes","args":["2T"],"ok":2000000000000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":67}}
+{"fn":"unitsToBytes","args":["3P"],"ok":3000000000000000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":68}}
+{"fn":"unitsToBytes","args":["1E"],"ok":1000000000000000000.0,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse decimal SI suffixes as powers of 1000","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":69}}
+{"fn":"unitsToBytes","args":["1288490188800m"],"ok":1288490188,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse the milli suffix and truncate to whole bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":73}}
+{"fn":"unitsToBytes","args":["3000m"],"ok":3,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse the milli suffix and truncate to whole bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":74}}
+{"fn":"unitsToBytes","args":["500m"],"ok":0,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse the milli suffix and truncate to whole bytes","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":75}}
+{"fn":"unitsToBytes","args":["129e6"],"ok":129000000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse an exponent as a power of 10","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":79}}
+{"fn":"unitsToBytes","args":["1E3"],"ok":1000,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse an exponent as a power of 10","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":80}}
+{"fn":"unitsToBytes","args":["1.5e3"],"ok":1500,"post":true,"from":{"source":"tests","test":"unitsToBytes > should parse an exponent as a power of 10","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":81}}
+{"fn":"unitsToBytes","args":["1Ei"],"ok":1152921504606847000.0,"post":true,"from":{"source":"tests","test":"unitsToBytes > should keep binary suffixes unchanged next to decimal ones","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":85}}
+{"fn":"unitsToBytes","args":["1Gi"],"ok":1073741824,"post":true,"from":{"source":"tests","test":"unitsToBytes > should keep binary suffixes unchanged next to decimal ones","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":86}}
+{"fn":"unitsToBytes","args":["I am not a number"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"tests","test":"unitsToBytes > given unrelated data, return NaN","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":90}}
+{"fn":"unitsToBytes","args":["I am not a number, but this is 0.1"],"ok":0.1,"post":true,"from":{"source":"tests","test":"unitsToBytes > given unrelated data, but has number, return that","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":94}}
+{"fn":"unitsToBytes","args":["123.0B"],"ok":123,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":154}}
+{"fn":"unitsToBytes","args":["2.00B"],"ok":2,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":155}}
+{"fn":"unitsToBytes","args":["1.002KiB"],"ok":1026,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":156}}
+{"fn":"unitsToBytes","args":["1.000003MiB"],"ok":1048579,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":157}}
+{"fn":"unitsToBytes","args":["1.000000004GiB"],"ok":1073741828,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":158}}
+{"fn":"unitsToBytes","args":["1.000000000005TiB"],"ok":1099511627781,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":159}}
+{"fn":"unitsToBytes","args":["1.0000000000000053PiB"],"ok":1125899906842630,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":160}}
+{"fn":"unitsToBytes","args":["1.00000000000000000000EiB"],"ok":1152921504606847000.0,"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an input, round trip to the same value, given enough precision","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":161}}
+{"fn":"unitsToBytes","args":["N/A"],"ok":{"$num":"NaN"},"post":true,"from":{"source":"tests","test":"bytesToUnits -> unitsToBytes > given an invalid input, round trips to NaN","file":"packages/utility-features/utilities/src/convert-memory.test.ts","line":165}}

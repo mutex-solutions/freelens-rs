@@ -1,0 +1,305 @@
+{"fn": "developmentBuildSegment", "args": [""]}
+{"fn": "developmentBuildSegment", "args": ["dev-"]}
+{"fn": "developmentBuildSegment", "args": ["0"]}
+{"fn": "developmentBuildSegment", "args": ["a"]}
+{"fn": "developmentBuildSegment", "args": ["dev-a"]}
+{"fn": "developmentBuildSegment", "args": [" with space "]}
+{"fn": "developmentBuildSegment", "args": ["😀"]}
+{"fn": "developmentBuildSegment", "args": ["İstanbul"]}
+{"fn": "developmentBuildSegment", "args": ["line1\nline2"]}
+{"fn": "developmentBuildSegment", "args": ["a\tb"]}
+{"fn": "developmentBuildSegment", "args": ["日本語"]}
+{"fn": "developmentBuildSegment", "args": ["-"]}
+{"fn": "developmentBuildSegment", "args": ["dev-dev-"]}
+{"fn": "isDevelopmentBuildSegment", "args": [""]}
+{"fn": "isDevelopmentBuildSegment", "args": ["d"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["de"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-a"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev- "]}
+{"fn": "isDevelopmentBuildSegment", "args": ["Dev-a"]}
+{"fn": "isDevelopmentBuildSegment", "args": [" dev-a"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-\t"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-\n"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-😀"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-İ"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-🚀"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-a/dev-b"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["notdev-a"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-Dev-"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["deva-"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-\\"]}
+{"fn": "isDevelopmentBuildSegment", "args": ["dev-\u0000"]}
+{"fn": "toFileSegments", "args": [""]}
+{"fn": "toFileSegments", "args": ["/"]}
+{"fn": "toFileSegments", "args": ["\\"]}
+{"fn": "toFileSegments", "args": ["."]}
+{"fn": "toFileSegments", "args": [".."]}
+{"fn": "toFileSegments", "args": ["..."]}
+{"fn": "toFileSegments", "args": ["./"]}
+{"fn": "toFileSegments", "args": [".//"]}
+{"fn": "toFileSegments", "args": ["a/."]}
+{"fn": "toFileSegments", "args": ["a/./b"]}
+{"fn": "toFileSegments", "args": ["a//b"]}
+{"fn": "toFileSegments", "args": ["a\\b/c\\d"]}
+{"fn": "toFileSegments", "args": ["./dist/renderer.js"]}
+{"fn": "toFileSegments", "args": ["dist\\renderer.js"]}
+{"fn": "toFileSegments", "args": ["/a/b/"]}
+{"fn": "toFileSegments", "args": ["a/b/."]}
+{"fn": "toFileSegments", "args": ["a/b//"]}
+{"fn": "toFileSegments", "args": ["😀/./x/../y"]}
+{"fn": "toFileSegments", "args": ["a\u0000b/c"]}
+{"fn": "toFileSegments", "args": ["a\nb/c"]}
+{"fn": "toFileSegments", "args": ["C:\\Users\\x\\index.js"]}
+{"fn": "toFileSegments", "args": ["\\\\server\\share"]}
+{"fn": "toFileSegments", "args": ["a/.../b"]}
+{"fn": "toFileSegments", "args": ["a/.hidden/b"]}
+{"fn": "toFileSegments", "args": [".hidden"]}
+{"fn": "toFileSegments", "args": ["..hidden"]}
+{"fn": "toFileSegments", "args": ["a///././b"]}
+{"fn": "toFileSegments", "args": ["dist/renderer.js/"]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "x", "buildSegment": "y", "fileSegments": ["z"]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "", "buildSegment": "", "fileSegments": []}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a b", "buildSegment": "c?d#e", "fileSegments": ["f g/h%i&j=k+l"]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": " !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~", "buildSegment": "~!*'()-._", "fileSegments": [" ", "\t", "\n", "\r"]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "😀👍🏽", "buildSegment": "日本語", "fileSegments": ["é", "é", "İ", "ß", "Σ"]}]}
+{"fn": "extensionFileUrl", "args": [{"fileSegments": ["x"]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "fileSegments": ["x"]}]}
+{"fn": "extensionFileUrl", "args": [{"buildSegment": "b", "fileSegments": ["x"]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b"}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": null, "buildSegment": null, "fileSegments": [null]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": 3, "buildSegment": true, "fileSegments": [0, 0, 1.5, 1e+21, 1e-07]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": {}, "buildSegment": [], "fileSegments": [[], {}, ["a", "b"]]}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": []}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": "😀a"}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": ""}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": "xy"}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": null}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": 3}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": true}]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": {"a": 1}}]}
+{"fn": "extensionFileUrl", "args": [null]}
+{"fn": "extensionFileUrl", "args": [true]}
+{"fn": "extensionFileUrl", "args": [0]}
+{"fn": "extensionFileUrl", "args": [["a", 1]]}
+{"fn": "extensionFileUrl", "args": [{"a": "b"}]}
+{"fn": "extensionFileUrl", "args": ["x"]}
+{"fn": "extensionFileUrl", "args": [{"sanitizedName": "a", "buildSegment": "b", "fileSegments": [":", "/", "\\", "?", "#", "%", "%20"]}]}
+{"fn": "extensionFileProbeUrl", "args": [""]}
+{"fn": "extensionFileProbeUrl", "args": ["a"]}
+{"fn": "extensionFileProbeUrl", "args": ["a?x"]}
+{"fn": "extensionFileProbeUrl", "args": ["a#f"]}
+{"fn": "extensionFileProbeUrl", "args": ["freelens-extension://extensions/a/1/x"]}
+{"fn": "extensionFileProbeUrl", "args": ["freelens-extension://extensions/a/1/x?probe"]}
+{"fn": "extensionFileProbeUrl", "args": ["😀"]}
+{"fn": "extensionFileProbeUrl", "args": ["a\nb"]}
+{"fn": "extensionFileProbeUrl", "args": [" leading "]}
+{"fn": "extensionFileProbeUrl", "args": ["a?probe#frag"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?x=1&probe="]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe=%20"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?%70robe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe#f"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x#?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe+x"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?PROBE"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?=probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?x=1&x=probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe%20"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?%ZZ=1&probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?pro%62e=1"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe&&probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?#probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?prefix=probe"]}
+{"fn": "isExtensionFileProbe", "args": ["a:?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["a:b?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["a://b?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["  http://example.com?probe  "]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?x=1&probe"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?probe=0"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?PROBE"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?pro%62e"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com/?x=1#?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com/?probe#?x"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?probe\t"]}
+{"fn": "isExtensionFileProbe", "args": ["http://example.com?pro%ZZ"]}
+{"fn": "isExtensionFileProbe", "args": ["?probe"]}
+{"fn": "isExtensionFileProbe", "args": ["#probe"]}
+{"fn": "isExtensionFileProbe", "args": [""]}
+{"fn": "isExtensionFileProbe", "args": ["not a url"]}
+{"fn": "isExtensionFileProbe", "args": ["http://[::1"]}
+{"fn": "isExtensionFileProbe", "args": ["http://%ZZ"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe\u0000"]}
+{"fn": "isExtensionFileProbe", "args": ["freelens-extension://extensions/a/1/x?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["FREELENS-EXTENSION://EXTENSIONS/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["Freelens-Extension://extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions:80/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://user@extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://user:pass@extensions:123/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1\\x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a\\1\\x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%ZZ"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%C0"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%C0%AF"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%E0%A4%A"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%ED%A0%80"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%80"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2F"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2f"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%5c"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%5C"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%00"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e%2e"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2E/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/../x/y"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/./x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1//x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x?y=1#z"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%E2%98%83"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/😀"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/a b"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/a\tb"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/a\nb"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/a\rb"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://ex%74ensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions%2e/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions./a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x/"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions//a///1//x//"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension:/extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension:extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension:///extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension:"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension:?probe"]}
+{"fn": "parseExtensionFileUrl", "args": [""]}
+{"fn": "parseExtensionFileUrl", "args": ["not a url"]}
+{"fn": "parseExtensionFileUrl", "args": ["http://[::1"]}
+{"fn": "parseExtensionFileUrl", "args": ["https://extensions/a/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["http://example.com?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["a:?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["a:b?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["a://b?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["  freelens-extension://extensions/a/1/x?probe  "]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x\u0000"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x\u0001"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x\ty"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%252e%252e"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e%2e/secret"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e%2e%2fsecret"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/..%2fsecret"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e%2e/x/y"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x/.."]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x/%2e"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x/%2e%2e"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2e%2E%2f"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/%2e/1/x"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%2E%2E"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/+"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x+y"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%41%42%43"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%e2%98%83"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/a%00b"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/%5c%5c"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x?probe"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x#frag"]}
+{"fn": "parseExtensionFileUrl", "args": ["freelens-extension://extensions/a/1/x?x#y?z"]}
+{"fn": "contentTypeForFile", "args": [""]}
+{"fn": "contentTypeForFile", "args": [".js"]}
+{"fn": "contentTypeForFile", "args": ["a.js"]}
+{"fn": "contentTypeForFile", "args": ["a..js"]}
+{"fn": "contentTypeForFile", "args": ["a.js\n"]}
+{"fn": "contentTypeForFile", "args": ["a.JS\n"]}
+{"fn": "contentTypeForFile", "args": ["a.js\r"]}
+{"fn": "contentTypeForFile", "args": ["a.j s"]}
+{"fn": "contentTypeForFile", "args": ["a.JS"]}
+{"fn": "contentTypeForFile", "args": ["a.Jſ"]}
+{"fn": "contentTypeForFile", "args": ["a.js.tar"]}
+{"fn": "contentTypeForFile", "args": ["LICENSE"]}
+{"fn": "contentTypeForFile", "args": ["x."]}
+{"fn": "contentTypeForFile", "args": ["x.."]}
+{"fn": "contentTypeForFile", "args": ["dir.j/file"]}
+{"fn": "contentTypeForFile", "args": ["dir/..js"]}
+{"fn": "contentTypeForFile", "args": ["a.ġs"]}
+{"fn": "contentTypeForFile", "args": ["a.İ"]}
+{"fn": "contentTypeForFile", "args": ["a.ṡ"]}
+{"fn": "contentTypeForFile", "args": ["a.ſvg"]}
+{"fn": "contentTypeForFile", "args": ["a.ᏚVG"]}
+{"fn": "contentTypeForFile", "args": ["a.SVG"]}
+{"fn": "contentTypeForFile", "args": ["a.WOFF2"]}
+{"fn": "contentTypeForFile", "args": ["a.woff2"]}
+{"fn": "contentTypeForFile", "args": ["a.cjs"]}
+{"fn": "contentTypeForFile", "args": ["a.mjs"]}
+{"fn": "contentTypeForFile", "args": ["a.wasm"]}
+{"fn": "contentTypeForFile", "args": ["a.js "]}
+{"fn": "contentTypeForFile", "args": [" a.js"]}
+{"fn": "contentTypeForFile", "args": ["a.\tjs"]}
+{"fn": "contentTypeForFile", "args": ["a.j s"]}
+{"fn": "contentTypeForFile", "args": ["a.JS/.."]}
+{"fn": "contentTypeForFile", "args": ["a.JS\\b.css"]}
+{"fn": "contentTypeForFile", "args": ["a.js\u0000"]}
+{"fn": "contentTypeForFile", "args": ["a.js\u0001"]}
+{"fn": "contentTypeForFile", "args": ["a.js "]}
+{"fn": "contentTypeForFile", "args": ["a.js​"]}
+{"fn": "contentTypeForFile", "args": ["a.js/"]}
+{"fn": "contentTypeForFile", "args": ["a.js?"]}
+{"fn": "contentTypeForFile", "args": ["a.js#"]}
+{"fn": "contentTypeForFile", "args": ["renderer.avif"]}
+{"fn": "contentTypeForFile", "args": ["renderer.AVIF"]}
+{"fn": "contentTypeForFile", "args": ["renderer.cjs"]}
+{"fn": "contentTypeForFile", "args": ["renderer.CJS"]}
+{"fn": "contentTypeForFile", "args": ["renderer.css"]}
+{"fn": "contentTypeForFile", "args": ["renderer.CSS"]}
+{"fn": "contentTypeForFile", "args": ["renderer.eot"]}
+{"fn": "contentTypeForFile", "args": ["renderer.gif"]}
+{"fn": "contentTypeForFile", "args": ["renderer.htm"]}
+{"fn": "contentTypeForFile", "args": ["renderer.html"]}
+{"fn": "contentTypeForFile", "args": ["renderer.ico"]}
+{"fn": "contentTypeForFile", "args": ["renderer.jpeg"]}
+{"fn": "contentTypeForFile", "args": ["renderer.jpg"]}
+{"fn": "contentTypeForFile", "args": ["renderer.json"]}
+{"fn": "contentTypeForFile", "args": ["renderer.map"]}
+{"fn": "contentTypeForFile", "args": ["renderer.md"]}
+{"fn": "contentTypeForFile", "args": ["renderer.mjs"]}
+{"fn": "contentTypeForFile", "args": ["renderer.otf"]}
+{"fn": "contentTypeForFile", "args": ["renderer.png"]}
+{"fn": "contentTypeForFile", "args": ["renderer.svg"]}
+{"fn": "contentTypeForFile", "args": ["renderer.ttf"]}
+{"fn": "contentTypeForFile", "args": ["renderer.txt"]}
+{"fn": "contentTypeForFile", "args": ["renderer.wasm"]}
+{"fn": "contentTypeForFile", "args": ["renderer.webp"]}
+{"fn": "contentTypeForFile", "args": ["renderer.woff"]}
+{"fn": "contentTypeForFile", "args": ["renderer.woff2"]}
+{"fn": "contentTypeForFile", "args": ["renderer.JS"]}
+{"fn": "contentTypeForFile", "args": ["renderer.MJS"]}
+{"fn": "contentTypeForFile", "args": ["renderer.JSON"]}
+{"fn": "contentTypeForFile", "args": ["renderer.HTML"]}
+{"fn": "contentTypeForFile", "args": ["renderer.HTM"]}
+{"fn": "contentTypeForFile", "args": ["renderer.EOT"]}
+{"fn": "contentTypeForFile", "args": ["renderer.GIF"]}
+{"fn": "contentTypeForFile", "args": ["renderer.ICO"]}
+{"fn": "contentTypeForFile", "args": ["renderer.JPEG"]}
+{"fn": "contentTypeForFile", "args": ["renderer.JPG"]}
+{"fn": "contentTypeForFile", "args": ["renderer.MD"]}
+{"fn": "contentTypeForFile", "args": ["renderer.MAP"]}
+{"fn": "contentTypeForFile", "args": ["renderer.OTF"]}
+{"fn": "contentTypeForFile", "args": ["renderer.PNG"]}
+{"fn": "contentTypeForFile", "args": ["renderer.TTF"]}
+{"fn": "contentTypeForFile", "args": ["renderer.TXT"]}
+{"fn": "contentTypeForFile", "args": ["renderer.WEBP"]}
+{"fn": "contentTypeForFile", "args": ["renderer.WOFF"]}
+{"fn": "contentTypeForFile", "args": ["renderer.WOFF2"]}
+{"fn":"extensionFileUrl","args":[]}
+{"fn":"extensionFileUrl","args":[{"sanitizedName":{"$utf16":[55296]},"buildSegment":"b","fileSegments":[]}]}
+{"fn":"extensionFileUrl","args":[{"sanitizedName":"a","buildSegment":"b","fileSegments":[{"$utf16":[56320]}]}]}
+{"fn":"extensionFileUrl","args":[{"sanitizedName":"a","buildSegment":"b","fileSegments":{"$utf16":[55296]}}]}

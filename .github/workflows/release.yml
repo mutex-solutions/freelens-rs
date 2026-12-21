@@ -1,0 +1,325 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (vX.Y.Z)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}-${{ inputs.tag || '' }}
+  cancel-in-progress: false
+
+env:
+  MACOS_SIGN_IDENTITY: "Developer ID Application: Dinh Nguyen (X7PS9SMPS6)"
+
+jobs:
+  verify:
+    name: Verify release tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Verify tag is on main and matches app version
+        if: github.event_name == 'push'
+        run: |
+          git fetch --no-tags origin main:refs/remotes/origin/main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points to $GITHUB_SHA, which is not on main. Merge it first."
+            exit 1
+          fi
+          VERSION=$(python3 -c "import json; print(json.load(open('apps/desktop/src-tauri/tauri.conf.json'))['version'])")
+          if [ "v${VERSION}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match app version v${VERSION}."
+            exit 1
+          fi
+      - name: Verify manual dispatch runs from main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::Manual release dispatch must run from main."
+            exit 1
+          fi
+      - name: Verify CI passed on tagged commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          passed=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&event=push&status=success&per_page=50" \
+            --jq '.workflow_runs[] | select(.head_branch == "main" and .conclusion == "success") | .html_url' | head -n 1)
+          if [ -z "$passed" ]; then
+            echo "::error::No successful CI run for $GITHUB_SHA on main. Wait for CI before tagging."
+            exit 1
+          fi
+          echo "CI passed on main: $passed"
+
+  create-release:
+    name: Create GitHub release
+    needs: verify
+    runs-on: ubuntu-latest
+    outputs:
+      release_id: ${{ steps.release.outputs.id }}
+      tag: ${{ steps.tag.outputs.tag }}
+    steps:
+      - id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="${GITHUB_REF_NAME}"
+          fi
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+      - id: release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+          id=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq .databaseId 2>/dev/null || true)
+          if [ -z "$id" ]; then
+            id=$(gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+              --title "Freelens Rust ${TAG#v}" \
+              --notes "Freelens Rust ${TAG#v}. See the assets below for desktop installers, CLI archives, checksums, and the update manifest." \
+              --target "$GITHUB_SHA" --json databaseId --jq .databaseId)
+          fi
+          echo "id=${id}" >> "$GITHUB_OUTPUT"
+          echo "Release: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+
+  publish-tauri:
+    name: Desktop (${{ matrix.platform }})
+    needs: [create-release]
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+            args: "--target universal-apple-darwin --bundles app,dmg"
+          - platform: ubuntu-22.04
+            args: "--bundles appimage,deb"
+          - platform: windows-latest
+            args: "--bundles nsis"
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf xdg-utils libfuse2
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 12.30.1
+          run_install: false
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "apps/desktop/src-tauri -> target"
+      - name: Build frontend
+        working-directory: apps/desktop/ui
+        run: |
+          pnpm install --ignore-workspace --frozen-lockfile
+          pnpm build
+      - name: Prepare notarization key
+        if: matrix.platform == 'macos-latest'
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import base64, os
+          path = os.path.join(os.environ["RUNNER_TEMP"], "AuthKey.p8")
+          with open(path, "wb") as handle:
+              handle.write(base64.b64decode(os.environ["ASC_KEY_P8_BASE64"]))
+          os.chmod(path, 0o600)
+          PY
+      - name: Build and publish Tauri app
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_CERTIFICATE: ${{ secrets.MACOS_SIGN_P12 }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: ${{ env.MACOS_SIGN_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.ASC_ISSUER_ID }}
+          APPLE_API_KEY: ${{ secrets.ASC_KEY_ID }}
+          APPLE_API_KEY_PATH: ${{ runner.temp }}/AuthKey.p8
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        with:
+          projectPath: apps/desktop/src-tauri
+          tauriScript: pnpm dlx @tauri-apps/cli@2.13.1
+          args: ${{ matrix.args }}
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          tagName: ${{ needs.create-release.outputs.tag }}
+          releaseName: Freelens Rust ${{ needs.create-release.outputs.tag }}
+          releaseBody: Freelens Rust ${{ needs.create-release.outputs.tag }}
+          releaseDraft: false
+          prerelease: false
+          uploadUpdaterJson: true
+          updaterJsonPreferNsis: true
+      - name: Clean up notarization key
+        if: always() && matrix.platform == 'macos-latest'
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+
+  cli-linux:
+    name: CLI (Linux x64)
+    needs: [create-release]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build CLI
+        run: cargo build --release -p freelens-cli
+      - name: Package and upload CLI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ needs.create-release.outputs.tag }}"
+          NAME="freelens-${TAG}-linux-x86_64"
+          mkdir -p dist
+          cp target/release/freelens dist/freelens
+          strip dist/freelens
+          cp README.md LICENSE NOTICE dist/
+          tar -C dist -czf "${NAME}.tar.gz" freelens README.md LICENSE NOTICE
+          sha256sum "${NAME}.tar.gz" > "${NAME}.tar.gz.sha256"
+          gh release upload "$TAG" "${NAME}.tar.gz" "${NAME}.tar.gz.sha256" --repo "$GITHUB_REPOSITORY" --clobber
+
+  cli-windows:
+    name: CLI (Windows x64)
+    needs: [create-release]
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Build CLI
+        run: cargo build --release -p freelens-cli
+      - name: Package CLI
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "${{ needs.create-release.outputs.tag }}"
+          $name = "freelens-$tag-windows-x86_64"
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item target/release/freelens.exe dist/freelens.exe
+          Copy-Item README.md,LICENSE,NOTICE dist/
+          Compress-Archive -Path dist/* -DestinationPath "$name.zip" -Force
+          (Get-FileHash "$name.zip" -Algorithm SHA256).Hash.ToLower() + "  $name.zip" | Set-Content "$name.zip.sha256"
+          gh release upload $tag "$name.zip" "$name.zip.sha256" --repo $env:GITHUB_REPOSITORY --clobber
+
+  cli-macos:
+    name: CLI (macOS universal)
+    needs: [create-release]
+    runs-on: macos-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build universal CLI
+        run: |
+          cargo build --release -p freelens-cli --target x86_64-apple-darwin
+          cargo build --release -p freelens-cli --target aarch64-apple-darwin
+          mkdir -p dist
+          lipo -create \
+            target/x86_64-apple-darwin/release/freelens \
+            target/aarch64-apple-darwin/release/freelens \
+            -output dist/freelens
+          strip dist/freelens
+          lipo -info dist/freelens
+      - name: Prepare signing certificate and notarization key
+        env:
+          MACOS_SIGN_P12: ${{ secrets.MACOS_SIGN_P12 }}
+          MACOS_SIGN_PASSWORD: ${{ secrets.MACOS_SIGN_PASSWORD }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          set -euo pipefail
+          umask 077
+          KEYCHAIN="$RUNNER_TEMP/freelens-signing.keychain"
+          KEYCHAIN_PASSWORD=$(openssl rand -base64 24)
+          echo "KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
+          python3 - <<'PY'
+          import base64, os
+          temp = os.environ["RUNNER_TEMP"]
+          with open(os.path.join(temp, "cert.p12"), "wb") as f:
+              f.write(base64.b64decode(os.environ["MACOS_SIGN_P12"]))
+          with open(os.path.join(temp, "AuthKey.p8"), "wb") as f:
+              f.write(base64.b64decode(os.environ["ASC_KEY_P8_BASE64"]))
+          os.chmod(os.path.join(temp, "cert.p12"), 0o600)
+          os.chmod(os.path.join(temp, "AuthKey.p8"), 0o600)
+          PY
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$MACOS_SIGN_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          security list-keychains -d user -s "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          rm -f "$RUNNER_TEMP/cert.p12"
+          echo "KEYCHAIN_PASSWORD=$KEYCHAIN_PASSWORD" >> "$GITHUB_ENV"
+      - name: Sign and notarize CLI
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          codesign --force --keychain "$KEYCHAIN" --sign "$MACOS_SIGN_IDENTITY" \
+            --options runtime --timestamp dist/freelens
+          codesign --verify --strict --verbose=2 dist/freelens
+          ditto -c -k --keepParent dist/freelens "$RUNNER_TEMP/freelens-notarize.zip"
+          xcrun notarytool submit "$RUNNER_TEMP/freelens-notarize.zip" \
+            --key "$RUNNER_TEMP/AuthKey.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID" \
+            --wait --output-format json > "$RUNNER_TEMP/notary.json"
+          python3 - <<'PY'
+          import json, os, sys
+          data = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "notary.json")))
+          status = data.get("status")
+          print("notarization status:", status)
+          if status != "Accepted":
+              print(json.dumps(data)[:2000])
+              sys.exit(1)
+          PY
+      - name: Package CLI
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          TAG="${{ needs.create-release.outputs.tag }}"
+          NAME="freelens-${TAG}-darwin-universal"
+          cp README.md LICENSE NOTICE dist/
+          tar -C dist -czf "${NAME}.tar.gz" freelens README.md LICENSE NOTICE
+          shasum -a 256 "${NAME}.tar.gz" > "${NAME}.tar.gz.sha256"
+          gh release upload "$TAG" "${NAME}.tar.gz" "${NAME}.tar.gz.sha256" --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Clean up credentials
+        if: always()
+        run: |
+          rm -f "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/freelens-notarize.zip" "$RUNNER_TEMP/notary.json" "$RUNNER_TEMP/cert.p12"
+          if security list-keychains -d user | grep -q "$RUNNER_TEMP/freelens-signing.keychain"; then
+            security delete-keychain "$RUNNER_TEMP/freelens-signing.keychain" || true
+          fi

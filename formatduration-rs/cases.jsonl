@@ -1,0 +1,107 @@
+{"fn":"formatDuration","args":[0.5,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[3,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"NaN"}],"ok":"NaNy","post":true}
+{"fn":"formatDuration","args":[-1,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[9007199254740992,false],"ok":"285426y 11d 8h 59m","post":true}
+{"fn":"formatDuration","args":[1000000],"ok":"16m","post":true}
+{"fn":"formatDuration","args":[10,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-0"},true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[42,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[2147483648,false],"ok":"24d 20h 31m","post":true}
+{"fn":"formatDuration","args":[2147483648],"ok":"24d","post":true}
+{"fn":"formatDuration","args":[2,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-0"},false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0.5,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[3,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1000000,true],"ok":"16m","post":true}
+{"fn":"formatDuration","args":[1000,true],"ok":"1s","post":true}
+{"fn":"formatDuration","args":[2],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"NaN"},false],"ok":"","post":true}
+{"fn":"formatDuration","args":[9007199254740992,true],"ok":"285426y","post":true}
+{"fn":"formatDuration","args":[3,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[100,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-2.5],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"NaN"},true],"ok":"NaNy","post":true}
+{"fn":"formatDuration","args":[42],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[100,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-Infinity"}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[2147483648,true],"ok":"24d","post":true}
+{"fn":"formatDuration","args":[1000,{"$undefined":true}],"ok":"1s","post":true}
+{"fn":"formatDuration","args":[42,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1000000,false],"ok":"16m 40s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-Infinity"},false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1000,false],"ok":"1s","post":true}
+{"fn":"formatDuration","args":[-1],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[10,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[2,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"NaN"},{"$undefined":true}],"ok":"NaNy","post":true}
+{"fn":"formatDuration","args":[9007199254740992],"ok":"285426y","post":true}
+{"fn":"formatDuration","args":[0],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-2.5,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0.5],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[2147483648,{"$undefined":true}],"ok":"24d","post":true}
+{"fn":"formatDuration","args":[2,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[10],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[42,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-Infinity"},true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-2.5,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"Infinity"},true],"ok":"Infinityy","post":true}
+{"fn":"formatDuration","args":[9007199254740992,{"$undefined":true}],"ok":"285426y","post":true}
+{"fn":"formatDuration","args":[{"$num":"-Infinity"},{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"Infinity"}],"ok":"Infinityy","post":true}
+{"fn":"formatDuration","args":[1000],"ok":"1s","post":true}
+{"fn":"formatDuration","args":[100],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[10,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-1,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"Infinity"},{"$undefined":true}],"ok":"Infinityy","post":true}
+{"fn":"formatDuration","args":[0,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[3],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-0"}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[100,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"Infinity"},false],"ok":"Infinityy","post":true}
+{"fn":"formatDuration","args":[-2.5,false],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-1,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1000000,{"$undefined":true}],"ok":"16m","post":true}
+{"fn":"formatDuration","args":[0.5,{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[{"$num":"-0"},{"$undefined":true}],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[-7.5,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0.1,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[0.30000000000000004,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1e+21,true],"ok":"31688738506y","post":true}
+{"fn":"formatDuration","args":[1e-7,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[5e-324,true],"ok":"0s","post":true}
+{"fn":"formatDuration","args":[1.7976931348623157e+308,true],"ok":"5.696662766614202e+297y","post":true}
+{"fn":"formatDuration","args":[22520000,false],"ok":"6h 15m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":1}}
+{"fn":"formatDuration","args":[101700000,false],"ok":"28h 15m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":2}}
+{"fn":"formatDuration","args":[29700000,false],"ok":"8h 15m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":3}}
+{"fn":"formatDuration","args":[518520000,false],"ok":"6d 2m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":4}}
+{"fn":"formatDuration","args":[34575300000,false],"ok":"400d 4h 15m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":5}}
+{"fn":"formatDuration","args":[63590400000,false],"ok":"2y 5d","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":6}}
+{"fn":"formatDuration","args":[284428800000,false],"ok":"9y 4d","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":7}}
+{"fn":"formatDuration","args":[-1000,true],"ok":"0s","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":8}}
+{"fn":"formatDuration","args":[-1000,false],"ok":"0s","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":9}}
+{"fn":"formatDuration","args":[120000,false],"ok":"2m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":10}}
+{"fn":"formatDuration","args":[179999,false],"ok":"2m 59s","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":11}}
+{"fn":"formatDuration","args":[600000,false],"ok":"10m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":12}}
+{"fn":"formatDuration","args":[2879999,false],"ok":"47m 59s","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":13}}
+{"fn":"formatDuration","args":[2880000,true],"ok":"48m","post":true,"from":{"source":"inputs","file":"rust/formatduration-rs/inputs.jsonl","line":14}}
+{"fn":"formatDuration","args":[1],"ok":"0s","post":true,"from":{"source":"tests","test":"human format durations > small duration should output something","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":18}}
+{"fn":"formatDuration","args":[3],"ok":"0s","post":true,"from":{"source":"tests","test":"human format durations > small duration should output something","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":19}}
+{"fn":"formatDuration","args":[8000],"ok":"8s","post":true,"from":{"source":"tests","test":"human format durations > returns seconds for duration under 1 min","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":23}}
+{"fn":"formatDuration","args":[0],"ok":"0s","post":true,"from":{"source":"tests","test":"human format durations > zero duration should output something","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":29}}
+{"fn":"formatDuration","args":[5700000],"ok":"95m","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > duration under 3 hours return minutes","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":34}}
+{"fn":"formatDuration","args":[22520000],"ok":"6h15m","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > duration under 8 hours return hours and minutes","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":40}}
+{"fn":"formatDuration","args":[101700000],"ok":"28h","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > duration under 48 hours return hours","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":46}}
+{"fn":"formatDuration","args":[34575300000],"ok":"400d","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > duration under 2 years return days","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":52}}
+{"fn":"formatDuration","args":[63590400000],"ok":"2y5d","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations less than 8 years returns years and days","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":60}}
+{"fn":"formatDuration","args":[284428800000],"ok":"9y","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations more than 8 years returns years","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":71}}
+{"fn":"formatDuration","args":[317520000000],"ok":"10y","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations more than 8 years returns years","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":77}}
+{"fn":"formatDuration","args":[480000],"ok":"8m","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations shouldn't include zero magnitude parts","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":82}}
+{"fn":"formatDuration","args":[29700000],"ok":"8h","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations shouldn't include zero magnitude parts","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":86}}
+{"fn":"formatDuration","args":[518520000],"ok":"6d","post":true,"from":{"source":"tests","test":"human format durations > when compact is true > durations shouldn't include zero magnitude parts","file":"packages/utility-features/utilities/src/formatDuration.test.ts","line":90}}

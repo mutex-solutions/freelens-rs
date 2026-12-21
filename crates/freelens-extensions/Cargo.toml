@@ -1,0 +1,33 @@
+[package]
+name = "freelens-extensions"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono.workspace = true
+ed25519-dalek.workspace = true
+flate2 = "1"
+freelens-core = { path = "../freelens-core" }
+hex.workspace = true
+schemars.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_yaml_ng.workspace = true
+sha2.workspace = true
+tar.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+uuid.workspace = true
+wasmi = { version = "0.46", default-features = false, features = ["std"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tempfile.workspace = true
+wat = "1"

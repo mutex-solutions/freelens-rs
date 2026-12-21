@@ -1,0 +1,14 @@
+{"fn":"formatDuration","args":[22520000,false]}
+{"fn":"formatDuration","args":[101700000,false]}
+{"fn":"formatDuration","args":[29700000,false]}
+{"fn":"formatDuration","args":[518520000,false]}
+{"fn":"formatDuration","args":[34575300000,false]}
+{"fn":"formatDuration","args":[63590400000,false]}
+{"fn":"formatDuration","args":[284428800000,false]}
+{"fn":"formatDuration","args":[-1000,true]}
+{"fn":"formatDuration","args":[-1000,false]}
+{"fn":"formatDuration","args":[120000,false]}
+{"fn":"formatDuration","args":[179999,false]}
+{"fn":"formatDuration","args":[600000,false]}
+{"fn":"formatDuration","args":[2879999,false]}
+{"fn":"formatDuration","args":[2880000,true]}

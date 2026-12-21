@@ -1,0 +1,145 @@
+/**
+ * Copyright (c) Freelens Authors. All rights reserved.
+ * Licensed under MIT License. See LICENSE in root directory for more information.
+ */
+import { useEffect } from "react";
+import type { ReactNode } from "react";
+import { observer } from "mobx-react";
+import { store } from "./store";
+import { TopBar, TabStrip, StatusBar } from "./components/TopBar";
+import { desk } from "./workspace";
+import { Dock } from "./components/Dock";
+import { Terminal, Forwards } from "./components/Sessions";
+import { Assistant, Catalog, Templates } from "./components/Library";
+import { PreferencesView } from "./components/Preferences";
+import { Sidebar } from "./components/Sidebar";
+import { OverviewView } from "./components/OverviewView";
+import { ResourceView, SplitView } from "./components/ResourceView";
+import { EventsView } from "./components/EventsView";
+import { HelmView } from "./components/HelmView";
+import { ApprovalsView } from "./components/ApprovalsView";
+import { AuditView } from "./components/AuditView";
+import { AllKindsView } from "./components/AllKindsView";
+import { GitOpsView } from "./components/GitOpsView";
+import { GatewayView } from "./components/GatewayView";
+import { SecurityView } from "./components/SecurityView";
+import { CostView } from "./components/CostView";
+import { ExtensionsView } from "./components/ExtensionsView";
+import { PluginsView } from "./components/PluginsView";
+import { DetailPanel } from "./components/DetailPanel";
+import { ApprovalModal } from "./components/ApprovalModal";
+import { ActionDialog } from "./components/ActionDialog";
+import { Toast } from "./components/Toast";
+
+export const App = observer(function App() {
+  useEffect(() => {
+    void store.init();
+  }, []);
+
+  const hasDetail = Boolean(
+    store.detailLoading ||
+    store.detailError ||
+    store.detail ||
+    store.selectedSummary ||
+    store.selectedRelease ||
+    store.selectedPlan ||
+    store.selectedAudit,
+  );
+
+  let viewNode: ReactNode;
+  switch (store.view) {
+    case "catalog":
+      viewNode = <Catalog />;
+      break;
+    case "preferences":
+      viewNode = <PreferencesView />;
+      break;
+    case "templates":
+      viewNode = <Templates />;
+      break;
+    case "assistant":
+      viewNode = <Assistant />;
+      break;
+    case "terminal":
+      viewNode = (
+        <div className="page">
+          <Terminal />
+        </div>
+      );
+      break;
+    case "forwards":
+      viewNode = (
+        <div className="page">
+          <Forwards />
+        </div>
+      );
+      break;
+    case "overview":
+      viewNode = <OverviewView />;
+      break;
+    case "events":
+      viewNode = <EventsView />;
+      break;
+    case "helm":
+      viewNode = <HelmView />;
+      break;
+    case "approvals":
+      viewNode = <ApprovalsView />;
+      break;
+    case "audit":
+      viewNode = <AuditView />;
+      break;
+    case "allkinds":
+      viewNode = <AllKindsView />;
+      break;
+    case "gitops":
+      viewNode = <GitOpsView />;
+      break;
+    case "gateway":
+      viewNode = <GatewayView />;
+      break;
+    case "security":
+      viewNode = <SecurityView />;
+      break;
+    case "cost":
+      viewNode = <CostView />;
+      break;
+    case "extensions":
+      viewNode = <ExtensionsView />;
+      break;
+    case "plugins":
+      viewNode = <PluginsView />;
+      break;
+    default:
+      viewNode = <ResourceView />;
+  }
+
+  return (
+    <div
+      className="app-shell"
+      style={desk.tokens}
+      data-mode={desk.light ? "light" : "dark"}
+      data-theme={desk.prefs.theme}
+    >
+      <TopBar />
+      <div className="app-body" inert={!!(store.actionDialog || store.approvalPlan || desk.palette)}>
+        <Sidebar />
+        <div className="workbench">
+          <TabStrip />
+          <main className="main-area" key={store.selectedContext}>
+            <div className="content-pane" key={store.view}>
+              {viewNode}
+            </div>
+            {desk.split && <SplitView />}
+            {hasDetail ? <DetailPanel /> : null}
+          </main>
+          <Dock />
+        </div>
+      </div>
+      <StatusBar />
+      <ApprovalModal />
+      <ActionDialog />
+      <Toast />
+    </div>
+  );
+});

@@ -1,0 +1,359 @@
+{"fn":"lowerAndPluralize","args":["HELLO"],"ok":"hellos","post":true}
+{"fn":"lowerAndPluralize","args":["./x/**/*.json"],"ok":"./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":["abc"],"ok":"abcs","post":true}
+{"fn":"lowerAndPluralize","args":["ab"],"ok":"abs","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparated"],"ok":"tab\tseparateds","post":true}
+{"fn":"lowerAndPluralize","args":["trailing."],"ok":"trailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.c"],"ok":"a.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["key_name-1a😀b😀c"],"ok":"key_name-1a😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["hello"],"ok":"hellos","post":true}
+{"fn":"lowerAndPluralize","args":["straße"],"ok":"straßes","post":true}
+{"fn":"lowerAndPluralize","args":["{name} has {count} itemsa😀b😀c"],"ok":"{name} has {count} itemsa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["ns:key.path"],"ok":"ns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":[""],"ok":"s","post":true}
+{"fn":"lowerAndPluralize","args":["emoji 👍🏽 mix{name} has {count} items"],"ok":"emoji 👍🏽 mix{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΊΣΥΦΟΣ"],"ok":"σίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["a..b😀"],"ok":"a..b😀s","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tskey_name-1"],"ok":"src/a/b.tskey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tsa😀b😀c"],"ok":"src/a/b.tsa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["﻿bom"],"ok":"﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["Hello Worldtrailing."],"ok":"hello worldtrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["{name} has {count} items"],"ok":"{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":[":"],"ok":":s","post":true}
+{"fn":"lowerAndPluralize","args":["a..b"],"ok":"a..bs","post":true}
+{"fn":"lowerAndPluralize","args":[".leading"],"ok":".leadings","post":true}
+{"fn":"lowerAndPluralize","args":[".leadingΣΊΣΥΦΟΣ"],"ok":".leadingσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["a"],"ok":"as","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストa..b"],"ok":"日本語のテキストa..bs","post":true}
+{"fn":"lowerAndPluralize","args":["ans:key.path"],"ok":"ans:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["Hello World"],"ok":"hello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["  padded  "],"ok":"  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":["emoji 👍🏽 mix"],"ok":"emoji 👍🏽 mixes","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.ts"],"ok":"src/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödé"],"ok":"ünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:c"],"ok":"a:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.c{name} has {count} items"],"ok":"a.b.c{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2"],"ok":"line1\nline2s","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tstrailing."],"ok":"src/a/b.tstrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparateda..b"],"ok":"tab\tseparateda..bs","post":true}
+{"fn":"lowerAndPluralize","args":["{name} has {count} itemsΣΊΣΥΦΟΣ"],"ok":"{name} has {count} itemsσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["emoji 👍🏽 mix:"],"ok":"emoji 👍🏽 mix:s","post":true}
+{"fn":"lowerAndPluralize","args":["é"],"ok":"és","post":true}
+{"fn":"lowerAndPluralize","args":["İstanbul"],"ok":"i̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["straßea..b"],"ok":"straßea..bs","post":true}
+{"fn":"lowerAndPluralize","args":["key_name-1"],"ok":"key_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["./x/**/*.jsonhello"],"ok":"./x/**/*.jsonhellos","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.cabc"],"ok":"a.b.cabcs","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストa.b.c"],"ok":"日本語のテキストa.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀c"],"ok":"a😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["abcns:key.path"],"ok":"abcns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2abc"],"ok":"line1\nline2abcs","post":true}
+{"fn":"lowerAndPluralize","args":["hello world"],"ok":"hello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.é"],"ok":"trailing.és","post":true}
+{"fn":"lowerAndPluralize","args":["abemoji 👍🏽 mix"],"ok":"abemoji 👍🏽 mixes","post":true}
+{"fn":"lowerAndPluralize","args":["hello worldsrc/a/b.ts"],"ok":"hello worldsrc/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tsΣΊΣΥΦΟΣ"],"ok":"src/a/b.tsσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["😀"],"ok":"😀s","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΊΣΥΦΟΣtrailing."],"ok":"σίσυφοσtrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["HELLO./x/**/*.json"],"ok":"hello./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":["aa😀b😀c"],"ok":"aa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödéemoji 👍🏽 mix"],"ok":"ünïcödéemoji 👍🏽 mixes","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2日本語のテキスト"],"ok":"line1\nline2日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.key_name-1"],"ok":"trailing.key_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキスト"],"ok":"日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀"],"ok":"a😀s","post":true}
+{"fn":"lowerAndPluralize","args":["helloline1\nline2"],"ok":"helloline1\nline2s","post":true}
+{"fn":"lowerAndPluralize","args":["straße  padded  "],"ok":"straße  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":["key_name-1abc"],"ok":"key_name-1abcs","post":true}
+{"fn":"lowerAndPluralize","args":["emoji 👍🏽 mix﻿bom"],"ok":"emoji 👍🏽 mix﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.HELLO"],"ok":"trailing.hellos","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.ca:b:c"],"ok":"a.b.ca:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparated  padded  "],"ok":"tab\tseparated  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparatedab"],"ok":"tab\tseparatedabs","post":true}
+{"fn":"lowerAndPluralize","args":["HELLO{name} has {count} items"],"ok":"hello{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["abcabc"],"ok":"abcabcs","post":true}
+{"fn":"lowerAndPluralize","args":["İstanbul  padded  "],"ok":"i̇stanbul  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.c😀"],"ok":"a.b.c😀s","post":true}
+{"fn":"lowerAndPluralize","args":["key_name-1İstanbul"],"ok":"key_name-1i̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["﻿boma"],"ok":"﻿bomas","post":true}
+{"fn":"lowerAndPluralize","args":["hello worldé"],"ok":"hello worldés","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀ckey_name-1"],"ok":"a😀b😀ckey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["Hello World  padded  "],"ok":"hello world  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":[".leading:"],"ok":".leading:s","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.c日本語のテキスト"],"ok":"a.b.c日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["HELLOHello World"],"ok":"hellohello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.ctab\tseparated"],"ok":"a.b.ctab\tseparateds","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödéns:key.path"],"ok":"ünïcödéns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparated./x/**/*.json"],"ok":"tab\tseparated./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.İstanbul"],"ok":"trailing.i̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀ca😀b😀c"],"ok":"a😀b😀ca😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀ca.b.c"],"ok":"a😀b😀ca.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["straßesrc/a/b.ts"],"ok":"straßesrc/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["éa😀b😀c"],"ok":"éa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["abünïcödé"],"ok":"abünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["{name} has {count} itemstrailing."],"ok":"{name} has {count} itemstrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["ab😀"],"ok":"ab😀s","post":true}
+{"fn":"lowerAndPluralize","args":["hello worldHELLO"],"ok":"hello worldhellos","post":true}
+{"fn":"lowerAndPluralize","args":["abHello World"],"ok":"abhello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["éhello world"],"ok":"éhello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストabc"],"ok":"日本語のテキストabcs","post":true}
+{"fn":"lowerAndPluralize","args":["hello world.leading"],"ok":"hello world.leadings","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödétrailing."],"ok":"ünïcödétrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["straßeünïcödé"],"ok":"straßeünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["hello worldΣΊΣΥΦΟΣ"],"ok":"hello worldσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["  padded  a..b"],"ok":"  padded  a..bs","post":true}
+{"fn":"lowerAndPluralize","args":["abcHello World"],"ok":"abchello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2ns:key.path"],"ok":"line1\nline2ns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.{name} has {count} items"],"ok":"trailing.{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["İstanbul{name} has {count} items"],"ok":"i̇stanbul{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.chello world"],"ok":"a.b.chello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["hello world﻿bom"],"ok":"hello world﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["😀a.b.c"],"ok":"😀a.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["a..bİstanbul"],"ok":"a..bi̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["  padded  a:b:c"],"ok":"  padded  a:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["a..bΣΊΣΥΦΟΣ"],"ok":"a..bσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":[":ns:key.path"],"ok":":ns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["ns:key.pathns:key.path"],"ok":"ns:key.pathns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀cΣΊΣΥΦΟΣ"],"ok":"a😀b😀cσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["a..bhello world"],"ok":"a..bhello worlds","post":true}
+{"fn":"lowerAndPluralize","args":["ababc"],"ok":"ababcs","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:c.leading"],"ok":"a:b:c.leadings","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparateda"],"ok":"tab\tseparatedas","post":true}
+{"fn":"lowerAndPluralize","args":["straßekey_name-1"],"ok":"straßekey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.ts日本語のテキスト"],"ok":"src/a/b.ts日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["﻿bom﻿bom"],"ok":"﻿bom﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2a..b"],"ok":"line1\nline2a..bs","post":true}
+{"fn":"lowerAndPluralize","args":["straßeline1\nline2"],"ok":"straßeline1\nline2s","post":true}
+{"fn":"lowerAndPluralize","args":["a..ba.b.c"],"ok":"a..ba.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀c{name} has {count} items"],"ok":"a😀b😀c{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["﻿bomkey_name-1"],"ok":"﻿bomkey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["asrc/a/b.ts"],"ok":"asrc/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["emoji 👍🏽 mixΣΊΣΥΦΟΣ"],"ok":"emoji 👍🏽 mixσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödé日本語のテキスト"],"ok":"ünïcödé日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:cemoji 👍🏽 mix"],"ok":"a:b:cemoji 👍🏽 mixes","post":true}
+{"fn":"lowerAndPluralize","args":["a..b﻿bom"],"ok":"a..b﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["aΣΊΣΥΦΟΣ"],"ok":"aσίσυφοςs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀cHello World"],"ok":"a😀b😀chello worlds","post":true}
+{"fn":"lowerAndPluralize","args":[".leadingtrailing."],"ok":".leadingtrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2İstanbul"],"ok":"line1\nline2i̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparateda:b:c"],"ok":"tab\tseparateda:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tsab"],"ok":"src/a/b.tsabs","post":true}
+{"fn":"lowerAndPluralize","args":["HELLOtab\tseparated"],"ok":"hellotab\tseparateds","post":true}
+{"fn":"lowerAndPluralize","args":["Hello Worlda"],"ok":"hello worldas","post":true}
+{"fn":"lowerAndPluralize","args":["ab./x/**/*.json"],"ok":"ab./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:c日本語のテキスト"],"ok":"a:b:c日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["İstanbul:"],"ok":"i̇stanbul:s","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2ünïcödé"],"ok":"line1\nline2ünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["abc😀"],"ok":"abc😀s","post":true}
+{"fn":"lowerAndPluralize","args":["a日本語のテキスト"],"ok":"a日本語のテキストs","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストa😀b😀c"],"ok":"日本語のテキストa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["hellotab\tseparated"],"ok":"hellotab\tseparateds","post":true}
+{"fn":"lowerAndPluralize","args":["a..babc"],"ok":"a..babcs","post":true}
+{"fn":"lowerAndPluralize","args":["éa:b:c"],"ok":"éa:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["helloİstanbul"],"ok":"helloi̇stanbuls","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΊΣΥΦΟΣ:"],"ok":"σίσυφος:s","post":true}
+{"fn":"lowerAndPluralize","args":["  padded  ./x/**/*.json"],"ok":"  padded  ./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":["abckey_name-1"],"ok":"abckey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["astraße"],"ok":"astraßes","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2é"],"ok":"line1\nline2és","post":true}
+{"fn":"lowerAndPluralize","args":["abcünïcödé"],"ok":"abcünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tsstraße"],"ok":"src/a/b.tsstraßes","post":true}
+{"fn":"lowerAndPluralize","args":["HELLO.leading"],"ok":"hello.leadings","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:ckey_name-1"],"ok":"a:b:ckey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["key_name-1ünïcödé"],"ok":"key_name-1ünïcödés","post":true}
+{"fn":"lowerAndPluralize","args":["ünïcödéé"],"ok":"ünïcödéés","post":true}
+{"fn":"lowerAndPluralize","args":["aba:b:c"],"ok":"aba:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["a.b.cHELLO"],"ok":"a.b.chellos","post":true}
+{"fn":"lowerAndPluralize","args":["src/a/b.tsa:b:c"],"ok":"src/a/b.tsa:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["hello.leading"],"ok":"hello.leadings","post":true}
+{"fn":"lowerAndPluralize","args":["a:b:cHELLO"],"ok":"a:b:chellos","post":true}
+{"fn":"lowerAndPluralize","args":[".leadinga"],"ok":".leadingas","post":true}
+{"fn":"lowerAndPluralize","args":["ns:key.path./x/**/*.json"],"ok":"ns:key.path./x/**/*.jsons","post":true}
+{"fn":"lowerAndPluralize","args":[":straße"],"ok":":straßes","post":true}
+{"fn":"lowerAndPluralize","args":["a..bhello"],"ok":"a..bhellos","post":true}
+{"fn":"lowerAndPluralize","args":["hello﻿bom"],"ok":"hello﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["a..ba:b:c"],"ok":"a..ba:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΊΣΥΦΟΣkey_name-1"],"ok":"σίσυφοσkey_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["a..bns:key.path"],"ok":"a..bns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀cstraße"],"ok":"a😀b😀cstraßes","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.ns:key.path"],"ok":"trailing.ns:key.paths","post":true}
+{"fn":"lowerAndPluralize","args":["./x/**/*.json﻿bom"],"ok":"./x/**/*.json﻿boms","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストline1\nline2"],"ok":"日本語のテキストline1\nline2s","post":true}
+{"fn":"lowerAndPluralize","args":[":line1\nline2"],"ok":":line1\nline2s","post":true}
+{"fn":"lowerAndPluralize","args":["ésrc/a/b.ts"],"ok":"ésrc/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΊΣΥΦΟΣ😀"],"ok":"σίσυφος😀s","post":true}
+{"fn":"lowerAndPluralize","args":["Hello Worldé"],"ok":"hello worldés","post":true}
+{"fn":"lowerAndPluralize","args":["trailing.  padded  "],"ok":"trailing.  padded  s","post":true}
+{"fn":"lowerAndPluralize","args":["😀é"],"ok":"😀és","post":true}
+{"fn":"lowerAndPluralize","args":["hellostraße"],"ok":"hellostraßes","post":true}
+{"fn":"lowerAndPluralize","args":["helloHello World"],"ok":"hellohello worlds","post":true}
+{"fn":"lowerAndPluralize","args":[":a"],"ok":":as","post":true}
+{"fn":"lowerAndPluralize","args":["Hello Worlda.b.c"],"ok":"hello worlda.b.cs","post":true}
+{"fn":"lowerAndPluralize","args":["HELLOa😀b😀c"],"ok":"helloa😀b😀cs","post":true}
+{"fn":"lowerAndPluralize","args":["line1\nline2key_name-1"],"ok":"line1\nline2key_name-1s","post":true}
+{"fn":"lowerAndPluralize","args":["aab"],"ok":"aabs","post":true}
+{"fn":"lowerAndPluralize","args":["abcstraße"],"ok":"abcstraßes","post":true}
+{"fn":"lowerAndPluralize","args":["tab\tseparatedsrc/a/b.ts"],"ok":"tab\tseparatedsrc/a/b.tses","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b😀ctrailing."],"ok":"a😀b😀ctrailing.s","post":true}
+{"fn":"lowerAndPluralize","args":["😀{name} has {count} items"],"ok":"😀{name} has {count} itemses","post":true}
+{"fn":"lowerAndPluralize","args":["日本語のテキストa:b:c"],"ok":"日本語のテキストa:b:cs","post":true}
+{"fn":"lowerAndPluralize","args":["::"],"ok":"::s","post":true}
+{"fn":"lowerAndPluralize","args":["héllo wörld"],"ok":"héllo wörlds","post":true}
+{"fn":"lowerAndPluralize","args":["👍🏽 thumbs"],"ok":"👍🏽 thumbses","post":true}
+{"fn":"lowerAndPluralize","args":["日本語"],"ok":"日本語s","post":true}
+{"fn":"lowerAndPluralize","args":["ılık ırmak"],"ok":"ılık ırmaks","post":true}
+{"fn":"lowerAndPluralize","args":["👨‍👩‍👧 family"],"ok":"👨‍👩‍👧 families","post":true}
+{"fn":"lowerAndPluralize","args":["a b"],"ok":"a bs","post":true}
+{"fn":"lowerAndPluralize","args":["a😀b"],"ok":"a😀bs","post":true}
+{"fn":"lowerAndPluralize","args":["a²b x½ y①"],"ok":"a²b x½ y①s","post":true}
+{"fn":"lowerAndPluralize","args":["aⅠb Ⅻ"],"ok":"aⅰb ⅻs","post":true}
+{"fn":"lowerAndPluralize","args":["a𐐀b 𝐀bc"],"ok":"a𐐨b 𝐀bcs","post":true}
+{"fn":"lowerAndPluralize","args":["कि ٣٤"],"ok":"कि ٣٤s","post":true}
+{"fn":"lowerAndPluralize","args":["Iı İi"],"ok":"iı i̇is","post":true}
+{"fn":"lowerAndPluralize","args":["K K k"],"ok":"k k ks","post":true}
+{"fn":"lowerAndPluralize","args":["ſ s S"],"ok":"ſ s ses","post":true}
+{"fn":"lowerAndPluralize","args":["x‍y 👨‍👩‍👧"],"ok":"x‍y 👨‍👩‍👧s","post":true}
+{"fn":"lowerAndPluralize","args":["a b c　d"],"ok":"a b c　ds","post":true}
+{"fn":"lowerAndPluralize","args":["١٢٣ ٤٥"],"ok":"١٢٣ ٤٥s","post":true}
+{"fn":"lowerAndPluralize","args":["𝟘𝟙 ²³"],"ok":"𝟘𝟙 ²³s","post":true}
+{"fn":"lowerAndPluralize","args":["snake_case foo-bar o'neil"],"ok":"snake_case foo-bar o'neils","post":true}
+{"fn":"lowerAndPluralize","args":["ǅungla Ǆ"],"ok":"ǆungla ǆs","post":true}
+{"fn":"lowerAndPluralize","args":["one\r\ntwo threefour"],"ok":"one\r\ntwo threefours","post":true}
+{"fn":"lowerAndPluralize","args":["café café"],"ok":"café cafés","post":true}
+{"fn":"lowerAndPluralize","args":["ΣΑΣ σας ς"],"ok":"σας σας ςs","post":true}
+{"fn":"lowerAndPluralize","args":[""],"ok":"s","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":1}}
+{"fn":"lowerAndPluralize","args":["y"],"ok":"ies","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":2}}
+{"fn":"lowerAndPluralize","args":["Y"],"ok":"ies","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":3}}
+{"fn":"lowerAndPluralize","args":["s"],"ok":"ses","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":4}}
+{"fn":"lowerAndPluralize","args":["S"],"ok":"ses","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":5}}
+{"fn":"lowerAndPluralize","args":["x"],"ok":"xes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":6}}
+{"fn":"lowerAndPluralize","args":["X"],"ok":"xes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":7}}
+{"fn":"lowerAndPluralize","args":["z"],"ok":"zes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":8}}
+{"fn":"lowerAndPluralize","args":["Z"],"ok":"zes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":9}}
+{"fn":"lowerAndPluralize","args":["ch"],"ok":"ches","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":10}}
+{"fn":"lowerAndPluralize","args":["CH"],"ok":"ches","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":11}}
+{"fn":"lowerAndPluralize","args":["Ch"],"ok":"ches","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":12}}
+{"fn":"lowerAndPluralize","args":["sh"],"ok":"shes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":13}}
+{"fn":"lowerAndPluralize","args":["SH"],"ok":"shes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":14}}
+{"fn":"lowerAndPluralize","args":["Sh"],"ok":"shes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":15}}
+{"fn":"lowerAndPluralize","args":["Key"],"ok":"keies","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":16}}
+{"fn":"lowerAndPluralize","args":["City"],"ok":"cities","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":17}}
+{"fn":"lowerAndPluralize","args":["Day"],"ok":"daies","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":18}}
+{"fn":"lowerAndPluralize","args":["Box"],"ok":"boxes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":19}}
+{"fn":"lowerAndPluralize","args":["Buzz"],"ok":"buzzes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":20}}
+{"fn":"lowerAndPluralize","args":["Bus"],"ok":"buses","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":21}}
+{"fn":"lowerAndPluralize","args":["Class"],"ok":"classes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":22}}
+{"fn":"lowerAndPluralize","args":["Branch"],"ok":"branches","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":23}}
+{"fn":"lowerAndPluralize","args":["Mesh"],"ok":"meshes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":24}}
+{"fn":"lowerAndPluralize","args":["Batch"],"ok":"batches","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":25}}
+{"fn":"lowerAndPluralize","args":["Push"],"ok":"pushes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":26}}
+{"fn":"lowerAndPluralize","args":["Test"],"ok":"tests","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":27}}
+{"fn":"lowerAndPluralize","args":["APIService"],"ok":"apiservices","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":28}}
+{"fn":"lowerAndPluralize","args":["SS"],"ok":"sses","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":29}}
+{"fn":"lowerAndPluralize","args":["MY"],"ok":"mies","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":30}}
+{"fn":"lowerAndPluralize","args":["XYZ"],"ok":"xyzes","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":31}}
+{"fn":"lowerAndPluralize","args":["İ"],"ok":"i̇s","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":32}}
+{"fn":"lowerAndPluralize","args":["İstanbul"],"ok":"i̇stanbuls","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":33}}
+{"fn":"lowerAndPluralize","args":["I"],"ok":"is","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":34}}
+{"fn":"lowerAndPluralize","args":["Σ"],"ok":"σs","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":35}}
+{"fn":"lowerAndPluralize","args":["ΑΣ"],"ok":"αςs","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":36}}
+{"fn":"lowerAndPluralize","args":["ẞ"],"ok":"ßs","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":37}}
+{"fn":"lowerAndPluralize","args":["K"],"ok":"ks","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":38}}
+{"fn":"lowerAndPluralize","args":["Pod🚀"],"ok":"pod🚀s","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":39}}
+{"fn":"lowerAndPluralize","args":["café"],"ok":"cafés","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":40}}
+{"fn":"lowerAndPluralize","args":["Pod "],"ok":"pod s","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":41}}
+{"fn":"lowerAndPluralize","args":["s "],"ok":"s s","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":42}}
+{"fn":"lowerAndPluralize","args":["İs"],"ok":"i̇ses","post":true,"from":{"source":"inputs","file":"rust/lower-and-pluralize-rs/inputs.jsonl","line":43}}
+{"fn":"lowerAndPluralize","args":["APIService"],"ok":"apiservices","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert APIService to apiservices","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Binding"],"ok":"bindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Binding to bindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Bucket"],"ok":"buckets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Bucket to buckets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CertificateRequest"],"ok":"certificaterequests","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CertificateRequest to certificaterequests","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Certificate"],"ok":"certificates","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Certificate to certificates","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CertificateSigningRequest"],"ok":"certificatesigningrequests","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CertificateSigningRequest to certificatesigningrequests","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Challenge"],"ok":"challenges","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Challenge to challenges","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ClusterIssuer"],"ok":"clusterissuers","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ClusterIssuer to clusterissuers","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ClusterRoleBinding"],"ok":"clusterrolebindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ClusterRoleBinding to clusterrolebindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ClusterRole"],"ok":"clusterroles","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ClusterRole to clusterroles","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CniNode"],"ok":"cninodes","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CniNode to cninodes","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ComponentStatus"],"ok":"componentstatuses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ComponentStatus to componentstatuses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ConfigMap"],"ok":"configmaps","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ConfigMap to configmaps","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ControllerRevision"],"ok":"controllerrevisions","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ControllerRevision to controllerrevisions","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CronJob"],"ok":"cronjobs","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CronJob to cronjobs","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CSIDriver"],"ok":"csidrivers","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CSIDriver to csidrivers","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CSINode"],"ok":"csinodes","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CSINode to csinodes","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CSIStorageCapacity"],"ok":"csistoragecapacities","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CSIStorageCapacity to csistoragecapacities","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["CustomResourceDefinition"],"ok":"customresourcedefinitions","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert CustomResourceDefinition to customresourcedefinitions","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["DaemonSet"],"ok":"daemonsets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert DaemonSet to daemonsets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Deployment"],"ok":"deployments","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Deployment to deployments","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["DeviceClass"],"ok":"deviceclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert DeviceClass to deviceclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["DNSEndpoint"],"ok":"dnsendpoints","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert DNSEndpoint to dnsendpoints","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Endpoint"],"ok":"endpoints","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Endpoint to endpoints","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["EndpointSlice"],"ok":"endpointslices","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert EndpointSlice to endpointslices","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Event"],"ok":"events","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Event to events","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["FlowSchema"],"ok":"flowschemas","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert FlowSchema to flowschemas","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["FluxInstance"],"ok":"fluxinstances","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert FluxInstance to fluxinstances","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["FluxReport"],"ok":"fluxreports","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert FluxReport to fluxreports","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["GitRepository"],"ok":"gitrepositories","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert GitRepository to gitrepositories","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["HelmChart"],"ok":"helmcharts","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert HelmChart to helmcharts","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["HelmRelease"],"ok":"helmreleases","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert HelmRelease to helmreleases","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["HelmRepository"],"ok":"helmrepositories","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert HelmRepository to helmrepositories","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["HorizontalPodAutoscaler"],"ok":"horizontalpodautoscalers","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert HorizontalPodAutoscaler to horizontalpodautoscalers","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["IngressClass"],"ok":"ingressclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert IngressClass to ingressclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["IngressClassParam"],"ok":"ingressclassparams","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert IngressClassParam to ingressclassparams","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Ingress"],"ok":"ingresses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Ingress to ingresses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["IPAddress"],"ok":"ipaddresses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert IPAddress to ipaddresses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Issuer"],"ok":"issuers","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Issuer to issuers","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Job"],"ok":"jobs","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Job to jobs","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Kustomization"],"ok":"kustomizations","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Kustomization to kustomizations","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Lease"],"ok":"leases","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Lease to leases","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["LimitRange"],"ok":"limitranges","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert LimitRange to limitranges","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["LocalSubjectAccessReview"],"ok":"localsubjectaccessreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert LocalSubjectAccessReview to localsubjectaccessreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["MutatingAdmissionPolicy"],"ok":"mutatingadmissionpolicies","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert MutatingAdmissionPolicy to mutatingadmissionpolicies","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["MutatingAdmissionPolicyBinding"],"ok":"mutatingadmissionpolicybindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert MutatingAdmissionPolicyBinding to mutatingadmissionpolicybindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["MutatingWebhookConfiguration"],"ok":"mutatingwebhookconfigurations","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert MutatingWebhookConfiguration to mutatingwebhookconfigurations","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Namespace"],"ok":"namespaces","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Namespace to namespaces","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["NetworkPolicy"],"ok":"networkpolicies","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert NetworkPolicy to networkpolicies","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["NodeClaim"],"ok":"nodeclaims","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert NodeClaim to nodeclaims","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["NodeClass"],"ok":"nodeclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert NodeClass to nodeclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["NodeDiagnostic"],"ok":"nodediagnostics","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert NodeDiagnostic to nodediagnostics","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["NodePool"],"ok":"nodepools","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert NodePool to nodepools","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Node"],"ok":"nodes","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Node to nodes","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["OCIRepository"],"ok":"ocirepositories","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert OCIRepository to ocirepositories","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Order"],"ok":"orders","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Order to orders","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PersistentVolumeClaim"],"ok":"persistentvolumeclaims","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PersistentVolumeClaim to persistentvolumeclaims","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PersistentVolume"],"ok":"persistentvolumes","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PersistentVolume to persistentvolumes","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PodDisruptionBudget"],"ok":"poddisruptionbudgets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PodDisruptionBudget to poddisruptionbudgets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Pod"],"ok":"pods","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Pod to pods","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PodTemplate"],"ok":"podtemplates","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PodTemplate to podtemplates","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PolicyEndpoint"],"ok":"policyendpoints","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PolicyEndpoint to policyendpoints","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PriorityClass"],"ok":"priorityclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PriorityClass to priorityclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["PriorityLevelConfiguration"],"ok":"prioritylevelconfigurations","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert PriorityLevelConfiguration to prioritylevelconfigurations","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ReplicaSet"],"ok":"replicasets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ReplicaSet to replicasets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ReplicationController"],"ok":"replicationcontrollers","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ReplicationController to replicationcontrollers","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceClaim"],"ok":"resourceclaims","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceClaim to resourceclaims","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceClaimTemplate"],"ok":"resourceclaimtemplates","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceClaimTemplate to resourceclaimtemplates","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceQuota"],"ok":"resourcequotas","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceQuota to resourcequotas","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceSetInputProvider"],"ok":"resourcesetinputproviders","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceSetInputProvider to resourcesetinputproviders","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceSet"],"ok":"resourcesets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceSet to resourcesets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ResourceSlice"],"ok":"resourceslices","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ResourceSlice to resourceslices","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["RoleBinding"],"ok":"rolebindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert RoleBinding to rolebindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Role"],"ok":"roles","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Role to roles","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["RuntimeClass"],"ok":"runtimeclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert RuntimeClass to runtimeclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Secret"],"ok":"secrets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Secret to secrets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["SecurityGroupPolicy"],"ok":"securitygrouppolicies","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert SecurityGroupPolicy to securitygrouppolicies","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["SelfSubjectAccessReview"],"ok":"selfsubjectaccessreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert SelfSubjectAccessReview to selfsubjectaccessreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["SelfSubjectReview"],"ok":"selfsubjectreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert SelfSubjectReview to selfsubjectreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["SelfSubjectRulesReview"],"ok":"selfsubjectrulesreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert SelfSubjectRulesReview to selfsubjectrulesreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ServiceAccount"],"ok":"serviceaccounts","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ServiceAccount to serviceaccounts","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ServiceCIDR"],"ok":"servicecidrs","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ServiceCIDR to servicecidrs","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["Service"],"ok":"services","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert Service to services","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["StatefulSet"],"ok":"statefulsets","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert StatefulSet to statefulsets","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["StorageClass"],"ok":"storageclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert StorageClass to storageclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["SubjectAccessReview"],"ok":"subjectaccessreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert SubjectAccessReview to subjectaccessreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["TargetGroupBinding"],"ok":"targetgroupbindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert TargetGroupBinding to targetgroupbindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["TokenReview"],"ok":"tokenreviews","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert TokenReview to tokenreviews","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ValidatingAdmissionPolicy"],"ok":"validatingadmissionpolicies","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ValidatingAdmissionPolicy to validatingadmissionpolicies","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ValidatingAdmissionPolicyBinding"],"ok":"validatingadmissionpolicybindings","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ValidatingAdmissionPolicyBinding to validatingadmissionpolicybindings","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["ValidatingWebhookConfiguration"],"ok":"validatingwebhookconfigurations","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert ValidatingWebhookConfiguration to validatingwebhookconfigurations","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["VolumeAttachment"],"ok":"volumeattachments","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert VolumeAttachment to volumeattachments","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}
+{"fn":"lowerAndPluralize","args":["VolumeAttributesClass"],"ok":"volumeattributesclasses","post":true,"from":{"source":"tests","test":"lowerAndPluralize tests > should convert VolumeAttributesClass to volumeattributesclasses","file":"packages/utility-features/utilities/src/lowerAndPluralize.test.ts","line":109}}

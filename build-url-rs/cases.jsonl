@@ -1,0 +1,333 @@
+{"fn":"buildURL","args":["a",["a",1]],"ok":"a","post":true}
+{"fn":"buildURL","args":["abcabc",[]],"ok":"abcabc","post":true}
+{"fn":"buildURL","args":["a.b.c"],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["HELLO",0],"ok":"HELLO","post":true}
+{"fn":"buildURL","args":["straße",{"$undefined":true}],"ok":"straße","post":true}
+{"fn":"buildURL","args":[".leading",["a",1]],"ok":".leading","post":true}
+{"fn":"buildURL","args":["src/a/b.ts","x"],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":["éHELLO",0],"ok":"éHELLO","post":true}
+{"fn":"buildURL","args":["日本語のテキスト","x"],"ok":"日本語のテキスト","post":true}
+{"fn":"buildURL","args":["ab",{}],"ok":"ab","post":true}
+{"fn":"buildURL","args":["ΣΊΣΥΦΟΣ"],"ok":"ΣΊΣΥΦΟΣ","post":true}
+{"fn":"buildURL","args":["﻿bom",0],"ok":"﻿bom","post":true}
+{"fn":"buildURL","args":["  padded  ",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":[":a.b.c",true],"ok":":a.b.c","post":true}
+{"fn":"buildURL","args":["key_name-1",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["İstanbul",["a",1]],"ok":"İstanbul","post":true}
+{"fn":"buildURL","args":["Hello World",0],"ok":"Hello World","post":true}
+{"fn":"buildURL","args":["é",true],"ok":"é","post":true}
+{"fn":"buildURL","args":["straße","x"],"ok":"straße","post":true}
+{"fn":"buildURL","args":["  padded  line1\nline2",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["line1\nline2line1\nline2",{"a":{"b":"c"}}],"ok":"line1\nline2line1\nline2","post":true}
+{"fn":"buildURL","args":[".leading",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["Hello World﻿bom",true],"ok":"Hello World﻿bom","post":true}
+{"fn":"buildURL","args":["ünïcödé",["a",1]],"ok":"ünïcödé","post":true}
+{"fn":"buildURL","args":[""],"ok":"","post":true}
+{"fn":"buildURL","args":["hello",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["ns:key.path",{"$undefined":true}],"ok":"ns:key.path","post":true}
+{"fn":"buildURL","args":["﻿bom",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["ünïcödé",[]],"ok":"ünïcödé","post":true}
+{"fn":"buildURL","args":["aba:b:c",0],"ok":"aba:b:c","post":true}
+{"fn":"buildURL","args":["straße"],"ok":"straße","post":true}
+{"fn":"buildURL","args":["./x/**/*.json"],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["HELLOa..b",{"a":"b"}],"ok":"HELLOa..b","post":true}
+{"fn":"buildURL","args":["İstanbul","x"],"ok":"İstanbul","post":true}
+{"fn":"buildURL","args":["ΣΊΣΥΦΟΣ",["a",1]],"ok":"ΣΊΣΥΦΟΣ","post":true}
+{"fn":"buildURL","args":["é",{"$undefined":true}],"ok":"é","post":true}
+{"fn":"buildURL","args":["a",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["tab\tseparated",[]],"ok":"tab\tseparated","post":true}
+{"fn":"buildURL","args":["src/a/b.tsline1\nline2",[]],"ok":"src/a/b.tsline1\nline2","post":true}
+{"fn":"buildURL","args":["trailing.",{"a":{"b":"c"}}],"ok":"trailing.","post":true}
+{"fn":"buildURL","args":["trailing.",[]],"ok":"trailing.","post":true}
+{"fn":"buildURL","args":["a:b:c",[]],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":["abcabc",{"$undefined":true}],"ok":"abcabc","post":true}
+{"fn":"buildURL","args":["a..ba.b.c",{"$undefined":true}],"ok":"a..ba.b.c","post":true}
+{"fn":"buildURL","args":["key_name-1",{"a":"b"}],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["helloünïcödé",["a",1]],"ok":"helloünïcödé","post":true}
+{"fn":"buildURL","args":["ünïcödé",{"$undefined":true}],"ok":"ünïcödé","post":true}
+{"fn":"buildURL","args":["{name} has {count} itemsemoji 👍🏽 mix","x"],"ok":"{name} has {count} itemsemoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["hello",{"a":{"b":"c"}}],"ok":"hello","post":true}
+{"fn":"buildURL","args":["a😀b😀c",{"$undefined":true}],"ok":"a😀b😀c","post":true}
+{"fn":"buildURL","args":["./x/**/*.json","on"],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["a.b.c",[]],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["Hello World",true],"ok":"Hello World","post":true}
+{"fn":"buildURL","args":["abc",0],"ok":"abc","post":true}
+{"fn":"buildURL","args":["a..b",["a",1]],"ok":"a..b","post":true}
+{"fn":"buildURL","args":["é",{}],"ok":"é","post":true}
+{"fn":"buildURL","args":["src/a/b.ts",0],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":["a.b.c",{"$undefined":true}],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["😀",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["key_name-1",true],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["ab",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mix",["a",1]],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["hellotrailing.",{}],"ok":"hellotrailing.","post":true}
+{"fn":"buildURL","args":["line1\nline2İstanbul",["a",1]],"ok":"line1\nline2İstanbul","post":true}
+{"fn":"buildURL","args":["{name} has {count} items"],"ok":"{name} has {count} items","post":true}
+{"fn":"buildURL","args":["HELLO"],"ok":"HELLO","post":true}
+{"fn":"buildURL","args":["{name} has {count} items",0],"ok":"{name} has {count} items","post":true}
+{"fn":"buildURL","args":["line1\nline2hello world",["a",1]],"ok":"line1\nline2hello world","post":true}
+{"fn":"buildURL","args":["tab\tseparated",{"$undefined":true}],"ok":"tab\tseparated","post":true}
+{"fn":"buildURL","args":["src/a/b.ts",{}],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":["abc",[]],"ok":"abc","post":true}
+{"fn":"buildURL","args":["hello",[]],"ok":"hello","post":true}
+{"fn":"buildURL","args":[":ΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":":ΣΊΣΥΦΟΣ","post":true}
+{"fn":"buildURL","args":["ünïcödéa😀b😀c",{"a":{"b":"c"}}],"ok":"ünïcödéa😀b😀c","post":true}
+{"fn":"buildURL","args":["日本語のテキスト",["a",1]],"ok":"日本語のテキスト","post":true}
+{"fn":"buildURL","args":["  padded  ",0],"ok":"  padded  ","post":true}
+{"fn":"buildURL","args":[".leading","ADI"],"ok":".leading","post":true}
+{"fn":"buildURL","args":["ns:key.path"],"ok":"ns:key.path","post":true}
+{"fn":"buildURL","args":["a",{}],"ok":"a","post":true}
+{"fn":"buildURL","args":["a",{"a":"b"}],"ok":"a","post":true}
+{"fn":"buildURL","args":["a😀b😀c./x/**/*.json",{"$undefined":true}],"ok":"a😀b😀c./x/**/*.json","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mix",0],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mix",[]],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["ns:key.path","x"],"ok":"ns:key.path","post":true}
+{"fn":"buildURL","args":["é",{"a":"b"}],"ok":"é","post":true}
+{"fn":"buildURL","args":[":hello world",["a",1]],"ok":":hello world","post":true}
+{"fn":"buildURL","args":["./x/**/*.json",[]],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["ΣΊΣΥΦΟΣHELLO",["a",1]],"ok":"ΣΊΣΥΦΟΣHELLO","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mix",{"a":{"b":"c"}}],"ok":"emoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["ns:key.path",{"a":{"b":"c"}}],"ok":"ns:key.path","post":true}
+{"fn":"buildURL","args":["hello world","x"],"ok":"hello world","post":true}
+{"fn":"buildURL","args":["key_name-1",{"a":{"b":"c"}}],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["abc",{"a":{"b":"c"}}],"ok":"abc","post":true}
+{"fn":"buildURL","args":[".leading",{"a":"b"}],"ok":".leading","post":true}
+{"fn":"buildURL","args":["trailing.",{"$undefined":true}],"ok":"trailing.","post":true}
+{"fn":"buildURL","args":["hello{name} has {count} items",true],"ok":"hello{name} has {count} items","post":true}
+{"fn":"buildURL","args":["😀emoji 👍🏽 mix",true],"ok":"😀emoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["src/a/b.ts",["a",1]],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":["a😀b😀c",true],"ok":"a😀b😀c","post":true}
+{"fn":"buildURL","args":["src/a/b.ts",{"a":"b"}],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":["./x/**/*.json",{}],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["a:b:c",true],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":["ΣΊΣΥΦΟΣa",{}],"ok":"ΣΊΣΥΦΟΣa","post":true}
+{"fn":"buildURL","args":["line1\nline2",{"a":{"b":"c"}}],"ok":"line1\nline2","post":true}
+{"fn":"buildURL","args":["ns:key.path",0],"ok":"ns:key.path","post":true}
+{"fn":"buildURL","args":[":{name} has {count} items"],"ok":":{name} has {count} items","post":true}
+{"fn":"buildURL","args":["line1\nline2","x"],"ok":"line1\nline2","post":true}
+{"fn":"buildURL","args":["line1\nline2abc",0],"ok":"line1\nline2abc","post":true}
+{"fn":"buildURL","args":["ab",{"$undefined":true}],"ok":"ab","post":true}
+{"fn":"buildURL","args":[".leading",0],"ok":".leading","post":true}
+{"fn":"buildURL","args":["tab\tseparated",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["a:b:cHello World",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["a.b.c",{"a":"b"}],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["key_name-1"],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["日本語のテキスト",{"a":{"b":"c"}}],"ok":"日本語のテキスト","post":true}
+{"fn":"buildURL","args":["İstanbul",0],"ok":"İstanbul","post":true}
+{"fn":"buildURL","args":["a.b.c",true],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["tab\tseparated",{"a":"b"}],"ok":"tab\tseparated","post":true}
+{"fn":"buildURL","args":["abc","x"],"ok":"abc","post":true}
+{"fn":"buildURL","args":["trailing.a",{}],"ok":"trailing.a","post":true}
+{"fn":"buildURL","args":["a:b:c",{}],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":["﻿bom",{"a":"b"}],"ok":"﻿bom","post":true}
+{"fn":"buildURL","args":["{name} has {count} items",{"$undefined":true}],"ok":"{name} has {count} items","post":true}
+{"fn":"buildURL","args":["Hello World",[]],"ok":"Hello World","post":true}
+{"fn":"buildURL","args":["tab\tseparated日本語のテキスト",[]],"ok":"tab\tseparated日本語のテキスト","post":true}
+{"fn":"buildURL","args":["hello world",{"a":"b"}],"ok":"hello world","post":true}
+{"fn":"buildURL","args":["src/a/b.tstab\tseparated"],"ok":"src/a/b.tstab\tseparated","post":true}
+{"fn":"buildURL","args":["key_name-1hello"],"ok":"key_name-1hello","post":true}
+{"fn":"buildURL","args":[":",{}],"ok":":","post":true}
+{"fn":"buildURL","args":["abc",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["a:b:c","a"],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":["﻿bom",[]],"ok":"﻿bom","post":true}
+{"fn":"buildURL","args":["日本語のテキスト﻿bom",0],"ok":"日本語のテキスト﻿bom","post":true}
+{"fn":"buildURL","args":["line1\nline2tab\tseparated",[]],"ok":"line1\nline2tab\tseparated","post":true}
+{"fn":"buildURL","args":["a:b:ctrailing.",{"a":"b"}],"ok":"a:b:ctrailing.","post":true}
+{"fn":"buildURL","args":["Hello World",{}],"ok":"Hello World","post":true}
+{"fn":"buildURL","args":["hello worldΣΊΣΥΦΟΣ",[]],"ok":"hello worldΣΊΣΥΦΟΣ","post":true}
+{"fn":"buildURL","args":["key_name-1","_name"],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["a:b:c",{"$undefined":true}],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":["./x/**/*.json",true],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["src/a/b.tsHello World",["a",1]],"ok":"src/a/b.tsHello World","post":true}
+{"fn":"buildURL","args":[".leadingabc",{"a":{"b":"c"}}],"ok":".leadingabc","post":true}
+{"fn":"buildURL","args":["./x/**/*.json﻿bom",0],"ok":"./x/**/*.json﻿bom","post":true}
+{"fn":"buildURL","args":["a:b:c日本語のテキスト",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["日本語のテキストİstanbul",{"a":"b"}],"ok":"日本語のテキストİstanbul","post":true}
+{"fn":"buildURL","args":["hello world"],"ok":"hello world","post":true}
+{"fn":"buildURL","args":["é"],"ok":"é","post":true}
+{"fn":"buildURL","args":["a"],"ok":"a","post":true}
+{"fn":"buildURL","args":["İstanbul"],"ok":"İstanbul","post":true}
+{"fn":"buildURL","args":["src/a/b.ts",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["tab\tseparated",{"a":{"b":"c"}}],"ok":"tab\tseparated","post":true}
+{"fn":"buildURL","args":["line1\nline2"],"ok":"line1\nline2","post":true}
+{"fn":"buildURL","args":["",{"a":{"b":"c"}}],"ok":"","post":true}
+{"fn":"buildURL","args":["key_name-1",{"$undefined":true}],"ok":"key_name-1","post":true}
+{"fn":"buildURL","args":["é",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["a.b.c",0],"ok":"a.b.c","post":true}
+{"fn":"buildURL","args":["aΣΊΣΥΦΟΣ",{"$undefined":true}],"ok":"aΣΊΣΥΦΟΣ","post":true}
+{"fn":"buildURL","args":["ΣΊΣΥΦΟΣa.b.c",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["abhello",{"a":"b"}],"ok":"abhello","post":true}
+{"fn":"buildURL","args":[":",["a",1]],"ok":":","post":true}
+{"fn":"buildURL","args":["straßeemoji 👍🏽 mix",{"$undefined":true}],"ok":"straßeemoji 👍🏽 mix","post":true}
+{"fn":"buildURL","args":["trailing.",{"a":"b"}],"ok":"trailing.","post":true}
+{"fn":"buildURL","args":["a",0],"ok":"a","post":true}
+{"fn":"buildURL","args":["./x/**/*.json","x"],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":["tab\tseparated"],"ok":"tab\tseparated","post":true}
+{"fn":"buildURL","args":["{name} has {count} itemsünïcödé"],"ok":"{name} has {count} itemsünïcödé","post":true}
+{"fn":"buildURL","args":["src/a/b.ts  padded  ",["a",1]],"ok":"src/a/b.ts  padded  ","post":true}
+{"fn":"buildURL","args":["ns:key.patha.b.c"],"ok":"ns:key.patha.b.c","post":true}
+{"fn":"buildURL","args":["ünïcödé",{"a":{"b":"c"}}],"ok":"ünïcödé","post":true}
+{"fn":"buildURL","args":["ünïcödé",{}],"ok":"ünïcödé","post":true}
+{"fn":"buildURL","args":["日本語のテキスト",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["İstanbul",{"a":"b"}],"ok":"İstanbul","post":true}
+{"fn":"buildURL","args":["Hello World",{"a":{"b":"c"}}],"ok":"Hello World","post":true}
+{"fn":"buildURL","args":["😀ΣΊΣΥΦΟΣ",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["{name} has {count} items",true],"ok":"{name} has {count} items","post":true}
+{"fn":"buildURL","args":["a😀b😀c",0],"ok":"a😀b😀c","post":true}
+{"fn":"buildURL","args":["日本語のテキストabc",0],"ok":"日本語のテキストabc","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mixtab\tseparated",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["  padded  ","x"],"ok":"  padded  ","post":true}
+{"fn":"buildURL","args":["abc",true],"ok":"abc","post":true}
+{"fn":"buildURL","args":["ns:key.path",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["trailing.",["a",1]],"ok":"trailing.","post":true}
+{"fn":"buildURL","args":["./x/**/*.json",{"$undefined":true}],"ok":"./x/**/*.json","post":true}
+{"fn":"buildURL","args":[":",[]],"ok":":","post":true}
+{"fn":"buildURL","args":["日本語のテキスト",{}],"ok":"日本語のテキスト","post":true}
+{"fn":"buildURL","args":["  padded  ","  padded  "],"ok":"  padded  ","post":true}
+{"fn":"buildURL","args":["😀"],"ok":"😀","post":true}
+{"fn":"buildURL","args":["src/a/b.ts"],"ok":"src/a/b.ts","post":true}
+{"fn":"buildURL","args":[".leading",[]],"ok":".leading","post":true}
+{"fn":"buildURL","args":["emoji 👍🏽 mix:",[]],"ok":"emoji 👍🏽 mix:","post":true}
+{"fn":"buildURL","args":["a",{"$undefined":true}],"ok":"a","post":true}
+{"fn":"buildURL","args":["straße",0],"ok":"straße","post":true}
+{"fn":"buildURL","args":["a😀b😀c",{"a":{"b":"c"}}],"ok":"a😀b😀c","post":true}
+{"fn":"buildURL","args":[":",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true}
+{"fn":"buildURL","args":["straße",{}],"ok":"straße","post":true}
+{"fn":"buildURL","args":["a..b",true],"ok":"a..b","post":true}
+{"fn":"buildURL","args":["é",[]],"ok":"é","post":true}
+{"fn":"buildURL","args":["a:b:c",{"a":{"b":"c"}}],"ok":"a:b:c","post":true}
+{"fn":"buildURL","args":[":",0],"ok":":","post":true}
+{"fn":"buildURL","args":["héllo wörld",["a",1]],"ok":"héllo wörld","post":true}
+{"fn":"buildURL","args":["👍🏽 thumbs",["a",1]],"ok":"👍🏽 thumbs","post":true}
+{"fn":"buildURL","args":["日本語",["a",1]],"ok":"日本語","post":true}
+{"fn":"buildURL","args":["",["a",1]],"ok":"","post":true}
+{"fn":"buildURL","args":["é",["a",1]],"ok":"é","post":true}
+{"fn":"buildURL","args":["straße",["a",1]],"ok":"straße","post":true}
+{"fn":"buildURL","args":["ılık ırmak",["a",1]],"ok":"ılık ırmak","post":true}
+{"fn":"buildURL","args":["👨‍👩‍👧 family",["a",1]],"ok":"👨‍👩‍👧 family","post":true}
+{"fn":"buildURL","args":["a b",["a",1]],"ok":"a b","post":true}
+{"fn":"buildURL","args":["a😀b",["a",1]],"ok":"a😀b","post":true}
+{"fn":"buildURL","args":["﻿bom",["a",1]],"ok":"﻿bom","post":true}
+{"fn":"buildURL","args":["a²b x½ y①",["a",1]],"ok":"a²b x½ y①","post":true}
+{"fn":"buildURL","args":["aⅠb Ⅻ",["a",1]],"ok":"aⅠb Ⅻ","post":true}
+{"fn":"buildURL","args":["a𐐀b 𝐀bc",["a",1]],"ok":"a𐐀b 𝐀bc","post":true}
+{"fn":"buildURL","args":["कि ٣٤",["a",1]],"ok":"कि ٣٤","post":true}
+{"fn":"buildURL","args":["Iı İi",["a",1]],"ok":"Iı İi","post":true}
+{"fn":"buildURL","args":["K K k",["a",1]],"ok":"K K k","post":true}
+{"fn":"buildURL","args":["ſ s S",["a",1]],"ok":"ſ s S","post":true}
+{"fn":"buildURL","args":["x‍y 👨‍👩‍👧",["a",1]],"ok":"x‍y 👨‍👩‍👧","post":true}
+{"fn":"buildURL","args":["a b c　d",["a",1]],"ok":"a b c　d","post":true}
+{"fn":"buildURL","args":["١٢٣ ٤٥",["a",1]],"ok":"١٢٣ ٤٥","post":true}
+{"fn":"buildURL","args":["𝟘𝟙 ²³",["a",1]],"ok":"𝟘𝟙 ²³","post":true}
+{"fn":"buildURL","args":["snake_case foo-bar o'neil",["a",1]],"ok":"snake_case foo-bar o'neil","post":true}
+{"fn":"buildURL","args":["ǅungla Ǆ",["a",1]],"ok":"ǅungla Ǆ","post":true}
+{"fn":"buildURL","args":["one\r\ntwo threefour",["a",1]],"ok":"one\r\ntwo threefour","post":true}
+{"fn":"buildURL","args":["café café",["a",1]],"ok":"café café","post":true}
+{"fn":"buildURL","args":["ΣΑΣ σας ς",["a",1]],"ok":"ΣΑΣ σας ς","post":true}
+{"fn":"buildURL","args":["/pods"],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":1}}
+{"fn":"buildURL","args":["/pods",{}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":2}}
+{"fn":"buildURL","args":["/pods",{"$undefined":true}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":3}}
+{"fn":"buildURL","args":["/pods",{"params":{"$undefined":true},"query":{"$undefined":true},"fragment":{"$undefined":true}}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":4}}
+{"fn":"buildURL","args":["/pods",null],"error":"Cannot destructure property 'params' of '(intermediate value)(intermediate value)(intermediate value)' as it is null.","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":5}}
+{"fn":"buildURL","args":["",{"query":{"a":"1"}}],"ok":"?a=1","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":6}}
+{"fn":"buildURL","args":["",{"fragment":"top"}],"ok":"#top","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":7}}
+{"fn":"buildURL","args":["",{"query":{"a":"1"},"fragment":"top"}],"ok":"?a=1#top","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":8}}
+{"fn":"buildURL","args":["/pods",{"fragment":""}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":9}}
+{"fn":"buildURL","args":["/pods",{"fragment":"a#b c"}],"ok":"/pods#a#b c","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":10}}
+{"fn":"buildURL","args":["/pods",{"fragment":false}],"ok":"/podsfalse","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":11}}
+{"fn":"buildURL","args":["/pods",{"fragment":0}],"ok":"/pods0","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":12}}
+{"fn":"buildURL","args":["/pods",{"fragment":true}],"ok":"/pods#true","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":13}}
+{"fn":"buildURL","args":["/pods",{"fragment":{"$num":"NaN"}}],"ok":"/podsNaN","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":14}}
+{"fn":"buildURL","args":["/pods",{"fragment":[]}],"ok":"/pods#","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":15}}
+{"fn":"buildURL","args":["/pods",{"fragment":{}}],"ok":"/pods#[object Object]","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":16}}
+{"fn":"buildURL","args":["/pods",{"fragment":{"toString":"x"}}],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":17}}
+{"fn":"buildURL","args":["/pods",{"fragment":"#already"}],"ok":"/pods##already","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":18}}
+{"fn":"buildURL","args":["/pods",{"query":{}}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":19}}
+{"fn":"buildURL","args":["/pods",{"query":[]}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":20}}
+{"fn":"buildURL","args":["/pods",{"query":{"all":"true"}}],"ok":"/pods?all=true","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":21}}
+{"fn":"buildURL","args":["/pods",{"query":{"b":"2","a":"1"}}],"ok":"/pods?b=2&a=1","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":22}}
+{"fn":"buildURL","args":["/pods",{"query":{"1":"4","2":"2","10":"5","b":"1","a":"3","01":"6"}}],"ok":"/pods?1=4&2=2&10=5&b=1&a=3&01=6","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":23}}
+{"fn":"buildURL","args":["/pods",{"query":{"a b":"c+d","~":"*","é":"😀","x":"a&b=c#d%e","empty":"","":"v","n":"line1\nline2\ttab"}}],"ok":"/pods?a+b=c%2Bd&%7E=*&%C3%A9=%F0%9F%98%80&x=a%26b%3Dc%23d%25e&empty=&=v&n=line1%0Aline2%09tab","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":24}}
+{"fn":"buildURL","args":["/pods",{"query":{"null":null,"undef":{"$undefined":true},"bool":true,"false":false,"num":1.5,"neg":-2,"zero":0,"negzero":{"$num":"-0"},"nan":{"$num":"NaN"},"inf":{"$num":"Infinity"},"ninf":{"$num":"-Infinity"},"arr":[1,2,null,{"$undefined":true},"x"],"nest":[1,[2,3]],"obj":{"a":1},"emptyArr":[],"emptyObj":{}}}],"ok":"/pods?null=null&undef=undefined&bool=true&false=false&num=1.5&neg=-2&zero=0&negzero=0&nan=NaN&inf=Infinity&ninf=-Infinity&arr=1%2C2%2C%2C%2Cx&nest=1%2C2%2C3&obj=%5Bobject+Object%5D&emptyArr=&emptyObj=%5Bobject+Object%5D","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":25}}
+{"fn":"buildURL","args":["/pods",{"query":{"a":{"toString":"x"}}}],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":26}}
+{"fn":"buildURL","args":["/pods",{"query":{"a":{"valueOf":"x"}}}],"ok":"/pods?a=%5Bobject+Object%5D","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":27}}
+{"fn":"buildURL","args":["/pods",{"query":{"toString":"x"}}],"ok":"/pods?toString=x","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":28}}
+{"fn":"buildURL","args":["/pods",{"query":["a","b",null]}],"ok":"/pods?0=a&1=b&2=null","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":29}}
+{"fn":"buildURL","args":["/pods",{"query":"ab"}],"ok":"/pods?0=a&1=b","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":30}}
+{"fn":"buildURL","args":["/pods",{"query":"😀"}],"ok":"/pods?0=%EF%BF%BD&1=%EF%BF%BD","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":31}}
+{"fn":"buildURL","args":["/pods",{"query":5}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":32}}
+{"fn":"buildURL","args":["/pods",{"query":true}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":33}}
+{"fn":"buildURL","args":["/pods",{"query":""}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":34}}
+{"fn":"buildURL","args":["/pods",{"query":0}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":35}}
+{"fn":"buildURL","args":["/pods",{"query":null}],"ok":"/pods","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":36}}
+{"fn":"buildURL","args":["/pods",{"query":{"a":{"$object":{"$undefined":true}}}}],"ok":"/pods?a=%5Bobject+Object%5D","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":37}}
+{"fn":"buildURL","args":["/pods",{"query":{"__proto__":"x"}}],"ok":"/pods?__proto__=x","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":38}}
+{"fn":"buildURL","args":["/pods",{"query":{"a b":"1","a+b":"2"}}],"ok":"/pods?a+b=1&a%2Bb=2","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":39}}
+{"fn":"buildURL","args":["/pods",{"query":{"a":{"$utf16":[55296]}}}],"ok":"/pods?a=%EF%BF%BD","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":40}}
+{"fn":"buildURL","args":["/pods/:namespace"],"error":"Expected \"namespace\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":41}}
+{"fn":"buildURL","args":["/pods/:namespace",{"params":{}}],"error":"Expected \"namespace\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":42}}
+{"fn":"buildURL","args":["/pods/:namespace",{"params":{"namespace":null}}],"error":"Expected \"namespace\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":43}}
+{"fn":"buildURL","args":["/pods/:namespace",{"params":{"namespace":{"$undefined":true}}}],"error":"Expected \"namespace\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":44}}
+{"fn":"buildURL","args":["/a/:required/b/:optional?",{"params":{"optional":"x"}}],"error":"Expected \"required\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":45}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?"],"ok":"/helm/releases","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":46}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":"kube-system"}}],"ok":"/helm/releases/kube-system","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":47}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":"kube-system","name":"coredns"}}],"ok":"/helm/releases/kube-system/coredns","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":48}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":null,"name":null}}],"ok":"/helm/releases","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":49}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":{"$undefined":true}}}],"ok":"/helm/releases","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":50}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":""}}],"ok":"/helm/releases/","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":51}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":0,"name":false}}],"ok":"/helm/releases/0/false","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":52}}
+{"fn":"buildURL","args":["/preferences/extension/:extensionId/:preferenceTabId?",{"params":{"extensionId":"my-ext"}}],"ok":"/preferences/extension/my-ext","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":53}}
+{"fn":"buildURL","args":["/crd/:group/:name",{"params":{"group":"my/group","name":"café 100%?x#y"}}],"ok":"/crd/my/group/café 100%?x#y","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":54}}
+{"fn":"buildURL","args":["/:a/:b",{"params":{"a":0,"b":false}}],"ok":"/0/false","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":55}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":[]}}],"ok":"/","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":56}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":[1,null,2]}}],"ok":"/1,,2","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":57}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":{}}}],"ok":"/[object Object]","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":58}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":{"toString":"x"}}}],"error":"Cannot convert object to primitive value","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":59}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":{"valueOf":"x"}}}],"ok":"/[object Object]","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":60}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":{"$object":{"$undefined":true}}}}],"ok":"/[object Object]","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":61}}
+{"fn":"buildURL","args":["/:café/:x",{"params":{"caf":"C","x":"X"}}],"ok":"/Cé/X","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":62}}
+{"fn":"buildURL","args":["/:名前/:x",{"params":{"x":"X"}}],"ok":"/:名前/X","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":63}}
+{"fn":"buildURL","args":["/:_1/:A9/:a-b",{"params":{"_1":"one","A9":"nine","a":"A"}}],"ok":"/one/nine/A-b","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":64}}
+{"fn":"buildURL","args":["/:a?x",{"params":{}}],"ok":"x","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":65}}
+{"fn":"buildURL","args":["/:a?x",{"params":{"a":"A"}}],"ok":"/Ax","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":66}}
+{"fn":"buildURL","args":["/:a??",{"params":{}}],"ok":"?","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":67}}
+{"fn":"buildURL","args":["/:a??",{"params":{"a":"A"}}],"ok":"/A?","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":68}}
+{"fn":"buildURL","args":["//:a",{"params":{"a":"v"}}],"ok":"//v","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":69}}
+{"fn":"buildURL","args":["/:/:a",{"params":{"a":"v"}}],"ok":"/:/v","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":70}}
+{"fn":"buildURL","args":["/:a/:a",{"params":{"a":"v"}}],"ok":"/v/v","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":71}}
+{"fn":"buildURL","args":["/pods/日本語/:name",{"params":{"name":"😀"}}],"ok":"/pods/日本語/😀","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":72}}
+{"fn":"buildURL","args":["/:constructor/:toString/:__proto__/:length",{"params":{}}],"error":"Expected \"length\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":73}}
+{"fn":"buildURL","args":["/:length/:0",{"params":"abc"}],"ok":"/3/a","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":74}}
+{"fn":"buildURL","args":["/:length/:0/:1",{"params":["x","y"]}],"ok":"/2/x/y","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":75}}
+{"fn":"buildURL","args":["/:a",{"params":5}],"error":"Expected \"a\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":76}}
+{"fn":"buildURL","args":["/:01",{"params":"abc"}],"error":"Expected \"01\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":77}}
+{"fn":"buildURL","args":["/:length",{"params":[]}],"ok":"/0","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":78}}
+{"fn":"buildURL","args":["/:length",{"params":"abc"}],"ok":"/3","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":79}}
+{"fn":"buildURL","args":["/:a",{"params":{"a":"x/y?z#w"}}],"ok":"/x/y?z#w","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":80}}
+{"fn":"buildURL","args":["/:a",{"params":null}],"error":"Expected \"a\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":81}}
+{"fn":"buildURL","args":["/static",true],"ok":"/static","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":82}}
+{"fn":"buildURL","args":["/static",false],"ok":"/static","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":83}}
+{"fn":"buildURL","args":["/static",0],"ok":"/static","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":84}}
+{"fn":"buildURL","args":["/static","x"],"ok":"/static","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":85}}
+{"fn":"buildURL","args":["/static",["a"]],"ok":"/static","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":86}}
+{"fn":"buildURL","args":["/:length",{"params":"abc"}],"ok":"/3","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":87}}
+{"fn":"buildURL","args":["/:0",{"params":["x"]}],"ok":"/x","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":88}}
+{"fn":"buildURL","args":["/:id",{"fragment":"top"}],"error":"Expected \"id\" to be defined","error_type":"TypeError","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":89}}
+{"fn":"buildURL","args":["/pods",{"query":{},"fragment":"top"}],"ok":"/pods#top","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":90}}
+{"fn":"buildURL","args":["/pods",{"query":{"a":"1"},"fragment":""}],"ok":"/pods?a=1","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":91}}
+{"fn":"buildURL","args":["/pods",{"params":{"id":"x"},"query":{"all":"true"},"fragment":"top"}],"ok":"/pods?all=true#top","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":92}}
+{"fn":"buildURL","args":["/pods/:id",{"params":{"id":"a b"},"query":{"label":"a b","x":"1"},"fragment":"frag ment"}],"ok":"/pods/a b?label=a+b&x=1#frag ment","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":93}}
+{"fn":"buildURL","args":["/v2/releases/:namespace/:name/values",{"params":{"namespace":"kube-system","name":"coredns"},"query":{"all":"true"}}],"ok":"/v2/releases/kube-system/coredns/values?all=true","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":94}}
+{"fn":"buildURL","args":["/pods",{"query":{"dup":"1","a":"x"},"fragment":"日本😀"}],"ok":"/pods?dup=1&a=x#日本😀","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":95}}
+{"fn":"buildURL","args":["/:constructor/:toString/:__proto__",{"params":{}}],"ok":"/function Object() { [native code] }/function toString() { [native code] }/[object Object]","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":96}}
+{"fn":"buildURL","args":["/:slice/:join/:at",{"params":["x"]}],"ok":"/function slice() { [native code] }/function join() { [native code] }/function at() { [native code] }","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":97}}
+{"fn":"buildURL","args":["/:toUpperCase/:length/:0",{"params":"abc"}],"ok":"/function toUpperCase() { [native code] }/3/a","post":true,"from":{"source":"inputs","file":"rust/build-url-rs/inputs.jsonl","line":98}}
+{"fn":"buildURL","args":["/pods"],"ok":"/pods","post":true,"from":{"source":"tests","test":"buildURL > builds a static path","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":11}}
+{"fn":"buildURL","args":["/crd/:group/:name",{"params":{"group":"g","name":"n"}}],"ok":"/crd/g/n","post":true,"from":{"source":"tests","test":"buildURL > substitutes required parameters","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":15}}
+{"fn":"buildURL","args":["/pods",{"query":{"all":"true"},"fragment":"top"}],"ok":"/pods?all=true#top","post":true,"from":{"source":"tests","test":"buildURL > appends query parameters and fragment","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":19}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?"],"ok":"/helm/releases","post":true,"from":{"source":"tests","test":"buildURL > react-router v5 optional parameters (`/:param?`) > omits missing optional parameters","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":24}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":"kube-system"}}],"ok":"/helm/releases/kube-system","post":true,"from":{"source":"tests","test":"buildURL > react-router v5 optional parameters (`/:param?`) > includes a single provided optional parameter","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":28}}
+{"fn":"buildURL","args":["/helm/releases/:namespace?/:name?",{"params":{"namespace":"kube-system","name":"coredns"}}],"ok":"/helm/releases/kube-system/coredns","post":true,"from":{"source":"tests","test":"buildURL > react-router v5 optional parameters (`/:param?`) > includes all provided optional parameters","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":35}}
+{"fn":"buildURL","args":["/preferences/extension/:extensionId/:preferenceTabId?",{"params":{"extensionId":"my-ext"}}],"ok":"/preferences/extension/my-ext","post":true,"from":{"source":"tests","test":"buildURL > react-router v5 optional parameters (`/:param?`) > keeps a required parameter before an optional one","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":41}}
+{"fn":"buildURL","args":["/v2/releases/:namespace/:name/values",{"params":{"namespace":"kube-system","name":"coredns"},"query":{"all":"true"},"fragment":{"$undefined":true}}],"ok":"/v2/releases/kube-system/coredns/values?all=true","post":true,"from":{"source":"tests","test":"urlBuilderFor > compiles positional parameters","file":"packages/utility-features/utilities/src/buildUrl.test.ts","line":51}}

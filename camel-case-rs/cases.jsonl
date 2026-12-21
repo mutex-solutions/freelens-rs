@@ -1,0 +1,52 @@
+{"fn":"toCamelCase","args":[{}],"ok":{},"post":true}
+{"fn":"toCamelCase","args":[[]],"ok":[],"post":true}
+{"fn":"toCamelCase","args":[0],"ok":0,"post":true}
+{"fn":"toCamelCase","args":[null],"ok":null,"post":true}
+{"fn":"toCamelCase","args":["x"],"ok":"x","post":true}
+{"fn":"toCamelCase","args":[true],"ok":true,"post":true}
+{"fn":"toCamelCase","args":[{"a":"b"}],"ok":{"a":"b"},"post":true}
+{"fn":"toCamelCase","args":[{"a":{"b":"c"}}],"ok":{"a":{"b":"c"}},"post":true}
+{"fn":"toCamelCase","args":[["a",1]],"ok":["a",1],"post":true}
+{"fn":"toCamelCase","args":[{"foo_bar":1,"baz-qux":2,"HelloWorld":3,"HTTPResponse":4}],"ok":{"fooBar":1,"bazQux":2,"helloWorld":3,"httpResponse":4},"post":true,"from":{"source":"inputs","line":1,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"outer_key":{"inner_key":{"deep-value":1}}}],"ok":{"outerKey":{"innerKey":{"deepValue":1}}},"post":true,"from":{"source":"inputs","line":2,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[[{"first_name":"a"},{"last_name":"b"},1,null,"x",[{"k":"v"}]]],"ok":[{"firstName":"a"},{"lastName":"b"},1,null,"x",[{"k":"v"}]],"post":true,"from":{"source":"inputs","line":3,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":["snake_case"],"ok":"snake_case","post":true,"from":{"source":"inputs","line":4,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[123],"ok":123,"post":true,"from":{"source":"inputs","line":5,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[null],"ok":null,"post":true,"from":{"source":"inputs","line":6,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[true],"ok":true,"post":true,"from":{"source":"inputs","line":7,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[false],"ok":false,"post":true,"from":{"source":"inputs","line":8,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[0],"ok":0,"post":true,"from":{"source":"inputs","line":9,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[-1],"ok":-1,"post":true,"from":{"source":"inputs","line":10,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[3.25],"ok":3.25,"post":true,"from":{"source":"inputs","line":11,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"a b c":1,"a.b/c":2,"  leading  ":3,"__dunder__":4,"--kebab--":5}],"ok":{"aBC":2,"leading":3,"dunder":4,"kebab":5},"post":true,"from":{"source":"inputs","line":12,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"ABCd":1,"ABc":2,"XMLHttpRequest":3,"FOOBar":4,"HTTPServerURL":5}],"ok":{"abCd":1,"aBc":2,"xmlHttpRequest":3,"fooBar":4,"httpServerUrl":5},"post":true,"from":{"source":"inputs","line":13,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"A":1,"Ab":2,"AB":3,"ABC":4,"ABc":5,"ABCd":6,"ABCD":7,"aB":8,"aBC":9,"AAbb":10}],"ok":{"a":1,"ab":3,"abc":4,"aBc":9,"abCd":6,"abcd":7,"aB":8,"aAbb":10},"post":true,"from":{"source":"inputs","line":14,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"0":8,"1":6,"4294967294":9,"foo2bar":1,"foo123Bar":2,"123foo":3,"v1beta1":4,"a1b2c3":5,"01":7,"4294967295":10}],"ok":{"0":8,"1":6,"4294967294":9,"foo2Bar":1,"foo123Bar":2,"123Foo":3,"v1Beta1":4,"a1B2C3":5,"01":7,"4294967295":10},"post":true,"from":{"source":"inputs","line":15,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"Lunedì 18 Set":1,"İstanbul":2,"ΟΔΟΣ":3,"Straße":4,"mañana_test":5}],"ok":{"lunedì18Set":1,"i̇stanbul":2,"οδος":3,"straße":4,"mañanaTest":5},"post":true,"from":{"source":"inputs","line":16,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"😅Hello":1,"hello😅world":2,"Keep unicode 😅":3,"👨‍👩‍👧‍👦test":4,"👍🏽":5,"☀️":6}],"ok":{"😅Hello":1,"hello😅World":2,"keepUnicode😅":3,"👨👩👧👦Test":4,"👍🏽":5,"☀":6},"post":true,"from":{"source":"inputs","line":17,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"𐐀𐐨":1,"foo 𐐨":2,"bar 𐐀𐐨 baz":3}],"ok":{"𐐨𐐨":1,"foo𐐨":2,"bar𐐀𐐨Baz":3},"post":true,"from":{"source":"inputs","line":18,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"áb":1,"café":2}],"ok":{"aB":1,"cafe":2},"post":true,"from":{"source":"inputs","line":19,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"日本語_テスト":1,"你好世界":2,"שלום עולם":3,"مرحبا بالعالم":4}],"ok":{"日本語テスト":1,"你好世界":2,"שלוםעולם":3,"مرحبابالعالم":4},"post":true,"from":{"source":"inputs","line":20,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"foo_bar":1,"fooBar":2,"FOO-BAR":3}],"ok":{"fooBar":3},"post":true,"from":{"source":"inputs","line":21,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"a_b":{"x":1},"aB":{"y":2}}],"ok":{"aB":{"y":2}},"post":true,"from":{"source":"inputs","line":22,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"key_one":null,"key_two":true,"key_three":1,"key_four":"str"}],"ok":{"keyOne":null,"keyTwo":true,"keyThree":1,"keyFour":"str"},"post":true,"from":{"source":"inputs","line":23,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"":1," ":2,"___":3}],"ok":{"":3},"post":true,"from":{"source":"inputs","line":24,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"a\"b":1,"c\\d":2}],"ok":{"aB":1,"cD":2},"post":true,"from":{"source":"inputs","line":25,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"2":3,"10":2,"b":1,"a":4,"01":5}],"ok":{"2":3,"10":2,"b":1,"a":4,"01":5},"post":true,"from":{"source":"inputs","line":26,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{" 1":1,"b":2}],"ok":{"1":1,"b":2},"post":true,"from":{"source":"inputs","line":27,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"arr":[null,[{"x_y":1}],{"z_w":[{"k":2}]}]}],"ok":{"arr":[null,[{"xY":1}],{"zW":[{"k":2}]}]},"post":true,"from":{"source":"inputs","line":28,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"big":100000000000000000000,"small":1e-7,"neg":-3.5,"frac":0.1}],"ok":{"big":100000000000000000000,"small":1e-7,"neg":-3.5,"frac":0.1},"post":true,"from":{"source":"inputs","line":29,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"$id":1,"_timestamp":2}],"ok":{"id":1,"timestamp":2},"post":true,"from":{"source":"inputs","line":30,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"ǅuro":1,"aʰb":2,"ªx":3}],"ok":{"ǆuro":1,"aʰb":2,"ªx":3},"post":true,"from":{"source":"inputs","line":31,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"ΣΣ":1,"Σ":2,"ΑΣΒ":3,"ΑΣ_Β":4}],"ok":{"σς":1,"σ":2,"ασβ":3,"αςΒ":4},"post":true,"from":{"source":"inputs","line":32,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"ß_test":1,"ǰ":2,"ﬃ":3,"ΐ":4}],"ok":{"ßTest":1,"ǰ":2,"ﬃ":3,"ΐ":4},"post":true,"from":{"source":"inputs","line":33,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"constructor":1,"prototype":2,"toString":3,"valueOf":4}],"ok":{"constructor":1,"prototype":2,"toString":3,"valueOf":4},"post":true,"from":{"source":"inputs","line":34,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[[{"a_b":1},[{"c_d":2},[{"e_f":3}]]]],"ok":[{"aB":1},[{"cD":2},[{"eF":3}]]],"post":true,"from":{"source":"inputs","line":35,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"MixedCASE_with-ALL_kinds123AndEmoji😀Here":1}],"ok":{"mixedCaseWithAllKinds123AndEmoji😀Here":1},"post":true,"from":{"source":"inputs","line":36,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"ŠŁ":1,"ẞ":2,"ﬀbar":3}],"ok":{"šł":1,"ß":2,"ﬀbar":3},"post":true,"from":{"source":"inputs","line":37,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"a­b":1,"x‍y":2,"über":3}],"ok":{"aB":1,"xY":2,"uBer":3},"post":true,"from":{"source":"inputs","line":38,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"🇪🇺flag":1,"#hash":2,"@mention":3}],"ok":{"🇪🇺Flag":1,"hash":2,"mention":3},"post":true,"from":{"source":"inputs","line":39,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"a/b\\c":1,"a:b;c,d":2,"a=b+c*d":3}],"ok":{"aBC":1,"aBCD":3},"post":true,"from":{"source":"inputs","line":40,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"userID":1,"userIDs":2,"URLValue":3,"aURL":4,"aURLs":5}],"ok":{"userId":1,"userIDs":2,"urlValue":3,"aUrl":4,"aUrLs":5},"post":true,"from":{"source":"inputs","line":41,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"alreadyCamel":1,"already_camel":2,"ALREADY_CAMEL":3,"already-camel":4,"Already Camel":5}],"ok":{"alreadyCamel":5},"post":true,"from":{"source":"inputs","line":42,"file":"rust/camel-case-rs/inputs.jsonl"}}
+{"fn":"toCamelCase","args":[{"k1":{"k2":[{"k3":{"k4":"v"}}]}}],"ok":{"k1":{"k2":[{"k3":{"k4":"v"}}]}},"post":true,"from":{"source":"inputs","line":43,"file":"rust/camel-case-rs/inputs.jsonl"}}
