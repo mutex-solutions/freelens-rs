@@ -47,7 +47,7 @@ cd formatduration-rs && cargo test
 
 ## CLI quick start
 
-Commands support `--output json|yaml|ndjson|table|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
+Commands support `--output json|yaml|ndjson|table|wide|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
 
 ```sh
 # Read and inspect
@@ -98,6 +98,8 @@ freelens port-forward svc/web -n shop 8080:80
 freelens cp ./local.txt shop/pod:/tmp/remote.txt
 freelens debug pod/checkout -n shop --image busybox:1.36
 ```
+
+For GitOps, `status` is read-only; `reconcile`, `sync`, and `refresh` are approval-gated GitOps actions.
 
 Every change builds an `ActionPlan` with a deterministic diff, risk, target identity, UID/resourceVersion preconditions, expiry, and a one-shot approval bound to the plan hash. Non-interactive execution without approval fails closed. Audit records are append-only JSONL with redacted metadata.
 
