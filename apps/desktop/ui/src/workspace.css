@@ -647,6 +647,7 @@ h2 b {
 .stat {
   display: flex;
   align-items: stretch;
+  justify-content: flex-start;
   flex-direction: column;
   gap: 4px;
   padding: 15px 17px;
@@ -680,10 +681,22 @@ h2 b {
   align-items: center;
   gap: 5px;
 }
-.stat small svg {
-  height: 13px;
-  width: 13px;
-  color: var(--ok);
+.dashboard .needs-review,
+.dashboard .warning-link {
+  color: var(--warn);
+}
+.dashboard .warning-link {
+  border-color: color-mix(in srgb, var(--warn) 36%, transparent);
+  background: var(--warn-soft);
+}
+.dashboard .heading,
+.dashboard .heading > .row,
+.overviewgrid .panel > .row:first-child {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.dashboard .heading > div {
+  min-width: 0;
 }
 .overviewgrid {
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
@@ -695,9 +708,30 @@ h2 b {
 .overviewgrid .panel > .row:first-child {
   margin-bottom: 10px;
 }
+.overviewgrid .change-activity {
+  grid-column: 1 / -1;
+}
+.overviewgrid .node-health {
+  table-layout: fixed;
+}
+.node-health th:first-child {
+  width: 31%;
+}
+.node-health th:last-child {
+  width: 12%;
+}
+.node-health button {
+  display: block;
+  text-align: left;
+  color: var(--accent);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .overviewgrid .compact-table td {
   padding: 7px 6px;
   white-space: nowrap;
+  vertical-align: middle;
 }
 .overviewgrid .compact-table th {
   font-size: 10px;
@@ -760,6 +794,64 @@ h2 b {
   color: var(--text);
   font-weight: 570;
 }
+.health-key,
+.health-key span,
+.usage-source {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 11.5px;
+}
+.health-key {
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  margin: 0 0 12px;
+}
+.dashboard .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.health-row {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr minmax(78px, auto) 65px 16px;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+  border-radius: 5px;
+  padding: 9px 4px;
+  width: 100%;
+  font-size: 12px;
+  white-space: normal;
+}
+.health-row > :nth-child(-n+2) {
+  text-align: left;
+}
+.health-labels {
+  padding-block: 6px;
+  font-size: 11px;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.health-labels,
+.health-row svg {
+  color: var(--text-muted);
+}
+.health-bar,
+.usage-track {
+  display: flex;
+  height: 8px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--border);
+}
+.more-namespaces {
+  margin-top: 6px;
+}
 .alertrow {
   width: 100%;
   display: flex;
@@ -793,8 +885,76 @@ h2 b {
   margin: 3px 0 0;
   font-size: 11.5px;
   line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
+.usage-source {
+  margin-right: auto;
+  background: var(--bg);
+  padding: 2px;
+  gap: 2px;
+  border-radius: 7px;
+}
+.usage-source button {
+  padding: 4px 10px;
+}
+.usage-source [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.dashboard .usage-grid {
+  margin: 14px 0 6px;
+}
+.usage-track {
+  height: 10px;
+  position: relative;
+  margin: 5px 0;
+  overflow: visible;
+}
+.usage-track span {
+  border-radius: inherit;
+  background: var(--chart-color);
+}
+.usage-track i {
+  position: absolute;
+  top: -2px;
+  height: 14px;
+  border-left: 2px solid var(--warn);
+}
+.dashboard .usage-chart svg,
+.dashboard .usage-start {
+  height: 46px;
+}
+.usage-start {
+  display: flex;
+  align-items: center;
+  color: var(--text-dim);
+}
+.usage-caption {
+  margin-right: 14px;
+}
+.request-key {
+  display: inline-block;
+}
+.request-key::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  margin: 0 6px 3px 0;
+  border-top: 2px dashed var(--warn);
+}
+.usage-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin: 12px 0;
+}
+.usage-note summary {
+  cursor: pointer;
+}
 .usage-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

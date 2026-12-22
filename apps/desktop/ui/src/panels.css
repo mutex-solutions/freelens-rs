@@ -433,6 +433,38 @@
     flex-wrap: wrap;
   }
 }
+@container (max-width:540px) {
+  .dashboard .usage-grid {
+    grid-template-columns: 1fr;
+  }
+  .health-row {
+    grid-template-columns: 1fr 85px 60px 14px;
+    gap: 5px;
+    padding-block: 7px;
+  }
+  .health-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 6px;
+  }
+  .health-labels > :nth-child(2),
+  .node-health tr > :last-child {
+    display: none;
+  }
+  .node-health th:first-child {
+    width: 29%;
+  }
+  .node-health th:nth-child(2) {
+    width: 26%;
+  }
+  .overviewgrid .node-health :is(th, td) {
+    padding-inline: 2px;
+    white-space: normal;
+  }
+  .node-health .badge {
+    padding-inline: 3px;
+  }
+}
 @media (max-width: 1160px) {
   .app-shell {
     --nav: 190px;
