@@ -143,7 +143,7 @@ pub enum Command {
     /// Inspect the audit log
     #[command(subcommand)]
     Audit(mutate::AuditCommand),
-    /// GitOps status (Flux / Argo CD) (read-only)
+    /// GitOps for Flux and Argo CD: read-only status and approval-gated actions
     #[command(subcommand)]
     Gitops(insights_cmd::GitopsCommand),
     /// Gateway API status (read-only)
@@ -463,4 +463,25 @@ async fn main() -> ExitCode {
 
 fn structured_reason(err: &CoreError) -> Option<String> {
     Some(err.reason())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::format::{OutputFormat, parse_output};
+
+    #[test]
+    fn quick_start_wide_example_parses() {
+        let cli = Cli::try_parse_from(["freelens", "get", "pods", "-n", "shop", "-o", "wide"])
+            .expect("parse quick-start example");
+        let Command::Get(args) = cli.command else {
+            panic!("expected get command");
+        };
+        assert_eq!(args.resource, "pods");
+        assert_eq!(cli.namespace.as_deref(), Some("shop"));
+        assert_eq!(
+            parse_output(cli.output.as_deref(), OutputFormat::Table).expect("parse output format"),
+            OutputFormat::Wide
+        );
+    }
 }

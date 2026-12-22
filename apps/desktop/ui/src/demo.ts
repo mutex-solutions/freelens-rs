@@ -228,15 +228,20 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
           warnings: [],
         },
       };
-    case "list_resources":
+    case "list_resources": {
+      let list = rows();
+      const field = typeof a.fieldSelector === "string" ? a.fieldSelector : "";
+      const nodeMatch = /^spec\.nodeName=(.+)$/.exec(field);
+      if (nodeMatch) list = list.filter((row) => row.columns?.node === nodeMatch[1]);
       return {
         context: identity,
-        items: rows(),
-        count: rows().length,
+        items: list,
+        count: list.length,
         all_namespaces: a.allNamespaces,
         namespace,
         descriptor: descriptor(key),
       };
+    }
     case "list_resource_kinds":
       return [...Object.keys(RESOURCE_VIEWS), "widgets.example.io"].map(descriptor);
     case "get_resource": {
@@ -368,26 +373,37 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         outcome: p.status,
         plan_id: p.plan_id,
       });
+      const isNodeDebug = String(p.plan_id) === "plan_demo_node_debug";
       return {
         ...p,
         approval_id: "demo",
         audit_event: audit[0],
         outcome: "simulated",
-        result: "No changes made.",
+        result: isNodeDebug
+          ? {
+              kind: "Pod",
+              name: "freelens-node-debug-demo",
+              namespace:
+                ((p.request as { manifest?: { metadata?: { namespace?: string } } }).manifest?.metadata
+                  ?.namespace) ?? "default",
+              updated: { metadata: { uid: "demo-node-debug-uid" } },
+            }
+          : "No changes made.",
       };
     }
     case "cost_estimate": {
       const hours = Number(a.hours ?? 730);
-      const total_cost =
-        (Number(a.cpuPriceHour ?? 0.04) * 12 + Number(a.memoryGibHour ?? 0.005) * 28) * hours;
+      const cpu_core_hour_price = Number(a.cpuPriceHour ?? 0.04);
+      const memory_gib_hour_price = Number(a.memoryGibHour ?? 0.005);
+      const total_cost = (cpu_core_hour_price * 12 + memory_gib_hour_price * 28) * hours;
       return {
         hours,
         total_cost,
         total_cpu_cores: 12,
         total_memory_gib: 28,
         pods: 128,
-        cpu_core_hour_price: 0.04,
-        memory_gib_hour_price: 0.005,
+        cpu_core_hour_price,
+        memory_gib_hour_price,
         namespaces: namespaces.map((namespace) => ({
           namespace,
           monthly_cost: total_cost / 12,
@@ -618,10 +634,95 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       ];
     case "plugin_run":
       return { stdout: JSON.stringify(a.args), stderr: "", exit_code: 0 };
+    case "node_debug_ready":
+      return { ready: true, phase: "Running" };
+    case "node_debug_cleanup":
+      return { deleted: true };
+    case "node_debug_plan": {
+      const p = {
+        plan_id: "plan_demo_node_debug",
+        plan_hash: "demo-node-debug-hash",
+        created_at: new Date().toISOString(),
+        expires_at: new Date(Date.now() + 300000).toISOString(),
+        context: identity,
+        request: {
+          action: "apply",
+          manifest: {
+            apiVersion: "v1",
+            kind: "Pod",
+            metadata: {
+              name: "freelens-node-debug-demo",
+              namespace: a.namespace,
+              labels: { "app.kubernetes.io/managed-by": "freelens-rust", "freelens.dev/node-debug": "true" },
+            },
+            spec: { nodeName: a.node, activeDeadlineSeconds: a.ttlSeconds, containers: [{ image: a.image }] },
+          },
+        },
+        targets: [{ kind: "Pod", namespace: a.namespace, name: "freelens-node-debug-demo" }],
+        preconditions: [],
+        diff: "+ node debug pod (demo)",
+        risk: "high",
+        summary: `create node debug pod for ${a.node} (demo)`,
+        status: "pending",
+      } as unknown as (typeof plans)[number];
+      plans.unshift(p);
+      return p;
+    }
+    case "assistant_validate_endpoint": {
+      const endpoint = String(a.endpoint ?? "").trim();
+      const allowHttp = Boolean(a.allowInsecureHttp);
+      const loopback = /localhost|127\.0\.0\.1/.test(endpoint);
+      if (endpoint.startsWith("http://") && !loopback && !allowHttp)
+        throw new Error(
+          "LLM endpoint uses plain HTTP. Enable “Allow unencrypted HTTP endpoint” in Preferences → Assistant (or use HTTPS; http:// is always allowed for localhost/loopback).",
+        );
+      if (!endpoint.startsWith("https://") && !endpoint.startsWith("http://"))
+        throw new Error("LLM endpoint must use https:// (or http:// with explicit opt-in)");
+      return { host: new URL(endpoint).host, chat_url: endpoint.replace(/\/+$/, "") + "/chat/completions" };
+    }
+    case "assistant_llm_key_status":
+      return { configured: false };
+    case "assistant_set_llm_key":
+      return { configured: Boolean(a.key) };
+    case "assistant_llm_test":
+      return { ok: true, host: "mock.local", model: a.model || "demo-model", latency_ms: 12, reply: "OK" };
+    case "assistant_llm_prepare":
+      return {
+        host: "mock.local",
+        chat_url: "https://mock.local/v1/chat/completions",
+        model: a.model || "demo-model",
+        payload: {
+          kind: a.kind,
+          question: a.question ?? "",
+          status: "Running",
+          ready: "1/1",
+          restarts: 0,
+          age: "1h",
+          resource: a.includeIdentifiers ? `${a.kind}/${a.name}` : null,
+          namespace: a.includeIdentifiers ? a.namespace : null,
+          observations: ["No critical findings in demo data"],
+          events: a.includeEvents ? ["Normal Scheduled: demo event"] : [],
+          logs_excerpt: a.includeLogs ? "demo log line" : null,
+          included_events: Boolean(a.includeEvents),
+          included_logs: Boolean(a.includeLogs),
+          included_identifiers: Boolean(a.includeIdentifiers),
+        },
+        messages: [
+          { role: "system", content: "Demo system prompt" },
+          { role: "user", content: `Question: ${a.question ?? ""}` },
+        ],
+      };
+    case "assistant_llm_send":
+      return {
+        content: "Demo model response: verify cluster state before acting.",
+        model: a.model || "demo-model",
+        usage: null,
+        truncated: false,
+      };
     case "update_check":
-      return { available: false, current_version: "0.1.3" };
+      return { available: false, current_version: "0.1.5" };
     case "app_version":
-      return "0.1.3";
+      return "0.1.5";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

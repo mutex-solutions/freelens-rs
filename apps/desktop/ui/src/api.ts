@@ -447,12 +447,14 @@ export async function apiListResources(
   kind: string,
   namespace: string | null,
   allNamespaces: boolean,
+  fieldSelector: string | null = null,
 ): Promise<ResourceListResult> {
   return invoke<ResourceListResult>("list_resources", {
     context,
     kind,
     namespace,
     allNamespaces,
+    fieldSelector,
   });
 }
 
@@ -684,4 +686,156 @@ export async function apiClearClusterSessions(): Promise<void> {
 
 export async function apiAppVersion(): Promise<string> {
   return invoke<string>("app_version");
+}
+
+export type LlmPayload = {
+  kind: string;
+  question: string;
+  status: string;
+  ready?: string | null;
+  restarts?: number | null;
+  age?: string | null;
+  resource?: string | null;
+  namespace?: string | null;
+  observations: string[];
+  events: string[];
+  logs_excerpt?: string | null;
+  included_events: boolean;
+  included_logs: boolean;
+  included_identifiers: boolean;
+};
+
+export type LlmPreview = {
+  host: string;
+  chat_url: string;
+  model: string;
+  payload: LlmPayload;
+  messages: { role: string; content: string }[];
+};
+
+export type LlmSendResult = {
+  content: string;
+  model: string;
+  usage?: unknown;
+  truncated: boolean;
+};
+
+export type LlmTestResult = {
+  ok: boolean;
+  host: string;
+  model: string;
+  latency_ms: number;
+  reply: string;
+};
+
+export async function apiAssistantLlmKeyStatus(
+  endpoint: string | null,
+  allowInsecureHttp: boolean,
+): Promise<{ configured: boolean }> {
+  return invoke<{ configured: boolean }>("assistant_llm_key_status", {
+    endpoint,
+    allowInsecureHttp,
+  });
+}
+
+export async function apiAssistantSetLlmKey(
+  key: string | null,
+  endpoint: string | null,
+  allowInsecureHttp: boolean,
+): Promise<{ configured: boolean }> {
+  return invoke<{ configured: boolean }>("assistant_set_llm_key", {
+    key,
+    endpoint,
+    allowInsecureHttp,
+  });
+}
+
+export async function apiAssistantValidateEndpoint(
+  endpoint: string,
+  allowInsecureHttp: boolean,
+): Promise<{ host: string; chat_url: string }> {
+  return invoke<{ host: string; chat_url: string }>("assistant_validate_endpoint", {
+    endpoint,
+    allowInsecureHttp,
+  });
+}
+
+export async function apiAssistantLlmPrepare(args: {
+  context: string | null;
+  kind: string;
+  name: string;
+  namespace: string;
+  question: string | null;
+  endpoint: string;
+  model: string;
+  includeEvents: boolean;
+  includeLogs: boolean;
+  includeIdentifiers: boolean;
+  allowInsecureHttp: boolean;
+}): Promise<LlmPreview> {
+  return invoke<LlmPreview>("assistant_llm_prepare", args);
+}
+
+export async function apiAssistantLlmSend(
+  endpoint: string,
+  model: string,
+  payload: LlmPayload,
+  allowInsecureHttp: boolean,
+): Promise<LlmSendResult> {
+  return invoke<LlmSendResult>("assistant_llm_send", {
+    endpoint,
+    model,
+    payload,
+    allowInsecureHttp,
+  });
+}
+
+export async function apiAssistantLlmTest(
+  endpoint: string,
+  model: string,
+  allowInsecureHttp: boolean,
+): Promise<LlmTestResult> {
+  return invoke<LlmTestResult>("assistant_llm_test", { endpoint, model, allowInsecureHttp });
+}
+
+export async function apiNodeDebugPlan(args: {
+  context: string | null;
+  node: string;
+  namespace: string;
+  image: string;
+  ttlSeconds: number;
+}): Promise<ActionPlan> {
+  return invoke<ActionPlan>("node_debug_plan", args);
+}
+
+export async function apiNodeDebugReady(
+  context: string | null,
+  namespace: string,
+  pod: string,
+  uid: string,
+  node: string,
+): Promise<{ ready: boolean; phase: string }> {
+  return invoke<{ ready: boolean; phase: string }>("node_debug_ready", {
+    context,
+    namespace,
+    pod,
+    uid,
+    node,
+  });
+}
+
+export async function apiNodeDebugCleanup(
+  context: string | null,
+  namespace: string,
+  pod: string,
+  uid: string,
+  node: string,
+): Promise<{ deleted: boolean }> {
+  return invoke<{ deleted: boolean }>("node_debug_cleanup", {
+    context,
+    namespace,
+    pod,
+    uid,
+    node,
+  });
 }

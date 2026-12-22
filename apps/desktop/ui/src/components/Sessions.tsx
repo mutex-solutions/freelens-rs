@@ -93,8 +93,8 @@ export const Logs = observer(function Logs({
         .join("\n")
     : text;
   return (
-    <div className="toolstack">
-      <div className="tools">
+    <div className="toolstack log-toolstack">
+      <div className="tools logs-controls">
         <select aria-label="Container" value={container} onChange={(e) => pick(e.target.value)}>
           <option value="">Default container</option>
           {info.data?.map((x) => (
@@ -137,22 +137,75 @@ export const Logs = observer(function Logs({
       <small>
         {namespace}/{pod} · {status}
       </small>
-      <pre ref={ref} className="output" style={{ whiteSpace: wrap ? "pre-wrap" : "pre" }}>
+      <pre
+        ref={ref}
+        className="output"
+        style={{
+          whiteSpace: wrap ? "pre-wrap" : "pre",
+          overflowWrap: wrap ? "anywhere" : undefined,
+          wordBreak: wrap ? "break-word" : undefined,
+        }}
+      >
         {lines || "No matching output"}
       </pre>
     </div>
   );
 });
 
-type Session = { context: string; namespace?: string; pod?: string; container?: string; shell?: string };
-const Console = observer(function Console({ session }: { session: Session }) {
+type Session = {
+  context: string;
+  namespace?: string;
+  pod?: string;
+  container?: string;
+  shell?: string;
+  host?: boolean;
+  hostUid?: string;
+  hostNode?: string;
+};
+const Console = observer(function Console({ session, nodeName }: { session: Session; nodeName?: string }) {
   const element = useRef<HTMLDivElement>(null);
   const terminal = useRef<XTerm | null>(null);
+  const cleanedRef = useRef(false);
+  const cleanupTimerRef = useRef<number | undefined>(undefined);
   const [status, set] = useState("Connecting…");
   useEffect(() => {
+    if (cleanupTimerRef.current !== undefined) {
+      clearTimeout(cleanupTimerRef.current);
+      cleanupTimerRef.current = undefined;
+    }
+    cleanedRef.current = false;
     let active = true;
     let stop: (() => void) | undefined;
     let resize: ResizeObserver | undefined;
+    const cleanupNodePod = async (announce: boolean) => {
+      if (
+        !session.host ||
+        !session.namespace ||
+        !session.pod ||
+        !session.hostUid ||
+        !session.hostNode
+      )
+        return;
+      if (cleanedRef.current) return;
+      cleanedRef.current = true;
+      try {
+        await invoke("node_debug_cleanup", {
+          context: session.context,
+          namespace: session.namespace,
+          pod: session.pod,
+          uid: session.hostUid,
+          node: session.hostNode,
+        });
+        if (active && announce)
+          set((previous) =>
+            previous.includes("debug Pod") ? previous : `${previous} · debug Pod cleaned up`,
+          );
+      } catch (cleanupError) {
+        const message = errorMessage(cleanupError);
+        if (active) set(`Node debug cleanup failed · ${message}`);
+        d.notify(`Node debug Pod cleanup failed: ${message}`);
+      }
+    };
     void (async () => {
       const [{ Terminal }, { FitAddon }] = await Promise.all([
         import("@xterm/xterm"),
@@ -184,9 +237,13 @@ const Console = observer(function Console({ session }: { session: Session }) {
           if (msg.done) {
             done = true;
             set(msg.error || `Exited · ${msg.exit_code ?? "unknown"}`);
+            void cleanupNodePod(true);
           }
         },
-        (e) => set(errorMessage(e)),
+        (e) => {
+          set(errorMessage(e));
+          void cleanupNodePod(true);
+        },
         (terminalId) => {
           set("Connected");
           term.focus();
@@ -209,6 +266,7 @@ const Console = observer(function Console({ session }: { session: Session }) {
       );
     })().catch((e) => {
       if (active) set("Terminal unavailable · " + errorMessage(e));
+      void cleanupNodePod(true);
     });
     return () => {
       active = false;
@@ -216,13 +274,27 @@ const Console = observer(function Console({ session }: { session: Session }) {
       stop?.();
       terminal.current?.dispose();
       terminal.current = null;
+      if (session.host) {
+        if (cleanupTimerRef.current !== undefined) clearTimeout(cleanupTimerRef.current);
+        cleanupTimerRef.current = window.setTimeout(
+          () => {
+            cleanupTimerRef.current = undefined;
+            void cleanupNodePod(false);
+          },
+          stop ? 0 : 800,
+        );
+      }
     };
   }, [session]);
   return (
     <div className="toolstack">
       <div className="tools">
         <strong>
-          {session.pod ? `${session.context} · ${session.namespace}/${session.pod}` : "Local shell"}
+          {session.host
+            ? `Node shell · ${nodeName ?? session.pod} · privileged host namespaces`
+            : session.pod
+              ? `${session.context} · ${session.namespace}/${session.pod}`
+              : "Local shell"}
         </strong>
         <small>{status}</small>
         <button onClick={() => copy(terminal.current?.getSelection() || "")}>Copy</button>
@@ -242,7 +314,23 @@ const Console = observer(function Console({ session }: { session: Session }) {
     </div>
   );
 });
-export const Terminal = observer(function Terminal({ item, containers = [] }: Partial<Tool>) {
+const NodeConsole = observer(function NodeConsole({
+  nodeShell,
+}: {
+  nodeShell: NonNullable<Tool["nodeShell"]>;
+}) {
+  const [session] = useState<Session>(() => ({
+    context: nodeShell.context,
+    namespace: nodeShell.namespace,
+    pod: nodeShell.pod,
+    container: nodeShell.container,
+    host: true,
+    hostUid: nodeShell.uid,
+    hostNode: nodeShell.node,
+  }));
+  return <Console session={session} nodeName={nodeShell.node} />;
+});
+export const Terminal = observer(function Terminal({ item, containers = [], nodeShell }: Partial<Tool>) {
   const [remote, setRemote] = useState(!!item);
   const [ns, setNs] = useState(item?.namespace || s.namespace || "default");
   const [pod, choose] = useState(item?.name || "");
@@ -252,9 +340,11 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
   const [session, set] = useState<Session>();
   const context = s.selectedContext;
   const pods = useQuery(
-    async () => (remote ? (await apiListResources(context, "pods", ns, false)).items : []),
-    [context, remote, ns],
+    async () =>
+      nodeShell || !remote ? [] : (await apiListResources(context, "pods", ns, false)).items,
+    [context, remote, ns, nodeShell],
   );
+  if (nodeShell) return <NodeConsole nodeShell={nodeShell} />;
   if (session) return <Console session={session} />;
   return (
     <div className="sessionform">

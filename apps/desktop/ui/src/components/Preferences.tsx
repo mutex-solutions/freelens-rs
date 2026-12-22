@@ -3,11 +3,11 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { observer } from "mobx-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { stringify } from "yaml";
 import { desk as d, label, palette, routes, type Preferences, type Theme } from "../workspace";
 import { store } from "../store";
-import { invoke } from "../api";
+import { invoke, apiAssistantLlmTest, apiAssistantValidateEndpoint, errorMessage } from "../api";
 import { fail, download } from "../live";
 const sections: Record<string, [keyof Preferences, string, number?, number?][]> = {
   Updates: [],
@@ -33,6 +33,7 @@ const sections: Record<string, [keyof Preferences, string, number?, number?][]> 
   ],
   Marketplace: [["catalogPath", "Local catalog path"]],
   Personalization: [],
+  Assistant: [],
   Proxy: [
     ["proxy", "HTTPS proxy"],
     ["allowUntrustedCAs", "Allow untrusted certificate authorities (unsafe)"],
@@ -145,6 +146,238 @@ const Themes = observer(function Themes() {
     </>
   );
 });
+
+const AssistantSettings = observer(function AssistantSettings() {
+  const p = d.prefs;
+  const openai = p.assistantMode === "openai";
+  const [endpointDraft, setEndpointDraft] = useState(p.assistantEndpoint);
+  const [modelDraft, setModelDraft] = useState(p.assistantModel);
+  const [allowInsecureDraft, setAllowInsecureDraft] = useState(p.assistantAllowInsecureHttp);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [saveError, setSaveError] = useState("");
+  const [keyDraft, setKeyDraft] = useState("");
+  const [keyBusy, setKeyBusy] = useState(false);
+  const [keyMessage, setKeyMessage] = useState("");
+  const [testBusy, setTestBusy] = useState(false);
+  const [testResult, setTestResult] = useState<string>("");
+  const [testError, setTestError] = useState("");
+  useEffect(() => {
+    setEndpointDraft(p.assistantEndpoint);
+    setModelDraft(p.assistantModel);
+    setAllowInsecureDraft(p.assistantAllowInsecureHttp);
+  }, [p.assistantEndpoint, p.assistantModel, p.assistantAllowInsecureHttp]);
+  useEffect(() => {
+    if (openai)
+      void store.refreshLlmKeyStatus(
+        p.assistantEndpoint || null,
+        p.assistantAllowInsecureHttp,
+      );
+  }, [openai, p.assistantEndpoint, p.assistantAllowInsecureHttp]);
+  const savedEndpoint = p.assistantEndpoint;
+  const dirty =
+    endpointDraft.trim() !== savedEndpoint ||
+    modelDraft.trim() !== p.assistantModel ||
+    allowInsecureDraft !== p.assistantAllowInsecureHttp;
+  const draftIsInsecureHttp = /^http:\/\//i.test(endpointDraft.trim());
+  const saveSettings = () => {
+    if (saveBusy) return;
+    setSaveBusy(true);
+    setSaveMessage("");
+    setSaveError("");
+    const endpoint = endpointDraft.trim();
+    const model = modelDraft.trim();
+    if (!model) {
+      setSaveError("Model is required.");
+      setSaveBusy(false);
+      return;
+    }
+    apiAssistantValidateEndpoint(endpoint, allowInsecureDraft)
+      .then((validated) => {
+        d.set({
+          assistantEndpoint: endpoint,
+          assistantModel: model,
+          assistantAllowInsecureHttp: allowInsecureDraft,
+        });
+        setEndpointDraft(endpoint);
+        setModelDraft(model);
+        setSaveMessage(`Endpoint validated: ${validated.host}`);
+        return store.refreshLlmKeyStatus(endpoint, allowInsecureDraft);
+      })
+      .catch((err) => setSaveError(errorMessage(err)))
+      .finally(() => setSaveBusy(false));
+  };
+  return (
+    <>
+      <p>
+        Local mode collects evidence and a copyable prompt only. OpenAI-compatible mode lets you
+        explicitly preview and send a redacted, allowlisted payload to your configured endpoint.
+      </p>
+      <label className="setting">
+        Assistant mode
+        <select
+          value={p.assistantMode}
+          onChange={(e) =>
+            d.set({ assistantMode: e.target.value === "openai" ? "openai" : "local" })
+          }
+        >
+          <option value="local">Local only (no model)</option>
+          <option value="openai">OpenAI-compatible endpoint</option>
+        </select>
+      </label>
+      {openai ? (
+        <>
+          <label className="setting">
+            Base URL
+            <input
+              value={endpointDraft}
+              onChange={(e) => setEndpointDraft(e.target.value)}
+              placeholder="https://api.openai.com/v1"
+              spellCheck={false}
+            />
+          </label>
+          <p className="subtle">
+            HTTPS is recommended; plain http:// is always allowed for localhost/loopback, or for other
+            hosts when you enable the insecure-HTTP opt-in below. Base URL usually ends with{" "}
+            <code>/v1</code>; use an endpoint compatible with <code>/chat/completions</code>. Settings
+            are validated before saving and are not auto-persisted while typing.
+          </p>
+          <label className="setting">
+            Model
+            <input
+              value={modelDraft}
+              onChange={(e) => setModelDraft(e.target.value)}
+              placeholder="gpt-4o-mini"
+              spellCheck={false}
+            />
+          </label>
+          <label className="setting">
+            Allow unencrypted HTTP endpoint
+            <input
+              type="checkbox"
+              checked={allowInsecureDraft}
+              onChange={(e) => setAllowInsecureDraft(e.target.checked)}
+            />
+          </label>
+          {allowInsecureDraft || (draftIsInsecureHttp && !/localhost|127\.0\.0\.1/.test(endpointDraft)) ? (
+            <p className="hint-line">
+              Warning: plain HTTP sends prompts and any session API key in cleartext over the network.
+              Only enable this for a trusted local/LAN endpoint you control.
+            </p>
+          ) : null}
+          <div className="tools">
+            <button className="btn btn-primary" disabled={saveBusy || !dirty} onClick={saveSettings}>
+              {saveBusy ? "Validating…" : "Save endpoint settings"}
+            </button>
+            <span className="subtle">
+              Saved endpoint: {savedEndpoint ? `${savedEndpoint} · ${p.assistantModel || "no model"}` : "not configured"}
+            </span>
+          </div>
+          {saveMessage ? <p className="subtle">{saveMessage}</p> : null}
+          {saveError ? <p className="error-text">{saveError}</p> : null}
+          <h3>Session API key</h3>
+          <p className="subtle">
+            Held only in memory for this app session and bound to the saved endpoint origin; changing
+            providers requires re-entering it. Never written to preferences, logs, or localStorage.
+            Leave empty for local endpoints that do not require authentication.
+          </p>
+          <div className="tools">
+            <input
+              type="password"
+              autoComplete="off"
+              value={keyDraft}
+              onChange={(e) => setKeyDraft(e.target.value)}
+              placeholder="Paste API key (not saved to disk)"
+              aria-label="Session API key"
+            />
+            <button
+              className="btn"
+              disabled={keyBusy || dirty || !savedEndpoint || keyDraft.trim() === ""}
+              title={dirty ? "Save endpoint settings first" : undefined}
+              onClick={() => {
+                setKeyBusy(true);
+                setKeyMessage("");
+                store
+                  .setLlmKey(keyDraft, savedEndpoint, p.assistantAllowInsecureHttp)
+                  .then(() => {
+                    setKeyDraft("");
+                    setKeyMessage("Session key saved for this endpoint origin.");
+                  })
+                  .catch((err) => setKeyMessage(errorMessage(err)))
+                  .finally(() => setKeyBusy(false));
+              }}
+            >
+              Save session key
+            </button>
+            <button
+              className="btn"
+              disabled={keyBusy || store.llmKeyConfigured !== true}
+              onClick={() => {
+                setKeyBusy(true);
+                setKeyMessage("");
+                store
+                  .setLlmKey(null, null, p.assistantAllowInsecureHttp)
+                  .then(() => setKeyMessage("Session key cleared."))
+                  .catch((err) => setKeyMessage(errorMessage(err)))
+                  .finally(() => setKeyBusy(false));
+              }}
+            >
+              Clear key
+            </button>
+            <span className="subtle">
+              Status: {store.llmKeyConfigured === true ? "configured for this endpoint" : "no session key for this endpoint"}
+            </span>
+          </div>
+          {dirty ? (
+            <p className="hint-line">Save endpoint settings before saving a key or testing.</p>
+          ) : null}
+          {keyMessage ? <p className="subtle">{keyMessage}</p> : null}
+          <h3>Connection test</h3>
+          <div className="tools">
+            <button
+              className="btn"
+              disabled={testBusy || dirty || !savedEndpoint || !p.assistantModel.trim()}
+              onClick={() => {
+                setTestBusy(true);
+                setTestResult("");
+                setTestError("");
+                apiAssistantLlmTest(
+                  savedEndpoint,
+                  p.assistantModel.trim(),
+                  p.assistantAllowInsecureHttp,
+                )
+                  .then((result) =>
+                    setTestResult(
+                      `Connected to ${result.host} · ${result.model} · ${result.latency_ms} ms · reply: ${result.reply}`,
+                    ),
+                  )
+                  .catch((err) => setTestError(errorMessage(err)))
+                  .finally(() => setTestBusy(false));
+              }}
+            >
+              {testBusy ? "Testing…" : "Test connection"}
+            </button>
+            <button className="link" onClick={() => store.setView("assistant")}>
+              Open Troubleshooting
+            </button>
+          </div>
+          {testResult ? <p className="subtle">{testResult}</p> : null}
+          {testError ? <p className="error-text">{testError}</p> : null}
+          <p className="subtle">
+            Test connection sends a synthetic “reply OK” request only; no cluster data or evidence is
+            included. Request bodies are not streamed in this version (timeout 60 s).
+          </p>
+        </>
+      ) : (
+        <p className="subtle">
+          Assistant remains offline: it reads cluster evidence and builds a copyable prompt, but no
+          model or external request is used.
+        </p>
+      )}
+    </>
+  );
+});
+
 export const PreferencesView = observer(function PreferencesView() {
   const section = d.prefsSection;
   const choose = (key: string) => d.setPrefsSection(key);
@@ -198,6 +431,7 @@ export const PreferencesView = observer(function PreferencesView() {
             );
           })}
           {section === "Personalization" && <Themes />}
+          {section === "Assistant" && <AssistantSettings />}
           {section === "App" && (
             <>
               <h3>Hotbar</h3>

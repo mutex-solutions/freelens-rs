@@ -3,17 +3,25 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { Logs } from "./Sessions";
+import { PanelBottom, PanelRight } from "lucide-react";
 import { Editor } from "./Editor";
 import { Inspect, Metrics } from "./Inspect";
 import { ReleaseFiles } from "./Registry";
 import { desk } from "../workspace";
 import { runInAction } from "mobx";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { observer } from "mobx-react";
-import type { ResourceSummary } from "../api";
+import {
+  apiListResources,
+  apiNodeDebugPlan,
+  errorMessage,
+  type ResourceSummary,
+} from "../api";
 import { store } from "../store";
 import type { DetailTab } from "../store";
 import { DIAGNOSABLE_KINDS } from "../views";
+import { useQuery } from "../live";
+import { matchesSummary } from "../format";
 import {
   asRecord,
   formatTimestamp,
@@ -29,18 +37,20 @@ import {
 } from "../format";
 import { Badge } from "./Badge";
 import { DiffView } from "./DiffView";
-import { ErrorState, LoadingState } from "./StateViews";
+import { EmptyState, ErrorState, LoadingState } from "./StateViews";
 
 function PanelShell({
   title,
   subtitle,
   children,
   headerExtra,
+  fill = false,
 }: {
   title: string;
   subtitle?: string;
   children: ReactNode;
   headerExtra?: ReactNode;
+  fill?: boolean;
 }) {
   return (
     <>
@@ -53,6 +63,14 @@ function PanelShell({
           {headerExtra}
           <button
             className="icon-btn"
+            onClick={() => desk.toggleDetailDock()}
+            aria-label={desk.detailDock === "right" ? "Dock details to bottom" : "Dock details to the right"}
+            title={desk.detailDock === "right" ? "Dock to bottom" : "Dock to right"}
+          >
+            {desk.detailDock === "right" ? <PanelBottom /> : <PanelRight />}
+          </button>
+          <button
+            className="icon-btn"
             onClick={() => store.clearSelection()}
             aria-label="Close details"
             title="Close details"
@@ -61,7 +79,7 @@ function PanelShell({
           </button>
         </div>
       </div>
-      <div className="detail-body">{children}</div>
+      <div className={"detail-body" + (fill ? " detail-body-fill" : "")}>{children}</div>
     </>
   );
 }
@@ -126,7 +144,265 @@ function CompactEventTable({ items, clickable = false }: { items: ResourceSummar
   );
 }
 
+
+const NodeShellDialog = observer(function NodeShellDialog({
+  node,
+  defaultNamespace,
+  onClose,
+}: {
+  node: string;
+  defaultNamespace: string;
+  onClose: () => void;
+}) {
+  const [namespace, setNamespace] = useState(defaultNamespace);
+  const [image, setImage] = useState("busybox:1.36");
+  const [minutes, setMinutes] = useState(30);
+  const [confirmed, setConfirmed] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <div className="modal-overlay" role="presentation">
+      <form
+        className="modal action-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Node debug shell"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!confirmed || busy) return;
+          setBusy(true);
+          setError("");
+          apiNodeDebugPlan({
+            context: store.selectedContext || null,
+            node,
+            namespace: namespace.trim(),
+            image: image.trim(),
+            ttlSeconds: Math.round(minutes * 60),
+          })
+            .then((plan) => {
+              onClose();
+              store.openApprovalModal(plan);
+            })
+            .catch((err) => setError(errorMessage(err)))
+            .finally(() => setBusy(false));
+        }}
+      >
+        <div className="modal-header">
+          <div>
+            <h2>Node debug shell · {node}</h2>
+            <div className="modal-sub">Approval-gated privileged debug Pod (Linux nodes only)</div>
+          </div>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            disabled={busy}
+            aria-label="Close node shell dialog"
+          >
+            ✕
+          </button>
+        </div>
+        <div className="modal-body">
+          <div className="alert alert-error">
+            <strong>High risk:</strong> this creates a privileged Pod with host PID/network/IPC and root
+            access to the node through <code>nsenter</code>. It grants host root equivalent access. The
+            Pod has no service-account token, is scheduled only on this node, and is stopped by an active
+            deadline. Closing the shell deletes the Pod; if the app crashes, the Pod stops at its deadline
+            and may need manual cleanup. Cluster Pod Security must allow privileged Pods in the chosen
+            namespace, and the image must contain <code>nsenter</code> (default busybox includes it on
+            standard images; use your own trusted image if your cluster requires it).
+          </div>
+          <p className="hint-line">
+            Next you will review the exact manifest in the normal approval dialog. Nothing is created
+            until you approve and execute that plan.
+          </p>
+          <div className="form-grid">
+            <label>
+              Namespace
+              <input
+                required
+                value={namespace}
+                onChange={(event) => setNamespace(event.target.value)}
+                placeholder="default"
+              />
+            </label>
+            <label>
+              Debug image
+              <input
+                required
+                value={image}
+                onChange={(event) => setImage(event.target.value)}
+                placeholder="busybox:1.36"
+                spellCheck={false}
+              />
+            </label>
+            <label>
+              Active deadline (minutes)
+              <input
+                type="number"
+                min={5}
+                max={240}
+                required
+                value={minutes}
+                onChange={(event) => setMinutes(Number(event.target.value))}
+              />
+            </label>
+          </div>
+          <label className="check-row">
+            <input
+              type="checkbox"
+              checked={confirmed}
+              onChange={(event) => setConfirmed(event.target.checked)}
+            />
+            I understand this grants host root equivalent access on {node} through a privileged debug Pod.
+          </label>
+          {error ? (
+            <div className="alert alert-error" role="alert">
+              {error}
+            </div>
+          ) : null}
+        </div>
+        <div className="modal-footer">
+          <button type="button" className="btn" onClick={onClose} disabled={busy}>
+            Cancel
+          </button>
+          <span className="flex-spacer" />
+          <button type="submit" className="btn btn-primary" disabled={busy || !confirmed}>
+            {busy ? "Creating plan…" : "Create approval plan…"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+});
+
+
+const NodePods = observer(function NodePods({ nodeName }: { nodeName: string }) {
+  const [q, setQ] = useState("");
+  const [namespace, setNamespace] = useState("");
+  const [status, setStatus] = useState("");
+  const ctx = store.selectedContext;
+  const { data, error, busy, reload } = useQuery(
+    () => apiListResources(ctx, "pods", null, true, `spec.nodeName=${nodeName}`),
+    [ctx, nodeName, desk.refresh],
+  );
+  const rows = data?.items ?? [];
+  const namespaces = [...new Set(rows.map((row) => row.namespace).filter(Boolean) as string[])].sort();
+  const statuses = [...new Set(rows.map((row) => row.status).filter(Boolean))].sort();
+  const filtered = rows.filter(
+    (row) =>
+      (!namespace || row.namespace === namespace) &&
+      (!status || row.status === status) &&
+      matchesSummary(row, q),
+  );
+  return (
+    <div className="tab-body node-pods">
+      <div className="tools node-pods-tools">
+        <input
+          className="search-input"
+          type="search"
+          aria-label="Filter pods on node"
+          placeholder="Filter pods on this node…"
+          value={q}
+          onChange={(event) => setQ(event.target.value)}
+        />
+        <select
+          className="filter-select"
+          aria-label="Filter pods on node by namespace"
+          value={namespace}
+          onChange={(event) => setNamespace(event.target.value)}
+        >
+          <option value="">All namespaces</option>
+          {namespaces.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+        <select
+          className="filter-select"
+          aria-label="Filter pods on node by status"
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
+        >
+          <option value="">All statuses</option>
+          {statuses.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+        <button className="btn" onClick={reload} disabled={busy}>
+          {busy ? "Refreshing…" : "Refresh"}
+        </button>
+        <button className="link" onClick={() => store.showPodsForNode(nodeName)}>
+          Open in Pods view →
+        </button>
+      </div>
+      {error ? (
+        <ErrorState message={error} onRetry={reload} />
+      ) : busy && !data ? (
+        <LoadingState label="Loading pods on node…" />
+      ) : !filtered.length ? (
+        <EmptyState
+          title={rows.length ? "No matching pods" : "No pods scheduled on this node"}
+          hint={
+            rows.length
+              ? "Change the namespace, status or search filter."
+              : "The node has no pods in the current cluster state."
+          }
+        />
+      ) : (
+        <div className="table-wrap">
+          <table className="compact-table node-pods-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Namespace</th>
+                <th>Status</th>
+                <th>Ready</th>
+                <th>Restarts</th>
+                <th>Age</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((row) => (
+                <tr
+                  key={row.uid ?? `${row.namespace}/${row.name}`}
+                  className="clickable"
+                  onClick={() => void store.openSummary(row, "pods")}
+                >
+                  <td className="cell-name" title={row.name}>
+                    <button
+                      className="link"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        void store.openSummary(row, "pods");
+                      }}
+                    >
+                      {row.name}
+                    </button>
+                  </td>
+                  <td>{row.namespace ?? "—"}</td>
+                  <td>
+                    <Badge tone={statusTone(row.status)}>{row.status || "—"}</Badge>
+                  </td>
+                  <td>{row.ready ?? "—"}</td>
+                  <td>{row.restarts != null ? String(row.restarts) : "—"}</td>
+                  <td>{row.age}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <small className="subtle">
+            {filtered.length}
+            {filtered.length !== rows.length ? ` / ${rows.length}` : ""} pods · field selector{" "}
+            <code>spec.nodeName={nodeName}</code>
+          </small>
+        </div>
+      )}
+    </div>
+  );
+});
+
 const ResourceDetail = observer(function ResourceDetail() {
+  const [nodeShellOpen, setNodeShellOpen] = useState(false);
   const detail = store.detail;
   const summary = detail?.summary ?? store.selectedSummary;
   if (!summary) return null;
@@ -140,6 +416,7 @@ const ResourceDetail = observer(function ResourceDetail() {
   const tabs: { id: DetailTab; label: string }[] = [];
   if (detail) {
     tabs.push({ id: "overview", label: "Overview" });
+    if (isNode) tabs.push({ id: "pods", label: "Pods" });
     if (kind !== "Secret") tabs.push({ id: "yaml", label: "YAML" }, { id: "json", label: "JSON" });
     if (isPod || isNode) tabs.push({ id: "metrics", label: "Metrics" });
     tabs.push({ id: "events", label: `Events (${detail.events.length})` });
@@ -148,7 +425,9 @@ const ResourceDetail = observer(function ResourceDetail() {
   }
 
   return (
+    <>
     <PanelShell
+      fill={store.detailTab === "logs" && isPod}
       title={summary.name}
       subtitle={`${kind}${summary.namespace ? ` · ${summary.namespace}` : " · cluster-scoped"}`}
       headerExtra={
@@ -262,6 +541,15 @@ const ResourceDetail = observer(function ResourceDetail() {
                 Drain…
               </button>
             ) : null}
+            {isNode ? (
+              <button
+                className="btn"
+                title="Approval-gated privileged debug Pod shell on this node (Linux only)"
+                onClick={() => setNodeShellOpen(true)}
+              >
+                Node shell…
+              </button>
+            ) : null}
             <button
               className="btn btn-danger"
               onClick={() => store.requestDelete(detail.summary, plural, kind)}
@@ -286,6 +574,7 @@ const ResourceDetail = observer(function ResourceDetail() {
           </div>
 
           {store.detailTab === "overview" && <Inspect detail={detail} />}
+          {store.detailTab === "pods" && isNode ? <NodePods nodeName={summary.name} /> : null}
           {store.detailTab === "metrics" && <Metrics detail={detail} />}
           {kind !== "Secret" && store.detailTab === "yaml" ? (
             <div className="tab-body">
@@ -326,9 +615,9 @@ const ResourceDetail = observer(function ResourceDetail() {
           ) : null}
 
           {store.detailTab === "logs" && isPod ? (
-            <div className="tab-body">
+            <div className="tab-body detail-logs">
               <button
-                className="btn"
+                className="btn detail-logs-move"
                 onClick={() => {
                   desk.open({
                     type: "logs",
@@ -432,6 +721,14 @@ const ResourceDetail = observer(function ResourceDetail() {
         </>
       ) : null}
     </PanelShell>
+    {isNode && nodeShellOpen ? (
+      <NodeShellDialog
+        node={summary.name}
+        defaultNamespace={store.namespace || "default"}
+        onClose={() => setNodeShellOpen(false)}
+      />
+    ) : null}
+    </>
   );
 });
 

@@ -38,11 +38,13 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use tokio::sync::broadcast;
 
 pub mod assistant;
+pub mod assistant_llm;
 pub mod helm_ext;
 pub mod interface;
 pub mod kubeconfig_saved;
 pub mod logs_stream;
 pub mod marketplace;
+pub mod node_debug;
 pub mod port_forward;
 pub mod preferences;
 pub mod templates;
@@ -511,6 +513,7 @@ pub async fn list_resources(
     kind: String,
     namespace: Option<String>,
     all_namespaces: Option<bool>,
+    field_selector: Option<String>,
 ) -> ApiResult<Value> {
     let session = connect(context, None).await?;
     let catalog = ResourceCatalog::discover(session.client()).await?;
@@ -522,13 +525,21 @@ pub async fn list_resources(
     } else {
         None
     };
-    let listed = core_list_resources(
-        &session,
-        &descriptor,
-        effective_ns.as_deref(),
-        &ResourceQuery::default(),
-    )
-    .await?;
+    let field_selector = non_empty(field_selector);
+    if field_selector
+        .as_deref()
+        .is_some_and(|value| value.len() > 1024)
+    {
+        return Err(util::invalid_argument(
+            "field_selector must be at most 1024 characters",
+        ));
+    }
+    let query = ResourceQuery {
+        field_selector,
+        ..ResourceQuery::default()
+    };
+    let listed =
+        core_list_resources(&session, &descriptor, effective_ns.as_deref(), &query).await?;
     let now = Utc::now();
     let mut items = Vec::with_capacity(listed.items().len());
     for object in listed.items() {

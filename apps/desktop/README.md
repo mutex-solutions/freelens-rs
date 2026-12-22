@@ -35,7 +35,7 @@ Backend command modules live in `src-tauri/src/commands/`:
 - `port_forward.rs` — `kubectl port-forward` process manager with free local port selection and readiness polling
 - `helm_ext.rs` — Helm repositories, chart search, history, values, manifest, template
 - `templates.rs` — 16 built-in Kubernetes YAML templates plus user templates
-- `assistant.rs` — offline resource/context/prompt builder (no external network calls)
+- `assistant.rs` — local resource/context/prompt builder; `assistant_llm.rs` — optional OpenAI-compatible endpoint client (HTTPS, loopback HTTP, or explicit insecure-HTTP opt-in; origin-bound session key, redacted allowlisted preview, no streaming; no external calls unless configured and confirmed)
 - `kubeconfig_saved.rs` — validated private kubeconfig copies under the state directory
 - `marketplace.rs` — extension catalog browsing/install and signature verification
 - `util.rs` — shared helpers and structured `ApiError` mapping
@@ -92,7 +92,7 @@ Added desktop commands:
 - Inspector with Overview, YAML (Monaco editor with draft diff), Events, Logs, Metrics, and Diagnose tabs; actions include delete, scale, restart, cordon/uncordon, drain, debug, exec, port forward, Helm, and GitOps patches, all through plan → approval → execute.
 - Helm releases and repositories/charts/templates/history/values/manifest; GitOps/Gateway/Security/Cost views; Approvals and Audit views.
 - Extensions manager/marketplace with sandboxed UI frame, permission display, verification, and install/enable/remove; Plugins view with placeholder form, argv preview, mutating confirmation, and bounded output.
-- Preferences (eight sections), eight themes plus light/dark and custom YAML import/export, Templates/Create Resource, Port Forwards, full-page and dock terminals, log streaming, and local Assistant context builder.
+- Preferences (nine sections), eight themes plus light/dark and custom YAML import/export, Templates/Create Resource, Port Forwards, full-page and dock terminals, log streaming, and local Assistant context builder with optional explicit OpenAI-compatible requests.
 - Responsive narrow layout, reduced-motion support, and keyboard navigation. See `ui/DESIGN.md` for the design system and keyboard map.
 
 ## Verification
@@ -114,5 +114,12 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 - Local YAML validation checks syntax and identity only; the API server remains authoritative.
 - Saved kubeconfigs are previewed by path until added to the host `KUBECONFIG`; watch uses two-second polling; logs, terminal, port-forward, and Helm repository actions require `kubectl`/`helm`; port-forward exit is detected lazily.
 - Extension WASM modules are verified by `freelens-extensions` but the desktop UI does not execute WASM; extension UIs use the web-frame broker. Freelens v2 npm/Electron extensions are not loadable.
-- Assistant makes no external network calls. Proxy and trust preferences are persisted for the host; the webview does not change TLS settings.
+- Assistant is local-only by default and makes no external network calls; only when you configure an OpenAI-compatible endpoint and explicitly confirm a preview does the app send an allowlisted/redacted payload. Session API keys are held in memory only and bound to the validated endpoint origin. Proxy and trust preferences are persisted for the host; the webview does not change TLS settings.
 - Multi-window layouts, full marketplace infrastructure, merged workload logs/attach, and server-side YAML schema validation are not included.
+
+## v0.1.5 changes
+
+- Overview dashboard max-width/overflow fixes for ultrawide windows.
+- Pods view filters: namespace, node (server-side field selector, including watch), status; clear filters.
+- Node detail **Pods** tab with namespace/status/search filters and Open in Pods view.
+- Assistant explicit **Allow unencrypted HTTP endpoint** opt-in (warning shown; key remains origin-bound and session-only).

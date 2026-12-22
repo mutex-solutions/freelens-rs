@@ -42,9 +42,10 @@ pub(crate) fn default_preferences() -> Value {
         "allowUntrustedCAs": false,
         "httpsProxy": "",
         "ai": {
+            "mode": "local",
             "endpoint": "",
             "model": "",
-            "apiKey": ""
+            "allowInsecureHttp": false
         },
         "marketplaceIndexUrl": "",
         "favorites": [],
@@ -100,10 +101,19 @@ pub(crate) fn deep_merge(base: &mut Value, patch: &Value) {
     }
 }
 
+/// Legacy preferences stored an `ai.apiKey`; never return or persist it.
+fn strip_llm_api_key(value: &mut Value) {
+    if let Some(ai) = value.get_mut("ai").and_then(Value::as_object_mut) {
+        ai.remove("apiKey");
+        ai.remove("api_key");
+    }
+}
+
 /// Effective preferences: defaults deep-merged with stored values.
 pub(crate) fn effective_preferences(stored: &Value) -> Value {
     let mut effective = default_preferences();
     deep_merge(&mut effective, stored);
+    strip_llm_api_key(&mut effective);
     effective
 }
 
@@ -181,6 +191,7 @@ pub(crate) fn set_preferences_at(path: &Path, patch: &Value) -> Result<Value, Ap
     }
     let mut stored = read_stored(path)?;
     deep_merge(&mut stored, patch);
+    strip_llm_api_key(&mut stored);
     let effective = effective_preferences(&stored);
     validate_preferences(&effective)?;
     let bytes = serde_json::to_vec_pretty(&stored)?;
@@ -215,7 +226,7 @@ mod tests {
         assert_eq!(defaults["editor"]["wordWrap"], json!("on"));
         assert_eq!(defaults["terminal"]["shell"], json!(""));
         assert_eq!(defaults["logViewer"]["maxPods"], json!(10));
-        assert_eq!(defaults["ai"]["apiKey"], json!(""));
+        assert!(defaults["ai"].get("apiKey").is_none());
         assert_eq!(defaults["marketplaceIndexUrl"], json!(""));
         assert!(defaults["favorites"].is_array());
         assert!(defaults["tabs"].is_array());
@@ -317,5 +328,24 @@ mod tests {
             .expect_err("string zoom must be rejected");
         assert_eq!(err.reason, "InvalidArgument");
         assert!(!path.exists());
+    }
+    #[test]
+    fn legacy_ai_api_key_is_never_returned_or_persisted() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let path = dir.path().join("preferences.json");
+        fs::write(
+            &path,
+            serde_json::to_vec(&json!({"ai": {"mode": "openai", "endpoint": "https://x.example/v1", "model": "m", "apiKey": "sk-legacy-secret"}})).unwrap(),
+        )
+        .unwrap();
+        let loaded = load_preferences_at(&path).expect("load");
+        assert!(loaded["ai"].get("apiKey").is_none());
+        assert!(!loaded.to_string().contains("sk-legacy-secret"));
+        let updated =
+            set_preferences_at(&path, &json!({"ai": {"apiKey": "sk-new-secret"}})).expect("set");
+        assert!(updated["ai"].get("apiKey").is_none());
+        let raw = fs::read_to_string(&path).expect("read");
+        assert!(!raw.contains("sk-legacy-secret"));
+        assert!(!raw.contains("sk-new-secret"));
     }
 }

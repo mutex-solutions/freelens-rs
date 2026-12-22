@@ -21,12 +21,37 @@ const RISK_COPY: Record<string, string> = {
   destructive: "Destructive: removes resources or workloads. This cannot be undone by Freelens.",
 };
 
+
+type NodeDebugInfo = { node: string; namespace: string; pod: string; image?: string; ttl?: number };
+
+function nodeDebugInfo(plan: ActionPlan): NodeDebugInfo | null {
+  const request = plan.request as { action?: string; manifest?: Record<string, unknown> };
+  if (request?.action !== "apply") return null;
+  const manifest = request.manifest as
+    | {
+        metadata?: { name?: string; namespace?: string; labels?: Record<string, string> };
+        spec?: { nodeName?: string; activeDeadlineSeconds?: number; containers?: { image?: string }[] };
+      }
+    | undefined;
+  if (manifest?.metadata?.labels?.["freelens.dev/node-debug"] !== "true") return null;
+  return {
+    node: manifest.spec?.nodeName ?? "",
+    namespace: manifest.metadata.namespace ?? "default",
+    pod: manifest.metadata.name ?? "",
+    image: manifest.spec?.containers?.[0]?.image,
+    ttl: manifest.spec?.activeDeadlineSeconds,
+  };
+}
+
 const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: ActionPlan }) {
   const [reason, setReason] = useState("");
   const stage = store.approvalStage;
   const busy = stage === "approving" || stage === "executing" || stage === "denying";
   const expired = planExpired(plan);
   const finalPlan = store.approvalResultPlan;
+  const nodeDebug = nodeDebugInfo(plan);
+  const nodeDebugUid = store.executedNodeDebugUid();
+  const nodeShellPending = store.nodeShellPending !== null;
   const statusLabel =
     stage === "done"
       ? "executed"
@@ -51,7 +76,7 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
           <button
             className="icon-btn"
             onClick={() => store.closeApprovalModal()}
-            disabled={busy}
+            disabled={busy || nodeShellPending}
             aria-label="Close approval dialog"
             title="Close"
           >
@@ -86,6 +111,16 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
           {stage === "review" ? (
             <div className="alert alert-warn">
               {RISK_COPY[plan.risk] ?? `Risk class: ${plan.risk}`}
+            </div>
+          ) : null}
+          {nodeDebug ? (
+            <div className="alert alert-error">
+              <strong>High-risk node debug session:</strong> approving creates a privileged Pod on node{" "}
+              <code>{nodeDebug.node}</code> with hostPID/hostNetwork/hostIPC and root access via{" "}
+              <code>nsenter</code> (host root equivalent). Linux nodes only; Pod Security must allow
+              privileged Pods. Image <code>{nodeDebug.image}</code>, deadline{" "}
+              {nodeDebug.ttl ? `${nodeDebug.ttl}s` : "set"}, no service-account token. Closing the host
+              shell deletes the Pod; the deadline stops it if the app exits.
             </div>
           ) : null}
 
@@ -209,7 +244,29 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
           ) : stage === "done" || stage === "error" ? (
             <>
               <span className="flex-spacer" />
-              <button className="btn btn-primary" onClick={() => store.closeApprovalModal()}>
+              {nodeDebug && stage === "done" ? (
+                <button
+                  className="btn btn-primary"
+                  disabled={nodeShellPending || !nodeDebugUid}
+                  title={nodeDebugUid ? "Open host shell in the approved debug Pod" : "Waiting for the executed Pod identity"}
+                  onClick={() =>
+                    void store.openNodeHostShell(
+                      plan.context.context,
+                      nodeDebug.namespace,
+                      nodeDebug.pod,
+                      nodeDebugUid ?? "",
+                      nodeDebug.node,
+                    )
+                  }
+                >
+                  {nodeShellPending ? "Preparing host shell…" : "Open host shell"}
+                </button>
+              ) : null}
+              <button
+                className="btn"
+                disabled={nodeShellPending}
+                onClick={() => store.closeApprovalModal()}
+              >
                 Close
               </button>
             </>

@@ -47,7 +47,7 @@ cd formatduration-rs && cargo test
 
 ## CLI quick start
 
-Commands support `--output json|yaml|ndjson|table|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
+Commands support `--output json|yaml|ndjson|table|wide|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
 
 ```sh
 # Read and inspect
@@ -98,6 +98,8 @@ freelens port-forward svc/web -n shop 8080:80
 freelens cp ./local.txt shop/pod:/tmp/remote.txt
 freelens debug pod/checkout -n shop --image busybox:1.36
 ```
+
+For GitOps, `status` is read-only; `reconcile`, `sync`, and `refresh` are approval-gated GitOps actions.
 
 Every change builds an `ActionPlan` with a deterministic diff, risk, target identity, UID/resourceVersion preconditions, expiry, and a one-shot approval bound to the plan hash. Non-interactive execution without approval fails closed. Audit records are append-only JSONL with redacted metadata.
 
@@ -203,7 +205,7 @@ See `DECISIONS.md` and `GLOSSARY.md` for architecture decisions and terminology.
 - Saved kubeconfigs in the desktop catalog are previewed by path until added to the host `KUBECONFIG`.
 - Desktop auto-updates are delivered from GitHub Releases (`latest.json`): Linux AppImage, macOS app bundle, and Windows NSIS builds. Other package formats (`.deb`, `.dmg`) are available for manual installation.
 - Interactive pod shells require explicit direct confirmation rather than per-keystroke plans.
-- The desktop assistant is offline and makes no external network calls.
+- The desktop assistant is local-only by default and makes no external network calls unless you explicitly configure an OpenAI-compatible endpoint, review the redacted payload preview, and click Send.
 - WASM extensions are pure compute with no host broker imports; catalog remote HTTP archive fetching is implemented but not exercised live by tests.
 - Plugins run in a separate process group with optional environment allowlisting; OS-level sandboxing (cgroups/namespaces/seccomp) is not implemented.
 - Windows named-pipe bridge code is present behind `cfg(windows)` and is not exercised on Linux; the Unix socket path is tested.
@@ -217,3 +219,7 @@ See `DECISIONS.md` and `GLOSSARY.md` for architecture decisions and terminology.
 MIT. See `LICENSE` and `NOTICE`. Freelens Rust is an independent project and is not affiliated with the Freelens project or its maintainers.
 
 - **v0.1.3 UX:** the Cluster catalog cards open contexts in one click and pinned contexts appear in the sidebar, context picker and command palette. Preferences has an **Updates** section (`About & updates`), the status bar shows the local version with a `Check updates` action, and the command palette includes `Check for updates`. Cluster overview and Pod/Node **Metrics** tabs show live 15-second CPU/memory history charts (last ~20 samples, this session). Pod **Shell** auto-detects a usable shell (`/bin/bash`, `/bin/sh`, `/bin/ash`, `/usr/bin/bash`, `sh`) while **Run command…** is the separate approval-gated one-off exec workflow. Assistant/Extensions copy now states local/porting boundaries honestly.
+
+- **v0.1.4:** Windows NSIS installs now upgrade in place for forward versions (the stock Tauri maintenance page is skipped only for confirmed NSIS upgrades, so double-clicking the newer setup no longer defaults to uninstalling the old app). GitOps and Gateway API rows open the resource detail panel (Overview/YAML/JSON/Events); **CRDs** is visible under Custom resources by default and linked from GitOps/Gateway API. The right detail panel can be docked **right or bottom** with a drag handle, and logs wrap/scroll cleanly with improved controls. Optional **Assistant → OpenAI-compatible endpoint** supports HTTPS (or loopback http), session-only API keys, Test connection, and explicit allowlisted/redacted request previews with opt-in events/logs/identifiers (no streaming yet). Node → **Node shell…** creates an approval-gated privileged debug Pod (hostPID/hostNetwork, TTL, ownership labels, no SA token), opens a `nsenter` host shell and deletes the Pod when the shell closes. The Overview dashboard was upgraded with Headlamp-inspired namespace health drill-downs, warning triage and live node/pod usage comparisons.
+
+- **v0.1.5:** Overview dashboard is capped to a readable centered width on ultrawide windows and fixes panel overflow/rounding artifacts; Pods view now has inline **Namespace**, **Node** (server-side `spec.nodeName` field selector, also used by watches), and **Status** filters with Clear filters. Node detail now has a **Pods** tab listing pods scheduled on that node with namespace/status/search filters and an **Open in Pods view** link. Assistant endpoints may now use plain `http://` on non-localhost hosts only when **Allow unencrypted HTTP endpoint** is explicitly enabled (with clear-text warning); HTTPS remains the default and loopback HTTP is always allowed.

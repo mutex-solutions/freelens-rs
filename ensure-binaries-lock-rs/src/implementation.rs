@@ -515,7 +515,7 @@ mod tests {
             }
         }
         assert!(err(read("does-not-exist.json"), "missing")?.contains("ENOENT"));
-        assert!(err(read("subdir"), "dir")?.contains("EISDIR"));
+        assert!(err(read("."), "dir")?.contains("EISDIR"));
         assert!(
             err(
                 futures::executor::block_on(read_lock("a\0b".to_string())),

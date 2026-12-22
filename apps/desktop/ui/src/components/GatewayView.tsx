@@ -1,8 +1,53 @@
 import { observer } from "mobx-react";
+import type { GatewayRoute, GatewaySummary, ResourceSummary } from "../api";
 import { store } from "../store";
 import { matchesText } from "../format";
 import { Badge } from "./Badge";
 import { EmptyState, ErrorState, LoadingState } from "./StateViews";
+
+
+const ROUTE_PLURALS: Record<string, string> = {
+  HTTPRoute: "httproutes",
+  GRPCRoute: "grpcroutes",
+  TLSRoute: "tlsroutes",
+  TCPRoute: "tcproutes",
+  UDPRoute: "udproutes",
+};
+
+function openGateway(gateway: GatewaySummary) {
+  const summary: ResourceSummary = {
+    api_version: "",
+    kind: "Gateway",
+    name: gateway.name,
+    namespace: gateway.namespace ?? null,
+    status: gateway.programmed ? "Programmed" : gateway.accepted ? "Accepted" : "Not accepted",
+    age: "—",
+    columns: {
+      gatewayClass: gateway.gateway_class ?? "",
+      addresses: gateway.addresses.join(", "),
+      listeners: String(gateway.listeners),
+    },
+  };
+  void store.openSummary(summary, "gateways.gateway.networking.k8s.io");
+}
+
+function openRoute(route: GatewayRoute) {
+  const plural = ROUTE_PLURALS[route.kind] ?? `${route.kind.toLowerCase()}s`;
+  const summary: ResourceSummary = {
+    api_version: "",
+    kind: route.kind,
+    name: route.name,
+    namespace: route.namespace ?? null,
+    status: route.accepted ? "Accepted" : "Not accepted",
+    age: "—",
+    columns: {
+      gatewayRefs: route.gateway_refs.join(", "),
+      hostnames: route.hostnames.join(", "),
+      status: route.status,
+    },
+  };
+  void store.openSummary(summary, `${plural}.gateway.networking.k8s.io`);
+}
 
 export const GatewayView = observer(function GatewayView() {
   const status = store.gatewayStatus;
@@ -51,6 +96,9 @@ export const GatewayView = observer(function GatewayView() {
             placeholder="Search gateways and routes…"
             aria-label="Search Gateway API resources"
           />
+          <button className="btn" onClick={() => store.setView("customresourcedefinitions")}>
+            CRDs
+          </button>
           <button
             className="btn"
             onClick={() => void store.refreshCurrentView()}
@@ -102,9 +150,24 @@ export const GatewayView = observer(function GatewayView() {
                     </thead>
                     <tbody>
                       {gateways.map((gateway, index) => (
-                        <tr key={`${gateway.namespace ?? ""}:${gateway.name}:${index}`}>
+                        <tr
+                          key={`${gateway.namespace ?? ""}:${gateway.name}:${index}`}
+                          className="clickable"
+                          title={`Open Gateway ${gateway.name}`}
+                          onClick={() => openGateway(gateway)}
+                        >
                           <td>{gateway.namespace ?? "—"}</td>
-                          <td className="cell-name">{gateway.name || "—"}</td>
+                          <td className="cell-name">
+                            <button
+                              className="link"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                openGateway(gateway);
+                              }}
+                            >
+                              {gateway.name || "—"}
+                            </button>
+                          </td>
                           <td>{gateway.gateway_class ?? "—"}</td>
                           <td>{gateway.addresses.length > 0 ? gateway.addresses.join(", ") : "—"}</td>
                           <td>
@@ -150,10 +213,25 @@ export const GatewayView = observer(function GatewayView() {
                     </thead>
                     <tbody>
                       {routes.map((route, index) => (
-                        <tr key={`${route.kind}:${route.namespace ?? ""}:${route.name}:${index}`}>
+                        <tr
+                          key={`${route.kind}:${route.namespace ?? ""}:${route.name}:${index}`}
+                          className="clickable"
+                          title={`Open ${route.kind} ${route.name}`}
+                          onClick={() => openRoute(route)}
+                        >
                           <td>{route.kind}</td>
                           <td>{route.namespace ?? "—"}</td>
-                          <td className="cell-name">{route.name || "—"}</td>
+                          <td className="cell-name">
+                            <button
+                              className="link"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                openRoute(route);
+                              }}
+                            >
+                              {route.name || "—"}
+                            </button>
+                          </td>
                           <td>{route.gateway_refs.length > 0 ? route.gateway_refs.join(", ") : "—"}</td>
                           <td>{route.hostnames.length > 0 ? route.hostnames.join(", ") : "—"}</td>
                           <td>

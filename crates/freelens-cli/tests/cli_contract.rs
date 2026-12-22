@@ -51,6 +51,40 @@ contexts:
     user: prod-user
 "#;
 
+fn assert_help_labels(args: &[&str], labels: &[(&str, &str)]) {
+    let output = run(args, &[("COLUMNS", "200")]);
+    assert!(output.status.success());
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    for &(command, label) in labels {
+        let entry = stdout
+            .lines()
+            .find(|line| line.split_whitespace().next() == Some(command))
+            .unwrap_or_else(|| panic!("missing {command} in help for {args:?}"));
+        assert!(entry.contains(label), "expected {label}: {entry}");
+    }
+}
+
+#[test]
+fn root_help_distinguishes_gitops_status_from_writes() {
+    assert_help_labels(
+        &["--help"],
+        &[("gitops", "read-only status"), ("gitops", "approval-gated")],
+    );
+}
+
+#[test]
+fn gitops_help_labels_status_and_mutations() {
+    assert_help_labels(
+        &["gitops", "--help"],
+        &[
+            ("status", "read-only"),
+            ("reconcile", "approval-gated"),
+            ("sync", "approval-gated"),
+            ("refresh", "approval-gated"),
+        ],
+    );
+}
+
 #[test]
 fn version_json_has_client_version() {
     let output = run(&["version", "-o", "json"], &[]);
