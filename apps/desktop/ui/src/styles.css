@@ -911,8 +911,6 @@ textarea {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(4, 6, 9, 0.72);
-  backdrop-filter: blur(2px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -933,6 +931,23 @@ textarea {
 
 .action-modal {
   width: min(620px, 100%);
+}
+
+.discard-modal {
+  width: min(420px, calc(100% - 48px));
+  margin: auto;
+  padding: 0;
+  color: inherit;
+}
+
+.discard-modal:not([open]) {
+  display: none;
+}
+
+.modal-overlay,
+.discard-modal::backdrop {
+  background: rgba(4, 6, 9, 0.72);
+  backdrop-filter: blur(2px);
 }
 
 .modal-header {

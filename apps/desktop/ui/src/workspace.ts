@@ -181,6 +181,7 @@ export type Tool = {
   item?: ResourceSummary;
   containers?: string[];
   text?: string;
+  draft?: string;
   plan?: ActionPlan;
   readonly?: boolean;
   nodeShell?: {
@@ -192,6 +193,9 @@ export type Tool = {
     container: string;
   };
 };
+// Monaco makes mixed line endings uniform, so ignore them when comparing.
+const lines = (text = "") => text.replace(/\r\n?/g, "\n");
+export const edited = (tool: Tool) => tool.draft !== undefined && lines(tool.draft) !== lines(tool.text);
 let serial = 0;
 let save = Promise.resolve();
 class Workspace {
@@ -210,6 +214,7 @@ class Workspace {
   refresh = 0;
   tools: (Tool & { id: number })[] = [];
   active = 0;
+  closing = 0;
   dockHeight = 340;
   detailDock: "right" | "bottom" = "right";
   detailWidth = 560;
@@ -372,13 +377,20 @@ class Workspace {
     this.active = serial;
     this.minimized = false;
   }
+  requestClose(id: number) {
+    const tool = this.tools.find((t) => t.id === id);
+    if (tool && edited(tool)) this.closing = id;
+    else this.close(id);
+  }
   close(id: number) {
+    this.closing = 0;
     this.tools = this.tools.filter((t) => t.id !== id);
     if (this.active === id) this.active = this.tools.at(-1)?.id ?? 0;
   }
   reset() {
     this.tools = [];
     this.active = 0;
+    this.closing = 0;
     this.assistantItem = null;
     this.namespaces = [];
     this.split = null;
