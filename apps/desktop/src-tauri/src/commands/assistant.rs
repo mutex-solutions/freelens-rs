@@ -323,6 +323,7 @@ pub async fn assistant_context(
     );
 
     let mut observations: Vec<String> = Vec::new();
+    let mut finding_codes: Vec<String> = Vec::new();
     let mut events: Vec<Value> = Vec::new();
     let mut logs_excerpt = String::new();
     let mut suggested_actions: Vec<String> = Vec::new();
@@ -343,6 +344,10 @@ pub async fn assistant_context(
             Ok(diagnosis) => {
                 diagnosis_succeeded = true;
                 for finding in &diagnosis.findings {
+                    let code = format!("{}:{}", finding.severity, finding.code);
+                    if !finding_codes.iter().any(|existing| existing == &code) {
+                        finding_codes.push(code);
+                    }
                     observations.push(format!(
                         "[{}] {}: {}",
                         finding.severity,
@@ -524,6 +529,7 @@ pub async fn assistant_context(
         "summary": summary_value,
         "facts": facts,
         "observations": observations,
+        "finding_codes": finding_codes,
         "events": events,
         "logs_excerpt": logs_excerpt,
         "prompt": prompt,

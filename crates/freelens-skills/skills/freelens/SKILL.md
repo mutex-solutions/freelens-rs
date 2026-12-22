@@ -25,7 +25,7 @@ Use Freelens for Kubernetes reads/changes. Prefer `freelens` MCP tools when conn
 
 ## CLI essentials
 
-Flags: `--output json|yaml|ndjson|table`, `--context`, `--namespace`, `--kubeconfig`, `--no-input`, `--read-only`, `--dry-run`. stdout=data, stderr=progress/errors. Exit: 0 ok, 1 runtime, 2 usage/config, 3 auth, 4 not found, 5 conflict, 6 approval, 7 partial, 8 unknown.
+`--output json|yaml|ndjson|table|wide|name`, `--context`, `--namespace`, `--kubeconfig`, `--no-input`, `--read-only`, `--dry-run`. stdout=data; stderr=diagnostics. Exit: 0 ok, 1 runtime, 2 usage/config, 3 auth, 4 not found, 5 conflict, 6 approval, 7 partial, 8 unknown.
 
 - Discover: `freelens contexts list -o json`, `freelens schema --json`.
 - Read: `freelens get pods -n shop -o json`, `events`, `logs <pod> --tail 200`, `diagnose deploy/checkout`, `auth can-i <verb> <resource>`.

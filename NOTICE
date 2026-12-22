@@ -7,3 +7,10 @@ are original artwork created for this independent project; Freelens and OpenLens
 names and their original logos remain the property of their respective owners. Kubernetes is a registered trademark of The
 Linux Foundation; all other trademarks are the property of their respective
 owners.
+
+The Windows NSIS installer template in apps/desktop/src-tauri/windows/installer.nsi is
+derived from Tauri CLI v2.13.1 (tauri-bundler 2.11.1), Copyright (c) 2019-2025 Tauri
+Programme within The Commons Conservancy, licensed under Apache-2.0 or MIT; the local
+change skips the maintenance page for forward NSIS upgrades only. The Overview dashboard
+interaction patterns were inspired by the Kubernetes Headlamp project (Apache-2.0); the
+implementation is original and does not copy Headlamp code or assets.

@@ -70,7 +70,7 @@ const icons: Partial<Record<ViewId, LucideIcon>> = {
 };
 export const icon = (id: ViewId) => icons[id] ?? Container;
 export const Sidebar = observer(function Sidebar() {
-  const [expanded, set] = useState<string[]>(["Workloads"]);
+  const [expanded, set] = useState<string[]>(["Workloads", "Custom resources"]);
   const item = (id: ViewId, indent = false) => {
     const Icon = icon(id);
     const favorite = d.prefs.favorites.includes(id);

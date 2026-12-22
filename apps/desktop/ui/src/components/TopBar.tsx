@@ -86,6 +86,7 @@ export const TopBar = observer(function TopBar() {
       if (e.key === "Enter") resetEnter();
     };
     const keys = (e: KeyboardEvent) => {
+      if (d.closing) return;
       const input = (e.target as HTMLElement)?.closest(
         "input,select,textarea,[contenteditable],.xterm,.monaco-editor",
       );

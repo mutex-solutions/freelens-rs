@@ -29,6 +29,8 @@ function useWatch(kind: string, ready: boolean) {
     namespace = s.namespace || null,
     allNamespaces = s.allNamespaces,
     enabled = s.autoRefresh;
+  const podNodeFilter = kind === "pods" ? s.podNodeFilter : "";
+  const fieldSelector = podNodeFilter ? `spec.nodeName=${podNodeFilter}` : null;
   useEffect(() => {
     if (!enabled || !context || !kind || !ready) return;
     const state = (value: string) =>
@@ -43,7 +45,7 @@ function useWatch(kind: string, ready: boolean) {
       "watch_start",
       "watch_stop",
       "watchId",
-      { context, kind, namespace, allNamespaces, labelSelector: null, fieldSelector: null },
+      { context, kind, namespace, allNamespaces, labelSelector: null, fieldSelector },
       (msg) => {
         clearTimeout(timer);
         const list = s.resource;
@@ -52,7 +54,8 @@ function useWatch(kind: string, ready: boolean) {
           s.selectedContext !== context ||
           s.namespace !== (namespace ?? "") ||
           s.allNamespaces !== allNamespaces ||
-          (s.view === "allkinds" ? s.allKindsQuery : s.view) !== kind
+          (s.view === "allkinds" ? s.allKindsQuery : s.view) !== kind ||
+          (kind === "pods" ? s.podNodeFilter : "") !== podNodeFilter
         )
           return;
         if (msg.error || msg.event === "error") {
@@ -96,7 +99,7 @@ function useWatch(kind: string, ready: boolean) {
       stop();
       state("");
     };
-  }, [context, kind, namespace, allNamespaces, enabled, ready]);
+  }, [context, kind, namespace, allNamespaces, enabled, ready, podNodeFilter, fieldSelector]);
 }
 export const ResourceView = observer(function ResourceView() {
   const kind = s.view === "allkinds" ? s.allKindsQuery : s.view;
@@ -176,6 +179,7 @@ const Grid = observer(function Grid({
   const [q, query] = useState("");
   const search = split ? q : s.search;
   const [phase, setPhase] = useState("");
+  const [splitNode, setSplitNode] = useState("");
   const [sort, setSort] = useState("");
   const [asc, order] = useState(true);
   const [hidden, hide] = useState<string[]>([]);
@@ -187,6 +191,23 @@ const Grid = observer(function Grid({
   const rows = data?.items ?? [];
   const def = RESOURCE_VIEWS[kind as ViewId];
   const ctx = s.selectedContext;
+  const isPods = kind === "pods" || resource?.kind === "Pod";
+  const activeNodeFilter = isPods ? (split ? splitNode : s.podNodeFilter) : "";
+  const nodeOptions = [
+    ...new Set([
+      ...rows.map((row) => String(row.columns?.node ?? "")).filter(Boolean),
+      ...(activeNodeFilter ? [activeNodeFilter] : []),
+    ]),
+  ].sort();
+  const namespaceOptions = [
+    ...new Set([
+      ...rows.map((row) => row.namespace).filter(Boolean) as string[],
+      ...d.namespaces,
+      ...(s.namespace ? [s.namespace] : []),
+    ]),
+  ]
+    .filter(Boolean)
+    .sort();
   const metricsReady = Boolean(data && !error && data.context.context === ctx);
   const metrics = useQuery(async () => {
     if (!metricsReady) return new Map();
@@ -219,7 +240,14 @@ const Grid = observer(function Grid({
         : (metrics.data?.get(`${x.namespace || ""}/${x.name}`)?.[key] ?? x.columns[key])) ?? "—",
     );
   const filtered = rows.filter(
-    (x) => (!phase || x.status === phase) && matchesSummary(secret ? { ...x, columns: {} } : x, search),
+    (x) =>
+      (!resource?.namespaced ||
+        s.allNamespaces ||
+        !s.namespace ||
+        x.namespace === s.namespace) &&
+      (!phase || x.status === phase) &&
+      (!activeNodeFilter || String(x.columns?.node ?? "") === activeNodeFilter) &&
+      matchesSummary(secret ? { ...x, columns: {} } : x, search),
   );
   if (sort)
     filtered.sort((a, b) => {
@@ -238,7 +266,7 @@ const Grid = observer(function Grid({
   const open = (r: Row) => s.openSummary(r, resource ? descriptorQuery(resource) : kind);
   useEffect(() => {
     setPage(0);
-  }, [search, phase]);
+  }, [search, phase, activeNodeFilter, s.namespace, s.allNamespaces]);
   useEffect(() => {
     const esc = (e: KeyboardEvent) => {
       if (e.key === "Escape") show(undefined);
@@ -259,6 +287,34 @@ const Grid = observer(function Grid({
           </small>
         </div>
         <div className="view-tools">
+          {resource?.namespaced && !split ? (
+            <select
+              className="filter-select"
+              aria-label="Filter by namespace"
+              value={s.allNamespaces ? "" : s.namespace}
+              onChange={(e) => s.filterNamespace(e.target.value === "" ? null : e.target.value)}
+            >
+              <option value="">All namespaces</option>
+              {namespaceOptions.map((ns) => (
+                <option key={ns}>{ns}</option>
+              ))}
+            </select>
+          ) : null}
+          {isPods ? (
+            <select
+              className="filter-select"
+              aria-label="Filter pods by node"
+              value={activeNodeFilter}
+              onChange={(e) =>
+                split ? setSplitNode(e.target.value) : s.setPodNodeFilter(e.target.value)
+              }
+            >
+              <option value="">All nodes</option>
+              {nodeOptions.map((node) => (
+                <option key={node}>{node}</option>
+              ))}
+            </select>
+          ) : null}
           <label className="searchbox">
             <Search />
             <input
@@ -279,6 +335,23 @@ const Grid = observer(function Grid({
               {x} <b>{rows.filter((r) => r.status === x).length}</b>
             </button>
           ))}
+          {search || phase || activeNodeFilter || (resource?.namespaced && !s.allNamespaces) ? (
+            <button
+              className="link"
+              onClick={() => {
+                if (split) query("");
+                else s.setSearch("");
+                setPhase("");
+                if (isPods) {
+                  if (split) setSplitNode("");
+                  else s.setPodNodeFilter("");
+                }
+                if (resource?.namespaced && !s.allNamespaces && !split) s.filterNamespace(null);
+              }}
+            >
+              Clear filters
+            </button>
+          ) : null}
           <div className="flex-spacer" />
           <details className="colmenu">
             <summary className="btn">

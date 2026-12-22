@@ -649,16 +649,39 @@ async fn acc_for_apply(
             .await?;
         dry_run = Some(serde_json::to_value(result)?);
     }
-    let summary = format!(
-        "apply {} {}",
-        descriptor.kind,
-        qname(namespace.as_deref(), &name)
-    );
+    let is_node_debug = normalized
+        .get("metadata")
+        .and_then(|metadata| metadata.get("labels"))
+        .and_then(|labels| labels.get("freelens.dev/node-debug"))
+        .and_then(Value::as_str)
+        == Some("true");
+    let (risk, summary) = if is_node_debug {
+        let node = normalized
+            .pointer("/spec/nodeName")
+            .and_then(Value::as_str)
+            .unwrap_or("unknown");
+        (
+            RiskClass::High,
+            format!(
+                "create privileged node debug pod {} on node {node}",
+                qname(namespace.as_deref(), &name)
+            ),
+        )
+    } else {
+        (
+            RiskClass::Medium,
+            format!(
+                "apply {} {}",
+                descriptor.kind,
+                qname(namespace.as_deref(), &name)
+            ),
+        )
+    };
     let acc = PlanAccumulator {
         targets: vec![target],
         preconditions: vec![pre],
         diff,
-        risk: RiskClass::Medium,
+        risk,
         summary,
         dry_run,
     };

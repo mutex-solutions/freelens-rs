@@ -11,7 +11,9 @@ use serde_json::{Map, Value, json};
 use tauri::{AppHandle, Emitter, State};
 use uuid::Uuid;
 
-use crate::commands::{ApiResult, non_empty, util};
+use crate::commands::{ApiResult, connect_uncached, non_empty, util};
+use k8s_openapi::api::core::v1::Pod;
+use kube::api::Api;
 
 type PtyChild = Box<dyn Child + Send + Sync>;
 type SharedPtyChild = Arc<Mutex<PtyChild>>;
@@ -78,6 +80,41 @@ pub(crate) fn pod_exec_argv(
         .filter(|s| !s.is_empty())
         .unwrap_or("sh");
     args.push(shell.to_string());
+    args
+}
+
+/// Build a fixed `kubectl exec -it ... -- nsenter ... /bin/sh` argv for an
+/// approved node debug pod. All tokens are validated before this is called.
+pub(crate) fn node_host_shell_argv(
+    context: Option<&str>,
+    namespace: Option<&str>,
+    pod: &str,
+    container: Option<&str>,
+) -> Vec<String> {
+    let mut args = Vec::new();
+    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("--context".to_string());
+        args.push(context.to_string());
+    }
+    if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
+        args.push("-n".to_string());
+        args.push(namespace.to_string());
+    }
+    args.push("exec".to_string());
+    args.push("-it".to_string());
+    args.push(pod.to_string());
+    if let Some(container) = container.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("-c".to_string());
+        args.push(container.to_string());
+    }
+    args.push("--".to_string());
+    args.extend(
+        [
+            "nsenter", "-t", "1", "-m", "-u", "-i", "-n", "-p", "--", "/bin/sh",
+        ]
+        .iter()
+        .map(|value| (*value).to_string()),
+    );
     args
 }
 
@@ -258,6 +295,7 @@ fn spawn_reader_thread(
 /// Create a PTY terminal (local shell, or kubectl exec into a pod).
 /// Pod shells default to Auto, probing common shells and using the first one
 /// that exists in the container.
+#[allow(clippy::too_many_arguments)]
 #[tauri::command]
 pub async fn terminal_create(
     app: AppHandle,
@@ -267,12 +305,21 @@ pub async fn terminal_create(
     pod: Option<String>,
     container: Option<String>,
     shell: Option<String>,
+    host: Option<bool>,
+    host_uid: Option<String>,
+    host_node: Option<String>,
 ) -> ApiResult<String> {
     let context = non_empty(context);
     let namespace = non_empty(namespace);
     let container = non_empty(container);
     let shell = non_empty(shell);
     let pod = non_empty(pod);
+    let host = host.unwrap_or(false);
+    if host && pod.is_none() {
+        return Err(util::invalid_argument(
+            "host shell mode requires a debug pod",
+        ));
+    }
 
     let (program, args) = if let Some(pod_name) = pod.as_deref() {
         let pod_name = util::validate_token_arg(pod_name, "pod")?;
@@ -285,37 +332,97 @@ pub async fn terminal_create(
             .map(|name| util::validate_token_arg(name, "container"))
             .transpose()?;
         let binary = util::kubectl_binary();
-        let shell_token = match shell.as_deref() {
-            Some(shell) if !shell.eq_ignore_ascii_case("auto") => {
-                util::validate_token_arg(shell, "shell")?
+        if host {
+            let context_name = context
+                .as_deref()
+                .map(|value| util::validate_token_arg(value, "context"))
+                .transpose()?;
+            let Some(namespace_name) = namespace_name.as_deref() else {
+                return Err(util::invalid_argument("host shell requires a namespace"));
+            };
+            let expected_uid = host_uid.as_deref().ok_or_else(|| {
+                util::invalid_argument("host shell requires the approved pod uid")
+            })?;
+            let expected_uid = crate::commands::node_debug::validate_pod_uid(expected_uid)?;
+            let expected_node = host_node
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .ok_or_else(|| {
+                    util::invalid_argument("host shell requires the approved node name")
+                })?;
+            let expected_node = util::validate_token_arg(expected_node, "node")?;
+            let Some(container_name) = container_name.as_deref() else {
+                return Err(util::invalid_argument(
+                    "host shell requires the debug container name",
+                ));
+            };
+            if container_name != "debug" {
+                return Err(util::invalid_argument(
+                    "host shell is only allowed for the debug container",
+                ));
             }
-            _ => {
-                let probe_binary = binary.clone();
-                let probe_context = context.clone();
-                let probe_namespace = namespace_name.clone();
-                let probe_pod = pod_name.clone();
-                let probe_container = container_name.clone();
-                tokio::task::spawn_blocking(move || {
-                    resolve_pod_shell(
-                        &probe_binary,
-                        probe_context.as_deref(),
-                        probe_namespace.as_deref(),
-                        &probe_pod,
-                        probe_container.as_deref(),
-                    )
-                })
+            // Host nsenter mode is only allowed for the exact approved
+            // node-debug Pod (labels + UID + node + privileged debug container).
+            let session = connect_uncached(context.clone(), None).await?;
+            let pods: Api<Pod> = Api::namespaced(session.client().clone(), namespace_name);
+            let pod_object = pods
+                .get_opt(&pod_name)
                 .await
-                .map_err(|err| util::other(format!("shell detection task failed: {err}")))??
+                .map_err(|err| {
+                    crate::commands::ApiError::from(freelens_core::CoreError::from(err))
+                })?
+                .ok_or_else(|| util::not_found(format!("pod {namespace_name}/{pod_name}")))?;
+            if !crate::commands::node_debug::pod_matches_node_debug_identity(
+                &pod_object,
+                &expected_uid,
+                &expected_node,
+                container_name,
+            ) {
+                return Err(util::invalid_argument(
+                    "refusing host shell: pod identity does not match the approved Freelens node-debug Pod",
+                ));
             }
-        };
-        let args = pod_exec_argv(
-            context.as_deref(),
-            namespace_name.as_deref(),
-            &pod_name,
-            container_name.as_deref(),
-            Some(&shell_token),
-        );
-        (binary, args)
+            let args = node_host_shell_argv(
+                context_name.as_deref(),
+                Some(namespace_name),
+                &pod_name,
+                Some(container_name),
+            );
+            (binary, args)
+        } else {
+            let shell_token = match shell.as_deref() {
+                Some(shell) if !shell.eq_ignore_ascii_case("auto") => {
+                    util::validate_token_arg(shell, "shell")?
+                }
+                _ => {
+                    let probe_binary = binary.clone();
+                    let probe_context = context.clone();
+                    let probe_namespace = namespace_name.clone();
+                    let probe_pod = pod_name.clone();
+                    let probe_container = container_name.clone();
+                    tokio::task::spawn_blocking(move || {
+                        resolve_pod_shell(
+                            &probe_binary,
+                            probe_context.as_deref(),
+                            probe_namespace.as_deref(),
+                            &probe_pod,
+                            probe_container.as_deref(),
+                        )
+                    })
+                    .await
+                    .map_err(|err| util::other(format!("shell detection task failed: {err}")))??
+                }
+            };
+            let args = pod_exec_argv(
+                context.as_deref(),
+                namespace_name.as_deref(),
+                &pod_name,
+                container_name.as_deref(),
+                Some(&shell_token),
+            );
+            (binary, args)
+        }
     } else {
         let env_shell = std::env::var("SHELL").ok();
         let bash_exists = std::path::Path::new("/bin/bash").exists();
@@ -484,6 +591,41 @@ mod tests {
         assert_eq!(choose_local_shell(None, None, true), "/bin/bash");
         assert_eq!(choose_local_shell(None, Some(""), true), "/bin/bash");
         assert_eq!(choose_local_shell(None, None, false), "/bin/sh");
+    }
+
+    #[test]
+    fn node_host_shell_argv_is_fixed() {
+        let args = node_host_shell_argv(
+            Some("dev"),
+            Some("default"),
+            "freelens-node-debug-1",
+            Some("debug"),
+        );
+        assert_eq!(
+            args,
+            vec![
+                "--context",
+                "dev",
+                "-n",
+                "default",
+                "exec",
+                "-it",
+                "freelens-node-debug-1",
+                "-c",
+                "debug",
+                "--",
+                "nsenter",
+                "-t",
+                "1",
+                "-m",
+                "-u",
+                "-i",
+                "-n",
+                "-p",
+                "--",
+                "/bin/sh"
+            ]
+        );
     }
 
     #[test]

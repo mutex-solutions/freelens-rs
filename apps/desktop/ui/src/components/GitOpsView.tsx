@@ -3,10 +3,37 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { observer } from "mobx-react";
+import type { GitOpsApp, ResourceSummary } from "../api";
 import { store } from "../store";
 import { matchesText, statusTone } from "../format";
 import { Badge } from "./Badge";
 import { EmptyState, ErrorState, LoadingState } from "./StateViews";
+
+
+function gitopsKindQuery(kind: string): string {
+  if (kind === "Application") return "applications.argoproj.io";
+  if (kind === "Kustomization") return "kustomizations.kustomize.toolkit.fluxcd.io";
+  if (kind === "HelmRelease") return "helmreleases.helm.toolkit.fluxcd.io";
+  return `${kind.toLowerCase()}s`;
+}
+
+function openGitopsApp(app: GitOpsApp) {
+  const summary: ResourceSummary = {
+    api_version: "",
+    kind: app.kind,
+    name: app.name,
+    namespace: app.namespace || null,
+    status: app.health,
+    age: "—",
+    columns: {
+      engine: app.engine,
+      sync: app.sync ?? "",
+      revision: app.revision ?? "",
+      message: app.message ?? "",
+    },
+  };
+  void store.openSummary(summary, gitopsKindQuery(app.kind));
+}
 
 export const GitOpsView = observer(function GitOpsView() {
   const status = store.gitopsStatus;
@@ -56,6 +83,9 @@ export const GitOpsView = observer(function GitOpsView() {
             placeholder="Search GitOps apps…"
             aria-label="Search GitOps applications"
           />
+          <button className="btn" onClick={() => store.setView("customresourcedefinitions")}>
+            CRDs
+          </button>
           <button
             className="btn"
             onClick={() => void store.refreshCurrentView()}
@@ -140,12 +170,25 @@ export const GitOpsView = observer(function GitOpsView() {
                 </thead>
                 <tbody>
                   {filtered.map((app, index) => (
-                    <tr key={`${app.engine}:${app.kind}:${app.namespace}:${app.name}:${index}`}>
+                    <tr
+                      key={`${app.engine}:${app.kind}:${app.namespace}:${app.name}:${index}`}
+                      className="clickable"
+                      title={`Open ${app.kind} ${app.name}`}
+                      onClick={() => openGitopsApp(app)}
+                    >
                       <td>{app.engine}</td>
                       <td>{app.kind}</td>
                       <td>{app.namespace || "—"}</td>
                       <td className="cell-name" title={app.name}>
-                        {app.name || "—"}
+                        <button
+                          className="link"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            openGitopsApp(app);
+                          }}
+                        >
+                          {app.name || "—"}
+                        </button>
                       </td>
                       <td>
                         <Badge tone={statusTone(app.health)}>{app.health}</Badge>
@@ -161,7 +204,8 @@ export const GitOpsView = observer(function GitOpsView() {
                         <button
                           className="btn"
                           disabled={store.actionCreating || app.suspended}
-                          onClick={() => {
+                          onClick={(event) => {
+                            event.stopPropagation();
                             const argo = app.kind === "Application";
                             void store.submitAction({
                               action: "patch",

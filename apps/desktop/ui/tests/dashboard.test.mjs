@@ -1,0 +1,56 @@
+// Run with Node 24: node --test tests/dashboard.test.mjs
+import assert from "node:assert/strict";
+import test from "node:test";
+import { deploymentReadiness, namespaceHealth, usageTotals } from "../src/dashboard.ts";
+
+test("rolling-update surplus does not cancel another deployment's deficit", () => {
+  assert.deepEqual(deploymentReadiness([{ ready: "4/3" }, { ready: "1/2" }, { ready: "0/0" }]), {
+    ready: 4,
+    total: 5,
+  });
+  assert.equal(deploymentReadiness([{ ready: "3/3" }, { ready: null }]), null);
+});
+
+test("group by namespace, distinguishing unready containers from completed jobs", () => {
+  const groups = namespaceHealth([
+    { namespace: "jobs", status: "Completed", ready: "0/1" },
+    { namespace: "jobs", status: "Succeeded", ready: "1/1" },
+    { namespace: "api", status: "Running", ready: "1/2", restarts: 7 },
+    { namespace: "api", status: "Running", ready: "2/2", restarts: 3 },
+    { namespace: "system", status: "Pending", ready: "0/0" },
+    { namespace: "system", status: "Unknown" },
+  ]);
+  assert.deepEqual(
+    groups.map((g) => g.name),
+    ["api", "system", "jobs"],
+  );
+  assert.deepEqual(groups[0], {
+    name: "api",
+    ready: 1,
+    notReady: 1,
+    completed: 0,
+    unknown: 0,
+    restarts: 10,
+    total: 2,
+  });
+  assert.equal(groups[1].unknown, 2);
+  assert.equal(groups[2].completed, 2);
+  assert.equal(groups[2].notReady, 0);
+  assert.deepEqual(namespaceHealth([]), []);
+});
+
+test("usage totals convert millicores and bytes and distinguish zero from unavailable", () => {
+  assert.deepEqual(
+    usageTotals([
+      { cpu_millicores: 250, memory_bytes: 2 ** 29 },
+      { cpu_millicores: 1000, memory_bytes: 2 ** 30 },
+    ]),
+    { cpu: 1.25, memory: 1.5 },
+  );
+  assert.deepEqual(usageTotals([]), { cpu: null, memory: null });
+  assert.deepEqual(usageTotals([{ cpu_millicores: 0, memory_bytes: null }]), { cpu: 0, memory: null });
+  assert.deepEqual(usageTotals([{ cpu_millicores: 40 }, { cpu_millicores: NaN }]), {
+    cpu: null,
+    memory: null,
+  });
+});
