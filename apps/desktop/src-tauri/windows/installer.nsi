@@ -4,6 +4,11 @@
 ; Copyright (c) 2019-2025 Tauri Programme within The Commons Conservancy
 ; SPDX-License-Identifier: Apache-2.0 OR MIT
 ;
+; Bundler-emitted stock include pages/reinstall.nsh (pinned CLI 2.13.1) defines
+; Var ExistingUninstallString, Var WixSearchResult, FindWixInstall, PageReinstall,
+; PageLeaveReinstall and supplies the nsis_tauri_utils::SemverCompare call used below;
+; SHA256 4657fe726a424158444f9c4e85e235f8b714f77f1b8af78a02aec6b74733d87e.
+;
 ; Local change (Freelens Rust): FreelensPageReinstall skips the maintenance /
 ; uninstall-choice page for forward NSIS upgrades so double-clicking a newer
 ; setup upgrades in place. Same-version repair, downgrades and WiX migrations

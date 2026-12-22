@@ -726,12 +726,23 @@ export type LlmTestResult = {
   reply: string;
 };
 
-export async function apiAssistantLlmKeyStatus(): Promise<{ configured: boolean }> {
-  return invoke<{ configured: boolean }>("assistant_llm_key_status");
+export async function apiAssistantLlmKeyStatus(
+  endpoint: string | null,
+): Promise<{ configured: boolean }> {
+  return invoke<{ configured: boolean }>("assistant_llm_key_status", { endpoint });
 }
 
-export async function apiAssistantSetLlmKey(key: string | null): Promise<{ configured: boolean }> {
-  return invoke<{ configured: boolean }>("assistant_set_llm_key", { key });
+export async function apiAssistantSetLlmKey(
+  key: string | null,
+  endpoint: string | null,
+): Promise<{ configured: boolean }> {
+  return invoke<{ configured: boolean }>("assistant_set_llm_key", { key, endpoint });
+}
+
+export async function apiAssistantValidateEndpoint(
+  endpoint: string,
+): Promise<{ host: string; chat_url: string }> {
+  return invoke<{ host: string; chat_url: string }>("assistant_validate_endpoint", { endpoint });
 }
 
 export async function apiAssistantLlmPrepare(args: {
@@ -775,14 +786,30 @@ export async function apiNodeDebugReady(
   context: string | null,
   namespace: string,
   pod: string,
+  uid: string,
+  node: string,
 ): Promise<{ ready: boolean; phase: string }> {
-  return invoke<{ ready: boolean; phase: string }>("node_debug_ready", { context, namespace, pod });
+  return invoke<{ ready: boolean; phase: string }>("node_debug_ready", {
+    context,
+    namespace,
+    pod,
+    uid,
+    node,
+  });
 }
 
 export async function apiNodeDebugCleanup(
   context: string | null,
   namespace: string,
   pod: string,
+  uid: string,
+  node: string,
 ): Promise<{ deleted: boolean }> {
-  return invoke<{ deleted: boolean }>("node_debug_cleanup", { context, namespace, pod });
+  return invoke<{ deleted: boolean }>("node_debug_cleanup", {
+    context,
+    namespace,
+    pod,
+    uid,
+    node,
+  });
 }

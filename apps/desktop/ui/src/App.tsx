@@ -35,21 +35,25 @@ import { ErrorState } from "./components/StateViews";
 
 
 function DetailResizer() {
+  const dock =
+    desk.detailDock === "bottom" || window.matchMedia("(max-width: 950px)").matches
+      ? "bottom"
+      : "right";
   return (
     <div
-      className={`detail-resizer ${desk.detailDock}`}
+      className={`detail-resizer ${dock}`}
       role="separator"
-      aria-orientation={desk.detailDock === "right" ? "vertical" : "horizontal"}
+      aria-orientation={dock === "right" ? "vertical" : "horizontal"}
       aria-label="Resize details panel"
       onPointerDown={(event) => {
         event.preventDefault();
         const startX = event.clientX;
         const startY = event.clientY;
-        const startSize = desk.detailDock === "right" ? desk.detailWidth : desk.detailHeight;
-        const dock = desk.detailDock;
+        const startSize = dock === "right" ? desk.detailWidth : desk.detailHeight;
         const move = (moveEvent: PointerEvent) => {
-          if (dock === "right") desk.setDetailSize(startSize - (moveEvent.clientX - startX));
-          else desk.setDetailSize(startSize - (moveEvent.clientY - startY));
+          if (dock === "right")
+            desk.setDetailSize(startSize - (moveEvent.clientX - startX), "right");
+          else desk.setDetailSize(startSize - (moveEvent.clientY - startY), "bottom");
         };
         const up = () => {
           window.removeEventListener("pointermove", move);

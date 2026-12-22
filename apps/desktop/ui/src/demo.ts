@@ -368,12 +368,22 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         outcome: p.status,
         plan_id: p.plan_id,
       });
+      const isNodeDebug = String(p.plan_id) === "plan_demo_node_debug";
       return {
         ...p,
         approval_id: "demo",
         audit_event: audit[0],
         outcome: "simulated",
-        result: "No changes made.",
+        result: isNodeDebug
+          ? {
+              kind: "Pod",
+              name: "freelens-node-debug-demo",
+              namespace:
+                ((p.request as { manifest?: { metadata?: { namespace?: string } } }).manifest?.metadata
+                  ?.namespace) ?? "default",
+              updated: { metadata: { uid: "demo-node-debug-uid" } },
+            }
+          : "No changes made.",
       };
     }
     case "cost_estimate": {
@@ -622,8 +632,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       return { ready: true, phase: "Running" };
     case "node_debug_cleanup":
       return { deleted: true };
-    case "node_debug_plan":
-      return {
+    case "node_debug_plan": {
+      const p = {
         plan_id: "plan_demo_node_debug",
         plan_hash: "demo-node-debug-hash",
         created_at: new Date().toISOString(),
@@ -648,7 +658,18 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         risk: "high",
         summary: `create node debug pod for ${a.node} (demo)`,
         status: "pending",
-      };
+      } as unknown as (typeof plans)[number];
+      plans.unshift(p);
+      return p;
+    }
+    case "assistant_validate_endpoint": {
+      const endpoint = String(a.endpoint ?? "").trim();
+      if (endpoint.startsWith("http://") && !/localhost|127\.0\.0\.1/.test(endpoint))
+        throw new Error("LLM endpoint must use HTTPS unless it targets localhost/loopback");
+      if (!endpoint.startsWith("https://") && !endpoint.startsWith("http://localhost") && !endpoint.startsWith("http://127.0.0.1"))
+        throw new Error("LLM endpoint must use https:// (or http:// for localhost)");
+      return { host: new URL(endpoint).host, chat_url: endpoint.replace(/\/+$/, "") + "/chat/completions" };
+    }
     case "assistant_llm_key_status":
       return { configured: false };
     case "assistant_set_llm_key":
@@ -689,9 +710,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         truncated: false,
       };
     case "update_check":
-      return { available: false, current_version: "0.1.3" };
+      return { available: false, current_version: "0.1.4" };
     case "app_version":
-      return "0.1.3";
+      return "0.1.4";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

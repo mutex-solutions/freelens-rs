@@ -50,6 +50,8 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
   const expired = planExpired(plan);
   const finalPlan = store.approvalResultPlan;
   const nodeDebug = nodeDebugInfo(plan);
+  const nodeDebugUid = store.executedNodeDebugUid();
+  const nodeShellPending = store.nodeShellPending !== null;
   const statusLabel =
     stage === "done"
       ? "executed"
@@ -74,7 +76,7 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
           <button
             className="icon-btn"
             onClick={() => store.closeApprovalModal()}
-            disabled={busy}
+            disabled={busy || nodeShellPending}
             aria-label="Close approval dialog"
             title="Close"
           >
@@ -245,19 +247,26 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
               {nodeDebug && stage === "done" ? (
                 <button
                   className="btn btn-primary"
+                  disabled={nodeShellPending || !nodeDebugUid}
+                  title={nodeDebugUid ? "Open host shell in the approved debug Pod" : "Waiting for the executed Pod identity"}
                   onClick={() =>
                     void store.openNodeHostShell(
                       plan.context.context,
                       nodeDebug.namespace,
                       nodeDebug.pod,
+                      nodeDebugUid ?? "",
                       nodeDebug.node,
                     )
                   }
                 >
-                  Open host shell
+                  {nodeShellPending ? "Preparing host shell…" : "Open host shell"}
                 </button>
               ) : null}
-              <button className="btn" onClick={() => store.closeApprovalModal()}>
+              <button
+                className="btn"
+                disabled={nodeShellPending}
+                onClick={() => store.closeApprovalModal()}
+              >
                 Close
               </button>
             </>

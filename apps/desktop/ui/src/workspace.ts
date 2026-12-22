@@ -181,7 +181,14 @@ export type Tool = {
   text?: string;
   plan?: ActionPlan;
   readonly?: boolean;
-  nodeShell?: { node: string; namespace: string; pod: string; container: string };
+  nodeShell?: {
+    context: string;
+    uid: string;
+    node: string;
+    namespace: string;
+    pod: string;
+    container: string;
+  };
 };
 let serial = 0;
 let save = Promise.resolve();
@@ -288,8 +295,8 @@ class Workspace {
   toggleDetailDock() {
     this.setDetailDock(this.detailDock === "right" ? "bottom" : "right");
   }
-  setDetailSize(size: number) {
-    if (this.detailDock === "right") {
+  setDetailSize(size: number, dock: "right" | "bottom" = this.detailDock) {
+    if (dock === "right") {
       this.detailWidth = Math.max(340, Math.min(size, Math.max(340, window.innerWidth - 360)));
       try {
         localStorage.setItem("freelens.detailWidth", String(Math.round(this.detailWidth)));

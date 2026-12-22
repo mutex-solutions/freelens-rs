@@ -718,7 +718,8 @@
   opacity: 0.75;
 }
 .detail-body.detail-body-fill {
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   padding-bottom: 14px;
 }
 .detail-logs {
@@ -736,7 +737,7 @@
 .detail-body-fill > .toolstack {
   flex: 1;
   height: auto;
-  min-height: 0;
+  min-height: 220px;
   min-width: 0;
   gap: 0;
 }

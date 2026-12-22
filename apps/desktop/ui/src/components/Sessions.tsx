@@ -159,15 +159,53 @@ type Session = {
   container?: string;
   shell?: string;
   host?: boolean;
+  hostUid?: string;
+  hostNode?: string;
 };
 const Console = observer(function Console({ session, nodeName }: { session: Session; nodeName?: string }) {
   const element = useRef<HTMLDivElement>(null);
   const terminal = useRef<XTerm | null>(null);
+  const cleanedRef = useRef(false);
+  const cleanupTimerRef = useRef<number | undefined>(undefined);
   const [status, set] = useState("Connecting…");
   useEffect(() => {
+    if (cleanupTimerRef.current !== undefined) {
+      clearTimeout(cleanupTimerRef.current);
+      cleanupTimerRef.current = undefined;
+    }
+    cleanedRef.current = false;
     let active = true;
     let stop: (() => void) | undefined;
     let resize: ResizeObserver | undefined;
+    const cleanupNodePod = async (announce: boolean) => {
+      if (
+        !session.host ||
+        !session.namespace ||
+        !session.pod ||
+        !session.hostUid ||
+        !session.hostNode
+      )
+        return;
+      if (cleanedRef.current) return;
+      cleanedRef.current = true;
+      try {
+        await invoke("node_debug_cleanup", {
+          context: session.context,
+          namespace: session.namespace,
+          pod: session.pod,
+          uid: session.hostUid,
+          node: session.hostNode,
+        });
+        if (active && announce)
+          set((previous) =>
+            previous.includes("debug Pod") ? previous : `${previous} · debug Pod cleaned up`,
+          );
+      } catch (cleanupError) {
+        const message = errorMessage(cleanupError);
+        if (active) set(`Node debug cleanup failed · ${message}`);
+        d.notify(`Node debug Pod cleanup failed: ${message}`);
+      }
+    };
     void (async () => {
       const [{ Terminal }, { FitAddon }] = await Promise.all([
         import("@xterm/xterm"),
@@ -199,9 +237,13 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
           if (msg.done) {
             done = true;
             set(msg.error || `Exited · ${msg.exit_code ?? "unknown"}`);
+            void cleanupNodePod(true);
           }
         },
-        (e) => set(errorMessage(e)),
+        (e) => {
+          set(errorMessage(e));
+          void cleanupNodePod(true);
+        },
         (terminalId) => {
           set("Connected");
           term.focus();
@@ -224,6 +266,7 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
       );
     })().catch((e) => {
       if (active) set("Terminal unavailable · " + errorMessage(e));
+      void cleanupNodePod(true);
     });
     return () => {
       active = false;
@@ -231,12 +274,15 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
       stop?.();
       terminal.current?.dispose();
       terminal.current = null;
-      if (session.host && session.namespace && session.pod) {
-        void invoke("node_debug_cleanup", {
-          context: session.context,
-          namespace: session.namespace,
-          pod: session.pod,
-        }).catch(() => undefined);
+      if (session.host) {
+        if (cleanupTimerRef.current !== undefined) clearTimeout(cleanupTimerRef.current);
+        cleanupTimerRef.current = window.setTimeout(
+          () => {
+            cleanupTimerRef.current = undefined;
+            void cleanupNodePod(false);
+          },
+          stop ? 0 : 800,
+        );
       }
     };
   }, [session]);
@@ -274,11 +320,13 @@ const NodeConsole = observer(function NodeConsole({
   nodeShell: NonNullable<Tool["nodeShell"]>;
 }) {
   const [session] = useState<Session>(() => ({
-    context: s.selectedContext,
+    context: nodeShell.context,
     namespace: nodeShell.namespace,
     pod: nodeShell.pod,
     container: nodeShell.container,
     host: true,
+    hostUid: nodeShell.uid,
+    hostNode: nodeShell.node,
   }));
   return <Console session={session} nodeName={nodeShell.node} />;
 });

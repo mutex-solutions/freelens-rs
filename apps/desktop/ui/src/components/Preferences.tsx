@@ -3,11 +3,11 @@
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
 import { observer } from "mobx-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { stringify } from "yaml";
 import { desk as d, label, palette, routes, type Preferences, type Theme } from "../workspace";
 import { store } from "../store";
-import { invoke, apiAssistantLlmTest, errorMessage } from "../api";
+import { invoke, apiAssistantLlmTest, apiAssistantValidateEndpoint, errorMessage } from "../api";
 import { fail, download } from "../live";
 const sections: Record<string, [keyof Preferences, string, number?, number?][]> = {
   Updates: [],
@@ -149,13 +149,51 @@ const Themes = observer(function Themes() {
 
 const AssistantSettings = observer(function AssistantSettings() {
   const p = d.prefs;
+  const openai = p.assistantMode === "openai";
+  const [endpointDraft, setEndpointDraft] = useState(p.assistantEndpoint);
+  const [modelDraft, setModelDraft] = useState(p.assistantModel);
+  const [saveBusy, setSaveBusy] = useState(false);
+  const [saveMessage, setSaveMessage] = useState("");
+  const [saveError, setSaveError] = useState("");
   const [keyDraft, setKeyDraft] = useState("");
   const [keyBusy, setKeyBusy] = useState(false);
   const [keyMessage, setKeyMessage] = useState("");
   const [testBusy, setTestBusy] = useState(false);
   const [testResult, setTestResult] = useState<string>("");
   const [testError, setTestError] = useState("");
-  const openai = p.assistantMode === "openai";
+  useEffect(() => {
+    setEndpointDraft(p.assistantEndpoint);
+    setModelDraft(p.assistantModel);
+  }, [p.assistantEndpoint, p.assistantModel]);
+  useEffect(() => {
+    if (openai) void store.refreshLlmKeyStatus(p.assistantEndpoint || null);
+  }, [openai, p.assistantEndpoint]);
+  const savedEndpoint = p.assistantEndpoint;
+  const dirty =
+    endpointDraft.trim() !== savedEndpoint || modelDraft.trim() !== p.assistantModel;
+  const saveSettings = () => {
+    if (saveBusy) return;
+    setSaveBusy(true);
+    setSaveMessage("");
+    setSaveError("");
+    const endpoint = endpointDraft.trim();
+    const model = modelDraft.trim();
+    if (!model) {
+      setSaveError("Model is required.");
+      setSaveBusy(false);
+      return;
+    }
+    apiAssistantValidateEndpoint(endpoint)
+      .then((validated) => {
+        d.set({ assistantEndpoint: endpoint, assistantModel: model });
+        setEndpointDraft(endpoint);
+        setModelDraft(model);
+        setSaveMessage(`Endpoint validated: ${validated.host}`);
+        return store.refreshLlmKeyStatus(endpoint);
+      })
+      .catch((err) => setSaveError(errorMessage(err)))
+      .finally(() => setSaveBusy(false));
+  };
   return (
     <>
       <p>
@@ -179,8 +217,8 @@ const AssistantSettings = observer(function AssistantSettings() {
           <label className="setting">
             Base URL
             <input
-              value={p.assistantEndpoint}
-              onChange={(e) => d.set({ assistantEndpoint: e.target.value })}
+              value={endpointDraft}
+              onChange={(e) => setEndpointDraft(e.target.value)}
               placeholder="https://api.openai.com/v1"
               spellCheck={false}
             />
@@ -188,20 +226,32 @@ const AssistantSettings = observer(function AssistantSettings() {
           <p className="subtle">
             HTTPS is required; plain http:// is allowed only for localhost/loopback. Base URL usually
             ends with <code>/v1</code>; use an endpoint compatible with <code>/chat/completions</code>.
+            Settings are validated before saving and are not auto-persisted while typing.
           </p>
           <label className="setting">
             Model
             <input
-              value={p.assistantModel}
-              onChange={(e) => d.set({ assistantModel: e.target.value })}
+              value={modelDraft}
+              onChange={(e) => setModelDraft(e.target.value)}
               placeholder="gpt-4o-mini"
               spellCheck={false}
             />
           </label>
+          <div className="tools">
+            <button className="btn btn-primary" disabled={saveBusy || !dirty} onClick={saveSettings}>
+              {saveBusy ? "Validating…" : "Save endpoint settings"}
+            </button>
+            <span className="subtle">
+              Saved endpoint: {savedEndpoint ? `${savedEndpoint} · ${p.assistantModel || "no model"}` : "not configured"}
+            </span>
+          </div>
+          {saveMessage ? <p className="subtle">{saveMessage}</p> : null}
+          {saveError ? <p className="error-text">{saveError}</p> : null}
           <h3>Session API key</h3>
           <p className="subtle">
-            Held only in this app&apos;s memory for the current session; never written to preferences,
-            logs, or localStorage. Leave empty for local endpoints that do not require authentication.
+            Held only in memory for this app session and bound to the saved endpoint origin; changing
+            providers requires re-entering it. Never written to preferences, logs, or localStorage.
+            Leave empty for local endpoints that do not require authentication.
           </p>
           <div className="tools">
             <input
@@ -214,15 +264,16 @@ const AssistantSettings = observer(function AssistantSettings() {
             />
             <button
               className="btn"
-              disabled={keyBusy || keyDraft.trim() === ""}
+              disabled={keyBusy || dirty || !savedEndpoint || keyDraft.trim() === ""}
+              title={dirty ? "Save endpoint settings first" : undefined}
               onClick={() => {
                 setKeyBusy(true);
                 setKeyMessage("");
                 store
-                  .setLlmKey(keyDraft)
+                  .setLlmKey(keyDraft, savedEndpoint)
                   .then(() => {
                     setKeyDraft("");
-                    setKeyMessage("Session key saved.");
+                    setKeyMessage("Session key saved for this endpoint origin.");
                   })
                   .catch((err) => setKeyMessage(errorMessage(err)))
                   .finally(() => setKeyBusy(false));
@@ -237,7 +288,7 @@ const AssistantSettings = observer(function AssistantSettings() {
                 setKeyBusy(true);
                 setKeyMessage("");
                 store
-                  .setLlmKey(null)
+                  .setLlmKey(null, null)
                   .then(() => setKeyMessage("Session key cleared."))
                   .catch((err) => setKeyMessage(errorMessage(err)))
                   .finally(() => setKeyBusy(false));
@@ -246,20 +297,23 @@ const AssistantSettings = observer(function AssistantSettings() {
               Clear key
             </button>
             <span className="subtle">
-              Status: {store.llmKeyConfigured === true ? "configured for this session" : "no session key"}
+              Status: {store.llmKeyConfigured === true ? "configured for this endpoint" : "no session key for this endpoint"}
             </span>
           </div>
+          {dirty ? (
+            <p className="hint-line">Save endpoint settings before saving a key or testing.</p>
+          ) : null}
           {keyMessage ? <p className="subtle">{keyMessage}</p> : null}
           <h3>Connection test</h3>
           <div className="tools">
             <button
               className="btn"
-              disabled={testBusy || !p.assistantEndpoint.trim() || !p.assistantModel.trim()}
+              disabled={testBusy || dirty || !savedEndpoint || !p.assistantModel.trim()}
               onClick={() => {
                 setTestBusy(true);
                 setTestResult("");
                 setTestError("");
-                apiAssistantLlmTest(p.assistantEndpoint.trim(), p.assistantModel.trim())
+                apiAssistantLlmTest(savedEndpoint, p.assistantModel.trim())
                   .then((result) =>
                     setTestResult(
                       `Connected to ${result.host} · ${result.model} · ${result.latency_ms} ms · reply: ${result.reply}`,

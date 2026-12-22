@@ -31,40 +31,92 @@ const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
 const MAX_RESPONSE_BYTES: usize = 512 * 1024;
 const MAX_ANSWER_CHARS: usize = 48_000;
 
-static SESSION_KEY: OnceLock<Mutex<Option<String>>> = OnceLock::new();
+#[derive(Clone)]
+struct SessionKey {
+    key: String,
+    origin: String,
+}
 
-fn key_cell() -> &'static Mutex<Option<String>> {
+static SESSION_KEY: OnceLock<Mutex<Option<SessionKey>>> = OnceLock::new();
+
+fn key_cell() -> &'static Mutex<Option<SessionKey>> {
     SESSION_KEY.get_or_init(|| Mutex::new(None))
 }
 
-fn configured_key() -> Option<String> {
-    key_cell().lock().ok().and_then(|guard| guard.clone())
+fn configured_key_for(endpoint: &ValidatedEndpoint) -> Option<String> {
+    key_cell()
+        .lock()
+        .ok()
+        .and_then(|guard| guard.clone())
+        .filter(|stored| stored.origin == endpoint.origin)
+        .map(|stored| stored.key)
 }
 
 /// Set (or clear) the OpenAI-compatible API key for this app session only.
-/// The key is never persisted, returned, or logged.
+/// A saved key is bound to the validated endpoint origin; changing providers
+/// requires re-entering it. The key is never persisted, returned, or logged.
 #[tauri::command]
-pub fn assistant_set_llm_key(key: Option<String>) -> ApiResult<Value> {
+pub fn assistant_set_llm_key(key: Option<String>, endpoint: Option<String>) -> ApiResult<Value> {
     let key = key
         .map(|value| value.trim().to_string())
         .filter(|value| !value.is_empty());
-    let configured = key.is_some();
     let mut guard = key_cell()
         .lock()
         .map_err(|_| util::other("LLM key state lock poisoned"))?;
-    *guard = key;
-    Ok(json!({ "configured": configured }))
+    match key {
+        None => {
+            *guard = None;
+            Ok(json!({ "configured": false }))
+        }
+        Some(key) => {
+            let raw_endpoint = endpoint
+                .as_deref()
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .ok_or_else(|| {
+                    util::invalid_argument("LLM endpoint is required when saving a session key")
+                })?;
+            let validated = validate_llm_endpoint(raw_endpoint)?;
+            *guard = Some(SessionKey {
+                key,
+                origin: validated.origin,
+            });
+            Ok(json!({ "configured": true }))
+        }
+    }
 }
 
 #[tauri::command]
-pub fn assistant_llm_key_status() -> ApiResult<Value> {
-    Ok(json!({ "configured": configured_key().is_some() }))
+pub fn assistant_llm_key_status(endpoint: Option<String>) -> ApiResult<Value> {
+    let configured = match endpoint
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty())
+    {
+        Some(raw) => {
+            let validated = validate_llm_endpoint(raw)?;
+            configured_key_for(&validated).is_some()
+        }
+        None => key_cell().lock().ok().is_some_and(|guard| guard.is_some()),
+    };
+    Ok(json!({ "configured": configured }))
+}
+
+/// Validate an endpoint without network access or persisting it.
+#[tauri::command]
+pub fn assistant_validate_endpoint(endpoint: Option<String>) -> ApiResult<Value> {
+    let validated = validate_llm_endpoint(endpoint.as_deref().unwrap_or(""))?;
+    Ok(json!({
+        "host": validated.host,
+        "chat_url": validated.chat_url,
+    }))
 }
 
 #[derive(Debug, Clone)]
 pub(crate) struct ValidatedEndpoint {
     pub chat_url: String,
     pub host: String,
+    pub origin: String,
 }
 
 fn endpoint_invalid(message: impl Into<String>) -> ApiError {
@@ -119,9 +171,11 @@ pub(crate) fn validate_llm_endpoint(raw: &str) -> Result<ValidatedEndpoint, ApiE
     if !base.ends_with("/chat/completions") {
         base.push_str("/chat/completions");
     }
+    let origin = url.origin().ascii_serialization();
     Ok(ValidatedEndpoint {
         chat_url: base,
         host,
+        origin,
     })
 }
 
@@ -340,18 +394,10 @@ pub async fn assistant_llm_prepare(
         .get("age")
         .and_then(Value::as_str)
         .map(str::to_string);
-    let observations = answer
-        .get("observations")
-        .and_then(Value::as_array)
-        .map(|items| {
-            items
-                .iter()
-                .filter_map(Value::as_str)
-                .take(MAX_OBSERVATIONS)
-                .map(|line| scrub_identifiers(line, include_identifiers, &replacements))
-                .collect::<Vec<_>>()
-        })
-        .unwrap_or_default();
+    // Only structured finding codes are sent. Free-text local observations
+    // can contain warning event messages and child Pod names even when the
+    // user has not opted into events or identifiers.
+    let observations = llm_observations(&answer, include_events);
     let events = if include_events {
         answer
             .get("events")
@@ -426,6 +472,38 @@ pub async fn assistant_llm_prepare(
     }))
 }
 
+/// Extract only structured local finding codes (for example
+/// `warning:PodCrashLoopBackOff`) for the LLM payload. Never include raw
+/// observations, event messages or child Pod names here.
+fn llm_observations(answer: &Value, include_events: bool) -> Vec<String> {
+    answer
+        .get("finding_codes")
+        .and_then(Value::as_array)
+        .map(|items| {
+            let mut codes: Vec<String> = Vec::new();
+            for item in items.iter().filter_map(Value::as_str) {
+                let code = sanitize_text(item, 120);
+                if code.trim().is_empty() {
+                    continue;
+                }
+                if !include_events {
+                    let name = code.rsplit(':').next().unwrap_or(&code);
+                    if name.starts_with("Event") {
+                        continue;
+                    }
+                }
+                if !codes.iter().any(|existing| existing == &code) {
+                    codes.push(code);
+                }
+                if codes.len() >= MAX_OBSERVATIONS {
+                    break;
+                }
+            }
+            codes
+        })
+        .unwrap_or_default()
+}
+
 async fn send_chat(
     endpoint: &ValidatedEndpoint,
     model: &str,
@@ -445,10 +523,10 @@ async fn send_chat(
         "temperature": 0.2,
     });
     let mut request = client.post(&endpoint.chat_url).json(&body);
-    if let Some(key) = configured_key() {
+    if let Some(key) = configured_key_for(endpoint) {
         request = request.bearer_auth(key);
     }
-    let response = request
+    let mut response = request
         .send()
         .await
         .map_err(|err| util::other(format!("LLM request failed: {err}")))?;
@@ -467,24 +545,29 @@ async fn send_chat(
             MAX_RESPONSE_BYTES
         )));
     }
-    let bytes = response
-        .bytes()
-        .await
-        .map_err(|err| util::other(format!("failed to read LLM response: {err}")))?;
-    if bytes.len() > MAX_RESPONSE_BYTES {
-        return Err(util::other(format!(
-            "LLM response exceeded {} bytes",
-            MAX_RESPONSE_BYTES
-        )));
-    }
-    let text = String::from_utf8_lossy(&bytes);
     if !status.is_success() {
-        let (detail, _) = truncate_chars(text.trim(), 1200);
+        // Never echo provider error bodies: they may contain request data or
+        // reflected credentials.
         return Err(util::other(format!(
-            "LLM request failed with HTTP {}: {detail}",
+            "LLM request failed with HTTP {}",
             status.as_u16()
         )));
     }
+    let mut bytes = Vec::new();
+    while let Some(chunk) = response
+        .chunk()
+        .await
+        .map_err(|err| util::other(format!("failed to read LLM response: {err}")))?
+    {
+        if bytes.len().saturating_add(chunk.len()) > MAX_RESPONSE_BYTES {
+            return Err(util::other(format!(
+                "LLM response exceeded {} bytes",
+                MAX_RESPONSE_BYTES
+            )));
+        }
+        bytes.extend_from_slice(&chunk);
+    }
+    let text = String::from_utf8_lossy(&bytes);
     let value: Value = serde_json::from_str(&text)
         .map_err(|_| util::other("LLM endpoint returned invalid JSON"))?;
     let content = extract_chat_content(&value)
@@ -640,16 +723,48 @@ mod tests {
     }
 
     #[test]
-    fn session_key_is_not_returned_by_status() {
-        let set = assistant_set_llm_key(Some("sk-test-secret-value".to_string())).unwrap();
+    fn session_key_is_bound_to_endpoint_origin_and_not_returned() {
+        let endpoint = "https://api.a.example/v1";
+        let set = assistant_set_llm_key(
+            Some("sk-test-secret-value".to_string()),
+            Some(endpoint.to_string()),
+        )
+        .unwrap();
         assert_eq!(set["configured"], json!(true));
-        let status = assistant_llm_key_status().unwrap();
+        let status = assistant_llm_key_status(Some(endpoint.to_string())).unwrap();
         assert_eq!(status["configured"], json!(true));
         assert!(!status.to_string().contains("sk-test-secret-value"));
-        assistant_set_llm_key(None).unwrap();
+        // A different provider origin must not receive the stored key.
+        let other = assistant_llm_key_status(Some("https://api.b.example/v1".to_string())).unwrap();
+        assert_eq!(other["configured"], json!(false));
+        assistant_set_llm_key(None, None).unwrap();
         assert_eq!(
-            assistant_llm_key_status().unwrap()["configured"],
+            assistant_llm_key_status(Some(endpoint.to_string())).unwrap()["configured"],
             json!(false)
         );
+    }
+
+    #[test]
+    fn observations_omit_event_messages_and_child_pod_names() {
+        let answer = json!({
+            "observations": [
+                "[warning] PodWarning: Warning Backoff child-pod-xyz failed",
+                "Pods (2): child-pod-xyz Running, other-pod-abc Running"
+            ],
+            "finding_codes": [
+                "warning:PodCrashLoopBackOff",
+                "warning:PodWarning",
+                "warning:EventBackOff"
+            ]
+        });
+        let observations = llm_observations(&answer, false);
+        assert_eq!(
+            observations,
+            vec!["warning:PodCrashLoopBackOff", "warning:PodWarning"]
+        );
+        let joined = observations.join(" ");
+        assert!(!joined.contains("child-pod-xyz"));
+        assert!(!joined.contains("Backoff"));
+        assert!(llm_observations(&answer, true).contains(&"warning:EventBackOff".to_string()));
     }
 }

@@ -136,6 +136,27 @@ function isClusterScopedView(view: ViewId): boolean {
   return isResourceView(view) || CLUSTER_VIEW_IDS.has(view);
 }
 
+
+function nodeDebugPlanTarget(
+  plan: ActionPlan | null,
+): { context: string; node: string; namespace: string; pod: string } | null {
+  const request = plan?.request as { action?: string; manifest?: Record<string, unknown> } | undefined;
+  if (!plan || request?.action !== "apply") return null;
+  const manifest = request.manifest as
+    | {
+        metadata?: { name?: string; namespace?: string; labels?: Record<string, string> };
+        spec?: { nodeName?: string };
+      }
+    | undefined;
+  if (manifest?.metadata?.labels?.["freelens.dev/node-debug"] !== "true") return null;
+  return {
+    context: plan.context.context,
+    node: manifest.spec?.nodeName ?? "",
+    namespace: manifest.metadata.namespace ?? "default",
+    pod: manifest.metadata.name ?? "",
+  };
+}
+
 export class AppStore {
   // ---- connection / scope -------------------------------------------------
   contexts: ContextInfo[] = [];
@@ -253,6 +274,8 @@ export class AppStore {
   diagnoseLoading = false;
   diagnoseError: string | null = null;
 
+  nodeShellPending: string | null = null;
+
   // ---- approval modal ------------------------------------------------------
   approvalPlan: ActionPlan | null = null;
   approvalStage: ApprovalStage = "review";
@@ -346,14 +369,7 @@ export class AppStore {
     if (this.initStarted) return;
     this.initStarted = true;
     await desk.init();
-    void api
-      .apiAssistantLlmKeyStatus()
-      .then((status) =>
-        runInAction(() => {
-          this.llmKeyConfigured = status.configured;
-        }),
-      )
-      .catch(() => undefined);
+    void this.refreshLlmKeyStatus(desk.prefs.assistantEndpoint || null);
     void api
       .apiAppVersion()
       .then((version) =>
@@ -1701,18 +1717,49 @@ export class AppStore {
     }
   }
 
-  async openNodeHostShell(context: string, namespace: string, pod: string, node: string): Promise<void> {
+  async cleanupNodeDebugPod(
+    context: string,
+    namespace: string,
+    pod: string,
+    uid: string,
+    node: string,
+  ): Promise<void> {
     try {
-      await api.apiNodeDebugReady(context, namespace, pod);
-      this.forceResetApproval();
+      await api.apiNodeDebugCleanup(context, namespace, pod, uid, node);
+    } catch (err) {
+      this.showToast(`Node debug Pod cleanup failed: ${errorMessage(err)}`, "error");
+    }
+  }
+
+  async openNodeHostShell(
+    context: string,
+    namespace: string,
+    pod: string,
+    uid: string,
+    node: string,
+  ): Promise<void> {
+    if (this.nodeShellPending) return;
+    this.nodeShellPending = `${context}|${namespace}|${pod}`;
+    try {
+      await api.apiNodeDebugReady(context, namespace, pod, uid, node);
       desk.open({
         type: "terminal",
         title: `Node shell · ${node}`,
-        nodeShell: { node, namespace, pod, container: "debug" },
+        nodeShell: { context, uid, node, namespace, pod, container: "debug" },
       });
+      this.forceResetApproval();
       this.showToast(`Node debug pod ${namespace}/${pod} is ready. Closing the shell deletes it.`, "info");
     } catch (err) {
-      this.showToast(`Node shell not ready: ${errorMessage(err)}`, "error");
+      let cleanupFailure = "";
+      try {
+        await api.apiNodeDebugCleanup(context, namespace, pod, uid, node);
+      } catch (cleanupErr) {
+        cleanupFailure = ` · cleanup failed: ${errorMessage(cleanupErr)}`;
+      }
+      this.showToast(`Node shell not ready: ${errorMessage(err)}${cleanupFailure}`, "error");
+      this.forceResetApproval();
+    } finally {
+      this.nodeShellPending = null;
     }
   }
 
@@ -1730,11 +1777,33 @@ export class AppStore {
     if (
       this.approvalStage === "approving" ||
       this.approvalStage === "executing" ||
-      this.approvalStage === "denying"
+      this.approvalStage === "denying" ||
+      this.nodeShellPending
     ) {
       return;
     }
+    const target =
+      this.approvalStage === "done" ? nodeDebugPlanTarget(this.approvalPlan) : null;
+    const uid = this.executedNodeDebugUid();
     this.forceResetApproval();
+    if (target && uid) {
+      void this.cleanupNodeDebugPod(
+        target.context,
+        target.namespace,
+        target.pod,
+        uid,
+        target.node,
+      );
+    }
+  }
+
+  executedNodeDebugUid(): string | null {
+    const result = this.approvalExecution?.result as
+      | { updated?: { metadata?: { uid?: string } } }
+      | undefined;
+    return typeof result?.updated?.metadata?.uid === "string"
+      ? result.updated.metadata.uid
+      : null;
   }
 
   forceResetApproval(): void {
@@ -1858,8 +1927,21 @@ export class AppStore {
 
   // ---- updates -------------------------------------------------------------
 
-  async setLlmKey(key: string | null): Promise<void> {
-    const result = await api.apiAssistantSetLlmKey(key);
+  async refreshLlmKeyStatus(endpoint: string | null): Promise<void> {
+    try {
+      const result = await api.apiAssistantLlmKeyStatus(endpoint);
+      runInAction(() => {
+        this.llmKeyConfigured = result.configured;
+      });
+    } catch {
+      runInAction(() => {
+        this.llmKeyConfigured = false;
+      });
+    }
+  }
+
+  async setLlmKey(key: string | null, endpoint: string | null): Promise<void> {
+    const result = await api.apiAssistantSetLlmKey(key, endpoint);
     runInAction(() => {
       this.llmKeyConfigured = result.configured;
     });

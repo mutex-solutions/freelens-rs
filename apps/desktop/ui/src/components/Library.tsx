@@ -2,7 +2,7 @@
  * Copyright (c) Freelens Authors. All rights reserved.
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { ArrowUpRight, Cloud, Star } from "lucide-react";
 import {
@@ -272,15 +272,21 @@ export const Assistant = observer(function Assistant() {
   const [sendBusy, setSendBusy] = useState(false);
   const [llmResult, setLlmResult] = useState<LlmSendResult>();
   const [llmError, setLlmError] = useState("");
+  const llmRevision = useRef(0);
   const context = s.selectedContext;
   const mode = d.prefs.assistantMode;
   const endpoint = d.prefs.assistantEndpoint.trim();
   const model = d.prefs.assistantModel.trim();
   const clearLlm = () => {
+    llmRevision.current += 1;
     setPreview(undefined);
     setLlmResult(undefined);
     setLlmError("");
+    setPreviewBusy(false);
   };
+  useEffect(() => {
+    void s.refreshLlmKeyStatus(endpoint || null);
+  }, [endpoint]);
   const list = useQuery(
     async () =>
       !d.prefs.assistant || kind.toLowerCase().startsWith("secret")
@@ -403,6 +409,7 @@ export const Assistant = observer(function Assistant() {
               className="btn"
               disabled={previewBusy || sendBusy || !canPrepare}
               onClick={() => {
+                const seq = ++llmRevision.current;
                 setPreviewBusy(true);
                 setPreview(undefined);
                 setLlmResult(undefined);
@@ -419,9 +426,15 @@ export const Assistant = observer(function Assistant() {
                   includeLogs,
                   includeIdentifiers: includeIds,
                 })
-                  .then(setPreview)
-                  .catch((err) => setLlmError(errorMessage(err)))
-                  .finally(() => setPreviewBusy(false));
+                  .then((prepared) => {
+                    if (seq === llmRevision.current) setPreview(prepared);
+                  })
+                  .catch((err) => {
+                    if (seq === llmRevision.current) setLlmError(errorMessage(err));
+                  })
+                  .finally(() => {
+                    if (seq === llmRevision.current) setPreviewBusy(false);
+                  });
               }}
             >
               {previewBusy ? "Preparing preview…" : "Prepare model request…"}
@@ -500,6 +513,12 @@ export const Assistant = observer(function Assistant() {
         ) : null}
       </form>
 
+      {llmError && !preview ? (
+        <div className="alert alert-error" role="alert">
+          {llmError}
+        </div>
+      ) : null}
+
       {preview ? (
         <section className="panel llm-preview">
           <div className="row">
@@ -541,7 +560,7 @@ export const Assistant = observer(function Assistant() {
               onClick={() => {
                 setSendBusy(true);
                 setLlmError("");
-                apiAssistantLlmSend(endpoint, model, preview.payload)
+                apiAssistantLlmSend(preview.chat_url, preview.model, preview.payload)
                   .then(setLlmResult)
                   .catch((err) => setLlmError(errorMessage(err)))
                   .finally(() => setSendBusy(false));
