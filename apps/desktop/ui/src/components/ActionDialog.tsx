@@ -286,14 +286,8 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
   const helmNeedsChart = helmOperation === "install" || helmOperation === "upgrade";
 
   return (
-    <div className="modal-overlay" role="presentation">
-      <form
-        className="modal action-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-label={dialog.title}
-        onSubmit={submit}
-      >
+    <div className="modal-overlay">
+      <form className="modal action-modal" onSubmit={submit}>
         <div className="modal-header">
           <div>
             <h2>{dialog.title}</h2>
@@ -338,7 +332,7 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
                   step={1}
                   value={replicas}
                   onChange={(e) => setReplicas(e.target.value)}
-                  autoFocus
+                  data-initial-focus
                 />
               </Field>
             </div>
@@ -461,7 +455,7 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
                   value={execCommand}
                   onChange={(e) => setExecCommand(e.target.value)}
                   placeholder='["sh","-c","id"] or ls -la'
-                  autoFocus
+                  data-initial-focus
                 />
               </Field>
               <div className="hint-line span-2">
@@ -480,7 +474,7 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
                   onChange={(e) => setReleaseName(e.target.value)}
                   placeholder="my-release"
                   readOnly={helmOperation !== "install"}
-                  autoFocus={helmOperation === "install"}
+                  data-initial-focus={helmOperation === "install" || undefined}
                 />
               </Field>
               <Field label="Namespace">
@@ -500,7 +494,7 @@ const ActionForm = observer(function ActionForm({ dialog }: { dialog: ActionDial
                       value={chart}
                       onChange={(e) => setChart(e.target.value)}
                       placeholder="bitnami/nginx or ./chart"
-                      autoFocus={helmOperation === "upgrade"}
+                      data-initial-focus={helmOperation === "upgrade" || undefined}
                     />
                   </Field>
                   <Field label="Chart version (optional)">

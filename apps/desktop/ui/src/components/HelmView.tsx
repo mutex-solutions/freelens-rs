@@ -114,16 +114,26 @@ export const HelmView = observer(function HelmView() {
                 </thead>
                 <tbody>
                   {filtered.map((rel, index) => {
+                    const name = helmField(rel, ["name"]);
+                    const namespace = helmField(rel, ["namespace"]);
                     const status = helmField(rel, ["status"]);
                     const selected = sameRelease(store.selectedRelease, rel);
                     return (
                       <tr
-                        key={`${helmField(rel, ["namespace"])}:${helmField(rel, ["name"])}:${index}`}
+                        key={`${namespace}:${name}:${index}`}
                         className={selected ? "selected" : ""}
                         onClick={() => store.selectRelease(rel)}
                       >
-                        <td className="cell-name">{helmField(rel, ["name"]) || "—"}</td>
-                        <td>{helmField(rel, ["namespace"]) || "—"}</td>
+                        <td>
+                          <button
+                            type="button"
+                            className="cell-name"
+                            aria-label={`${name || "Unnamed"}: view Helm release${namespace ? ` in ${namespace}` : ""}`}
+                          >
+                            {name || "—"}
+                          </button>
+                        </td>
+                        <td>{namespace || "—"}</td>
                         <td>{helmField(rel, ["revision"]) || "—"}</td>
                         <td title={helmField(rel, ["updated"])}>{helmField(rel, ["updated"]) || "—"}</td>
                         <td>

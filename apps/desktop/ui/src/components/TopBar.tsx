@@ -78,19 +78,36 @@ export const TopBar = observer(function TopBar() {
     };
   }, [context, d.refresh, s.connection, s.selectedContext]);
   useEffect(() => {
+    let enterStartedInDialog = false;
+    const resetEnter = () => {
+      enterStartedInDialog = false;
+    };
+    const releaseKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter") resetEnter();
+    };
     const keys = (e: KeyboardEvent) => {
       if (d.closing) return;
       const input = (e.target as HTMLElement)?.closest(
         "input,select,textarea,[contenteditable],.xterm,.monaco-editor",
       );
+      if (e.key === "Enter") {
+        const target = e.target as HTMLElement;
+        if (!e.repeat) {
+          enterStartedInDialog = !(target instanceof HTMLTextAreaElement) && !!target?.closest(".change-dialog");
+        } else if (enterStartedInDialog) {
+          // Keep the same press from reaching the opener after dialog dismissal.
+          e.preventDefault();
+          return;
+        }
+      }
       if (e.key === "Escape") {
+        // Escape belongs to the topmost native dialog while a change is open.
+        if (s.approvalPlan || s.actionDialog) return;
         if (d.palette || d.notices)
           act(() => {
             d.palette = false;
             d.notices = false;
           });
-        else if (s.approvalPlan) s.closeApprovalModal();
-        else if (s.actionDialog) s.closeActionDialog();
         else if (s.selectedSummary || s.selectedPlan || s.selectedRelease || s.selectedAudit)
           s.clearSelection();
         else
@@ -101,14 +118,18 @@ export const TopBar = observer(function TopBar() {
         return;
       }
       if ((e.metaKey || e.ctrlKey) && e.key === "Enter") {
+        if (s.approvalPlan) {
+          e.preventDefault();
+          return;
+        }
         const form =
           document.querySelector<HTMLFormElement>(".action-modal") ??
-          (!s.approvalPlan && !d.palette
+          (!d.palette
             ? document.querySelector<HTMLFormElement>(".toolpage:not([hidden]) form.plan")
             : null);
         if (form) {
           e.preventDefault();
-          form.requestSubmit();
+          if (!e.repeat) form.requestSubmit();
         }
         return;
       }
@@ -140,12 +161,18 @@ export const TopBar = observer(function TopBar() {
       }
     };
     window.addEventListener("keydown", keys, true);
-    return () => window.removeEventListener("keydown", keys, true);
+    window.addEventListener("keyup", releaseKey, true);
+    window.addEventListener("blur", resetEnter);
+    return () => {
+      window.removeEventListener("keydown", keys, true);
+      window.removeEventListener("keyup", releaseKey, true);
+      window.removeEventListener("blur", resetEnter);
+    };
   }, []);
   const ns = s.allNamespaces ? "" : s.namespace || "default";
   return (
     <>
-      <header className="mast" inert={!!(s.actionDialog || s.approvalPlan || d.palette)}>
+      <header className="mast" inert={d.palette}>
         <div className="wordmark">
           <button className="home" title="Cluster catalog" onClick={() => go("catalog")}>
             <img className="brand-mark" src={markUrl} alt="" />

@@ -91,6 +91,7 @@ export const EventsView = observer(function EventsView() {
             <tbody>
               {items.map((item, index) => {
                 const s = item.summary;
+                const reason = s.columns["reason"] ?? "—";
                 const selected =
                   store.selectedSummary?.name === s.name &&
                   store.selectedSummary?.kind === "Event" &&
@@ -106,7 +107,15 @@ export const EventsView = observer(function EventsView() {
                     <td>
                       <Badge tone={statusTone(s.status)}>{s.status || "—"}</Badge>
                     </td>
-                    <td>{s.columns["reason"] ?? "—"}</td>
+                    <td>
+                      <button
+                        type="button"
+                        className="cell-name"
+                        aria-label={`${reason}: view event ${s.namespace ? `${s.namespace}/` : ""}${s.name}`}
+                      >
+                        {reason}
+                      </button>
+                    </td>
                     {allNamespaces ? <td>{s.namespace ?? "—"}</td> : null}
                     <td>{s.columns["object"] ?? "—"}</td>
                     <td className="wrap-cell" title={s.columns["message"] ?? ""}>

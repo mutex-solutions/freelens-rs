@@ -185,7 +185,7 @@ const Grid = observer(function Grid({
   const [hidden, hide] = useState<string[]>([]);
   const [page, setPage] = useState(0);
   const [checked, select] = useState<string[]>([]);
-  const [menu, show] = useState<{ row: Row; x: number; y: number }>();
+  const [menu, show] = useState<{ row: Row; x: number; y: number; opener?: HTMLButtonElement }>();
   const resource = data?.descriptor;
   const secret = resource?.kind === "Secret";
   const rows = data?.items ?? [];
@@ -466,8 +466,9 @@ const Grid = observer(function Grid({
                       title="Resource actions"
                       onClick={(e) => {
                         e.stopPropagation();
-                        const r = e.currentTarget.getBoundingClientRect();
-                        show({ row: x, x: r.left, y: r.bottom });
+                        const opener = e.currentTarget;
+                        const r = opener.getBoundingClientRect();
+                        show({ row: x, x: r.left, y: r.bottom, opener });
                       }}
                     >
                       <Ellipsis />
@@ -497,7 +498,16 @@ const Grid = observer(function Grid({
         </div>
       )}
       {menu && (
-        <div className="veil clear" onClick={() => show(undefined)}>
+        <div
+          className="veil clear"
+          onClick={(e) => {
+            // The menu item disappears; let the modal capture the persistent button.
+            if (e.detail === 0 && s.actionDialog && menu.opener?.isConnected) {
+              menu.opener.focus({ preventScroll: true });
+            }
+            show(undefined);
+          }}
+        >
           <div
             className="panel contextmenu"
             style={{
