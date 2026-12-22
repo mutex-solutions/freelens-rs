@@ -102,6 +102,16 @@ Added desktop commands:
 - `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` pass.
 - Headless xvfb smoke plus embedded bridge socket/token/lock check; browser demonstration-mode smoke covers navigation, split tables, inspector, Monaco/diff/Helm views, logs, xterm, sandbox broker, plan/approval flow, theme persistence, and narrow viewport with no application console errors.
 
+### Keyboard regression (browser DEMO)
+
+Run `pnpm preview` from `apps/desktop/ui` after building. Check that the status bar says **DEMO** before testing.
+
+1. Open **Events**, then **Helm → Releases**. Tab to a row's button (reason or release name). Check that the focus ring is visible; press Enter or Space and verify that the same details open as when clicking the row. Escape closes details.
+2. Open a **Deployment**, then **Scale…**. Focus starts on **Desired replicas**. Tab and Shift+Tab through the dialog in both directions; each wraps at the edge without reaching **Watching** or any other background controls. Escape or **Cancel** returns focus to **Scale…**.
+3. Reopen **Scale…** and use **Create plan…** or Ctrl/Cmd+Enter. Focus moves into the approval dialog; Tab and Shift+Tab wrap there too. Ctrl/Cmd+Enter leaves the plan pending, even when **Approve & Execute** has focus. Escape returns focus to **Scale…**.
+4. Reopen the pending plan from **Approvals → Review…** and click **Cancel**. Focus returns to **Review…** and the plan remains pending. In DEMO only, reopen it and click **Approve & Execute**; the dialog reports a simulated execution.
+5. Open **Apply YAML**, enter a demo ConfigMap, and focus **Review plan**. Press Ctrl/Cmd+Enter to open approval, then Escape. Focus returns to **Review plan** even though the button was temporarily disabled while planning.
+
 ## Updates
 
 The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `update_install`, and `update_restart` to the webview. The update endpoint is `https://github.com/mutex-solutions/freelens-rs/releases/latest/download/latest.json` with signature verification enabled (`requireSignedVersion` in the updater config). Preferences → App shows the current version, checks for updates, installs a verified update, and prompts for restart. Release workflows provide the signing key and updater signatures; local development builds do not overwrite installed releases unless a signed newer version is available.

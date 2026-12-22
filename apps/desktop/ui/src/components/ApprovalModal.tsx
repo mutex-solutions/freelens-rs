@@ -41,8 +41,8 @@ const ApprovalDialog = observer(function ApprovalDialog({ plan }: { plan: Action
               : "pending approval";
 
   return (
-    <div className="modal-overlay" role="presentation">
-      <div className="modal approval-modal" role="dialog" aria-modal="true" aria-label="Change approval">
+    <div className="modal-overlay">
+      <div className="modal approval-modal">
         <div className="modal-header">
           <div>
             <h2>{stage === "done" ? "Change executed" : stage === "error" ? "Change not completed" : "Approve change"}</h2>

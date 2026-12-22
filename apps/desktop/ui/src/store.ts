@@ -268,6 +268,7 @@ export class AppStore {
   toast: ToastMessage | null = null;
 
   // ---- non-observable internals --------------------------------------------
+  approvalReturnFocus: HTMLElement | null = null;
   refreshSeq = 0;
   detailSeq = 0;
   diagSeq = 0;
@@ -284,6 +285,7 @@ export class AppStore {
     makeAutoObservable(
       this,
       {
+        approvalReturnFocus: false,
         refreshSeq: false,
         detailSeq: false,
         diagSeq: false,
@@ -1670,6 +1672,8 @@ export class AppStore {
 
   async submitApplyYaml(yaml: string): Promise<void> {
     if (this.actionCreating) return;
+    // A focused submit button loses focus as soon as planning disables it.
+    const opener = document.activeElement;
     this.actionCreating = true;
     this.actionError = null;
     try {
@@ -1677,11 +1681,7 @@ export class AppStore {
       runInAction(() => {
         this.actionCreating = false;
         this.actionDialog = null;
-        this.approvalPlan = plan;
-        this.approvalStage = "review";
-        this.approvalError = null;
-        this.approvalExecution = null;
-        this.approvalResultPlan = null;
+        this.openApprovalModal(plan, opener instanceof HTMLElement ? opener : null);
       });
       void this.loadPlans();
     } catch (err) {
@@ -1694,7 +1694,8 @@ export class AppStore {
 
   // ---- approval modal ------------------------------------------------------
 
-  openApprovalModal(plan: ActionPlan): void {
+  openApprovalModal(plan: ActionPlan, returnFocus: HTMLElement | null = null): void {
+    this.approvalReturnFocus = returnFocus;
     this.approvalPlan = plan;
     this.approvalStage = "review";
     this.approvalError = null;
@@ -1714,6 +1715,7 @@ export class AppStore {
   }
 
   forceResetApproval(): void {
+    this.approvalReturnFocus = null;
     this.approvalPlan = null;
     this.approvalStage = "review";
     this.approvalError = null;

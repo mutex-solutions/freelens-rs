@@ -28,8 +28,7 @@ import { CostView } from "./components/CostView";
 import { ExtensionsView } from "./components/ExtensionsView";
 import { PluginsView } from "./components/PluginsView";
 import { DetailPanel } from "./components/DetailPanel";
-import { ApprovalModal } from "./components/ApprovalModal";
-import { ActionDialog } from "./components/ActionDialog";
+import { ChangeDialog } from "./components/ChangeDialog";
 import { Toast } from "./components/Toast";
 import { ErrorState } from "./components/StateViews";
 
@@ -148,7 +147,7 @@ export const App = observer(function App() {
       data-theme={desk.prefs.theme}
     >
       <TopBar />
-      <div className="app-body" inert={!!(store.actionDialog || store.approvalPlan || desk.palette)}>
+      <div className="app-body" inert={desk.palette}>
         <Sidebar />
         <div className="workbench">
           <TabStrip />
@@ -163,9 +162,8 @@ export const App = observer(function App() {
         </div>
       </div>
       <StatusBar />
-      <ApprovalModal />
-      <ActionDialog />
-      <Toast />
+      {/* ChangeDialog renders the toast in the top layer while it is open. */}
+      {store.actionDialog || store.approvalPlan ? <ChangeDialog /> : <Toast />}
     </div>
   );
 });

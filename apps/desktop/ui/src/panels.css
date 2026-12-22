@@ -65,7 +65,7 @@
 .data-table .cell-name {
   font-weight: 540;
 }
-.resource .cell-name {
+.data-table button.cell-name {
   padding: 4px 0;
   color: var(--accent);
 }
