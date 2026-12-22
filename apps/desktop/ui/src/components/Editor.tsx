@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { observer } from "mobx-react";
 import { parse } from "yaml";
 import { invoke, errorMessage } from "../api";
-import { desk as d } from "../workspace";
+import { desk as d, type Tool } from "../workspace";
 import { store as s } from "../store";
 import { copy, download, fail } from "../live";
 import type { editor } from "monaco-editor";
@@ -107,8 +107,9 @@ export const Editor = observer(function Editor({
     );
   return <div className="editor" ref={ref} />;
 });
-export const Manifest = observer(function Manifest({ source = "" }: { source?: string }) {
-  const [text, set] = useState(source);
+export const Manifest = observer(function Manifest({ tool }: { tool: Tool }) {
+  const source = tool.text ?? "";
+  const text = tool.draft ?? source;
   const [name, setName] = useState("");
   const [diff, toggle] = useState(false);
   const [error, setError] = useState("");
@@ -180,7 +181,15 @@ export const Manifest = observer(function Manifest({ source = "" }: { source?: s
       {source && (
         <small>Review redacted fields before applying. Server changes are shown in the approval diff.</small>
       )}
-      <Editor value={text} onChange={set} original={diff ? source : undefined} />
+      <Editor
+        value={text}
+        onChange={(value) =>
+          runInAction(() => {
+            tool.draft = value;
+          })
+        }
+        original={diff ? source : undefined}
+      />
     </form>
   );
 });

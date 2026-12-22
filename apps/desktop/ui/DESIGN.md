@@ -6,7 +6,7 @@ The Cluster catalog card itself opens a context (the pinned star only fixes it a
 
 The left tree groups kinds by task. Star a view to keep it above the tree. Navigation tabs are shortcuts to recent views, not independent copies of the cluster session. Split opens a second resource list with its own search, sort, columns and selection. The second pane refreshes on scope change or manual refresh; the primary list subscribes to snapshots and changes, reverting to five-second polling when the watch is unavailable. Tables page the loaded data, not unreturned rows beyond a server limit. Bulk selection supports copying names, not destructive operations.
 
-The right inspector is transient. The lower dock holds long-lived tools: logs, terminals, YAML drafts, Helm files, port forwards and plan previews. Drag its upper edge to resize. Minimizing or switching dock tabs keeps their sessions mounted; closing a session releases its listener and asks the host to stop its stream. Use **Stop** to end a port forward; it is a host process independent of the view. Leaving the full-page terminal ends that session; use the dock to keep terminals while navigating.
+The right inspector is transient. The lower dock holds long-lived tools: logs, terminals, YAML drafts, Helm files, port forwards and plan previews. Drag its upper edge to resize. Minimizing or switching dock tabs keeps their sessions mounted; closing a session releases its listener and asks the host to stop its stream. Closing a YAML tab whose text differs from its opening text (ignoring line-ending style) asks first; **Close tool** is disabled on edited tabs while the interface shows planning in progress; drafts live in memory only and are never saved or applied automatically. Use **Stop** to end a port forward; it is a host process independent of the view. Leaving the full-page terminal ends that session; use the dock to keep terminals while navigating.
 
 ## Visual language
 
@@ -27,7 +27,7 @@ The Switchpoint mark (two angular routing blocks forming an F plus an amber clus
 | F1–F4, F6–F12 | Activate hotbar slots in order; edit slots under Preferences → App |
 | F5 | Refresh connection, active view, selection and supporting data |
 | Ctrl/⌘ Enter | Submit an action form or active YAML draft **for planning**, never approve |
-| Esc | Close the palette, notifications, review, action or detail; otherwise minimize the dock |
+| Esc | Cancel a draft-discard prompt; close the palette, notifications, review, action or detail; otherwise minimize the dock |
 | Tab / Shift Tab | Move among controls; Enter or Space activates a focused button |
 
 Function keys and `/` do not take over typing in the editor, terminal or form fields. Native window shortcuts can take precedence. Focus inside an extension belongs to the sandbox; return focus to the parent before using workspace shortcuts.
@@ -47,3 +47,11 @@ Extensions render only in `sandbox="allow-scripts"` frames with opaque origins a
 From this package, run `pnpm install --frozen-lockfile`, then `pnpm build` for strict TypeScript and Vite. `pnpm dev` or `pnpm preview` in an ordinary browser shows a labeled **DEMO** session. The simulator uses synthetic records and stores demo preferences locally. Its terminal echoes input without executing it. It does not model all API errors, command effects or streaming lifetimes. Do not enter real credentials.
 
 Smoke path: overview → Pods → inspect YAML and logs → move logs into dock → open a template and preview its diff → Deployments → Scale → review a **demo** plan → confirm an audit entry → open the demo extension and request contexts → toggle variant and reload. Verify a narrow viewport, an unavailable metrics source and a context change with dock tabs open. Native integration requires a separate Tauri-hosted run with a test cluster.
+
+Draft-close regression (manual, in the demo; there is no UI test harness):
+
+1. **Apply YAML**, type a ConfigMap, **Preview diff**, then **Close tool**. A "Discard draft?" dialog names the tab. **Cancel** and, on a second try, Esc both keep the tab, the diff preview and the exact text (**Export** to compare); the dock stays expanded.
+2. Open a second edited manifest and a terminal. Close the first manifest and choose **Discard draft**: only that tab closes and the second draft is intact. The terminal closes without a prompt.
+3. Close a blank manifest, an untouched **Create resource** template, and a template edited then undone. None prompts. Repeat the undo with a template that mixes CRLF and LF.
+4. With an edited manifest open, switch context. One context-switch confirmation appears; dismissing it keeps the draft, accepting it closes the dock tools.
+5. With plan creation delayed, choose **Review plan** on an edited manifest. Its **Close tool** is disabled until the review opens or planning fails; a terminal tab still closes.

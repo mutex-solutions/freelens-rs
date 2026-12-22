@@ -5,7 +5,7 @@
 import { observer } from "mobx-react";
 import { runInAction as act } from "mobx";
 import { ChevronDown, ChevronUp, Plus, X } from "lucide-react";
-import { desk as d, type Tool } from "../workspace";
+import { desk as d, edited, type Tool } from "../workspace";
 import { store as s } from "../store";
 import { Editor, Manifest } from "./Editor";
 import { Logs, Terminal, Forwards } from "./Sessions";
@@ -14,7 +14,7 @@ import { planExpired } from "../format";
 const ToolBody = observer(function ToolBody({ tool: t }: { tool: Tool }) {
   if (t.type === "terminal") return <Terminal {...t} />;
   if (t.type === "logs" && t.item) return <Logs item={t.item} containers={t.containers} />;
-  if (t.type === "yaml") return <Manifest source={t.text} />;
+  if (t.type === "yaml") return <Manifest tool={t} />;
   if (t.type === "helm") return <Editor value={t.text || ""} />;
   if (t.type === "forwards") return <Forwards item={t.item} />;
   const plan = s.plans.find((x) => x.plan_id === t.plan?.plan_id) ?? t.plan;
@@ -34,6 +34,43 @@ const ToolBody = observer(function ToolBody({ tool: t }: { tool: Tool }) {
       <DiffView diff={plan.diff} />
     </>
   ) : null;
+});
+const showModal = (el: HTMLDialogElement | null) => {
+  if (el && !el.open) el.showModal();
+};
+// window.confirm() always returns false in the macOS webview, so ask in the page.
+const DiscardDialog = observer(function DiscardDialog() {
+  const tool = d.tools.find((t) => t.id === d.closing);
+  if (!tool) return null;
+  return (
+    <dialog
+      ref={showModal}
+      className="modal discard-modal"
+      aria-labelledby="discard-title"
+      aria-describedby="discard-text"
+      onClose={() =>
+        act(() => {
+          d.closing = 0;
+        })
+      }
+    >
+      <div className="modal-header">
+        <h2 id="discard-title">Discard draft?</h2>
+      </div>
+      <div className="modal-body" id="discard-text">
+        Closing “{tool.title}” loses its unsaved changes.
+      </div>
+      <form method="dialog" className="modal-footer">
+        <span className="flex-spacer" />
+        <button className="btn" type="submit">
+          Cancel
+        </button>
+        <button className="btn btn-danger" type="button" onClick={() => d.close(tool.id)}>
+          Discard draft
+        </button>
+      </form>
+    </dialog>
+  );
 });
 export const Dock = observer(function Dock() {
   if (!d.tools.length) return null;
@@ -66,7 +103,11 @@ export const Dock = observer(function Dock() {
               >
                 <span>{t.title}</span>
               </button>
-              <button title="Close tool" onClick={() => d.close(t.id)}>
+              <button
+                title="Close tool"
+                disabled={s.actionCreating && edited(t)}
+                onClick={() => d.requestClose(t.id)}
+              >
                 <X />
               </button>
             </div>
@@ -91,6 +132,7 @@ export const Dock = observer(function Dock() {
           <ToolBody tool={t} />
         </div>
       ))}
+      <DiscardDialog />
     </section>
   );
 });
