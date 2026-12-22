@@ -54,6 +54,11 @@ export const ChangeDialog = observer(function ChangeDialog() {
       cancelChange(event);
       return;
     }
+    if (event.key === "Enter" && event.repeat && !(event.target instanceof HTMLTextAreaElement)) {
+      // A held key must not activate controls that receive focus in the next dialog stage.
+      event.preventDefault();
+      return;
+    }
     if (event.key !== "Tab") return;
     const dialog = event.currentTarget;
     const stops = dialog.querySelectorAll<HTMLElement>(tabStops);

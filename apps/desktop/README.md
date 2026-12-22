@@ -108,9 +108,9 @@ Run `pnpm preview` from `apps/desktop/ui` after building. Check that the status 
 
 1. Open **Events**, then **Helm → Releases**. Tab to a row's button (reason or release name). Check that the focus ring is visible; press Enter or Space and verify that the same details open as when clicking the row. Escape closes details.
 2. Open a **Deployment**, then **Scale…**. Focus starts on **Desired replicas**. Tab and Shift+Tab through the dialog in both directions; each wraps at the edge without reaching **Watching** or any other background controls. Escape or **Cancel** returns focus to **Scale…**. Also use the keyboard to open a deployment row’s **Resource actions** button and choose **Scale**; Escape returns focus to **Resource actions** without scrolling the table.
-3. Reopen **Scale…** and use **Create plan…** or Ctrl/Cmd+Enter. Focus moves into the approval dialog; Tab and Shift+Tab wrap there too. Ctrl/Cmd+Enter leaves the plan pending, even when **Approve & Execute** has focus. Escape returns focus to **Scale…**.
+3. Reopen **Scale…** and use **Create plan…** or Ctrl/Cmd+Enter. Focus moves into the approval dialog; Tab and Shift+Tab wrap there too. Ctrl/Cmd+Enter leaves the plan pending, even when **Approve & Execute** has focus. Escape returns focus to **Scale…**. Holding Enter on **Create plan…** creates one plan and leaves review open. Holding Enter on review **Cancel** returns focus to **Scale…** without reopening it.
 4. Reopen the pending plan from **Approvals → Review…** and click **Cancel**. Focus returns to **Review…** and the plan remains pending. In DEMO only, reopen it and click **Approve & Execute**; the dialog reports a simulated execution.
-5. Open **Apply YAML**, enter a demo ConfigMap, and focus **Review plan**. Press Ctrl/Cmd+Enter to open approval, then Escape. Focus returns to **Review plan** even though the button was temporarily disabled while planning.
+5. Open **Apply YAML**, enter a demo ConfigMap, and focus **Review plan**. Press Ctrl/Cmd+Enter to open approval, then Escape. Focus returns to **Review plan** even though the button was temporarily disabled while planning. Repeat from **Template name** or the YAML editor and hold Enter on review **Cancel**; no extra plan or newline is added.
 
 ## Updates
 

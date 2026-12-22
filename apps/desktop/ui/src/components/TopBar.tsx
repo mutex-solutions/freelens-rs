@@ -78,10 +78,27 @@ export const TopBar = observer(function TopBar() {
     };
   }, [context, d.refresh, s.connection, s.selectedContext]);
   useEffect(() => {
+    let enterStartedInDialog = false;
+    const resetEnter = () => {
+      enterStartedInDialog = false;
+    };
+    const releaseKey = (e: KeyboardEvent) => {
+      if (e.key === "Enter") resetEnter();
+    };
     const keys = (e: KeyboardEvent) => {
       const input = (e.target as HTMLElement)?.closest(
         "input,select,textarea,[contenteditable],.xterm,.monaco-editor",
       );
+      if (e.key === "Enter") {
+        const target = e.target as HTMLElement;
+        if (!e.repeat) {
+          enterStartedInDialog = !(target instanceof HTMLTextAreaElement) && !!target?.closest(".change-dialog");
+        } else if (enterStartedInDialog) {
+          // Keep the same press from reaching the opener after dialog dismissal.
+          e.preventDefault();
+          return;
+        }
+      }
       if (e.key === "Escape") {
         // Escape belongs to the topmost native dialog while a change is open.
         if (s.approvalPlan || s.actionDialog) return;
@@ -111,7 +128,7 @@ export const TopBar = observer(function TopBar() {
             : null);
         if (form) {
           e.preventDefault();
-          form.requestSubmit();
+          if (!e.repeat) form.requestSubmit();
         }
         return;
       }
@@ -143,7 +160,13 @@ export const TopBar = observer(function TopBar() {
       }
     };
     window.addEventListener("keydown", keys, true);
-    return () => window.removeEventListener("keydown", keys, true);
+    window.addEventListener("keyup", releaseKey, true);
+    window.addEventListener("blur", resetEnter);
+    return () => {
+      window.removeEventListener("keydown", keys, true);
+      window.removeEventListener("keyup", releaseKey, true);
+      window.removeEventListener("blur", resetEnter);
+    };
   }, []);
   const ns = s.allNamespaces ? "" : s.namespace || "default";
   return (
