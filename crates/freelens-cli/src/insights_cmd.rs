@@ -1,4 +1,5 @@
-//! Read-only insight commands: GitOps, Gateway API, security, cloud metadata and cost.
+//! Read-only insights: GitOps status, Gateway API, security, cloud metadata and cost.
+//! GitOps actions require approval.
 
 use chrono::Utc;
 use clap::{Args, Subcommand};
@@ -13,7 +14,7 @@ use crate::{Cli, Command};
 
 #[derive(Debug, Clone, Subcommand)]
 pub enum GitopsCommand {
-    /// Show Flux/Argo CD application health and sync status
+    /// Show Flux/Argo CD application health and sync status (read-only)
     Status,
     /// Request a Flux reconciliation for a Kustomization/HelmRelease (approval-gated plan)
     Reconcile {
