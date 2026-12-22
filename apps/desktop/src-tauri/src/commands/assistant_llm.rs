@@ -380,6 +380,83 @@ pub async fn assistant_llm_prepare(
     let kind_trimmed = kind.trim().to_string();
     let name_trimmed = name.trim().to_string();
     let namespace_trimmed = namespace.trim().to_string();
+    if kind_trimmed.is_empty() || name_trimmed.is_empty() {
+        // Cluster-wide question: no specific resource target was selected.
+        let answer = crate::commands::assistant::assistant_cluster_context(
+            context.clone(),
+            question.clone(),
+        )
+        .await?;
+        let summary_line = answer
+            .get("summary")
+            .and_then(Value::as_str)
+            .unwrap_or("Cluster health snapshot");
+        let replacements_owned = [context.clone().unwrap_or_default()];
+        let replacements: Vec<&str> = replacements_owned
+            .iter()
+            .map(String::as_str)
+            .filter(|value| !value.trim().is_empty())
+            .collect();
+        let observations = llm_observations(&answer, include_events);
+        let events = if include_events {
+            answer
+                .get("events")
+                .and_then(Value::as_array)
+                .map(|items| {
+                    items
+                        .iter()
+                        .take(MAX_EVENTS)
+                        .map(|event| {
+                            let event_type =
+                                event.get("status").and_then(Value::as_str).unwrap_or("");
+                            let columns = event.get("columns").and_then(Value::as_object);
+                            let field = |key: &str| {
+                                columns
+                                    .and_then(|columns| columns.get(key))
+                                    .and_then(Value::as_str)
+                                    .unwrap_or("")
+                            };
+                            let line = format!(
+                                "{} {}: {}",
+                                event_type.trim(),
+                                field("reason"),
+                                field("message")
+                            );
+                            scrub_identifiers(line.trim(), include_identifiers, &replacements)
+                        })
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let payload = sanitize_payload(LlmPayload {
+            kind: "Cluster".to_string(),
+            question: question.unwrap_or_default(),
+            status: scrub_identifiers(summary_line, include_identifiers, &replacements),
+            ready: None,
+            restarts: None,
+            age: None,
+            resource: include_identifiers
+                .then(|| context.clone().unwrap_or_else(|| "cluster".to_string()))
+                .filter(|value| !value.trim().is_empty()),
+            namespace: None,
+            observations,
+            events,
+            logs_excerpt: None,
+            included_events: include_events,
+            included_logs: false,
+            included_identifiers: include_identifiers,
+        })?;
+        let messages = build_messages(&payload)?;
+        return Ok(json!({
+            "host": endpoint.host,
+            "chat_url": endpoint.chat_url,
+            "model": model,
+            "payload": payload,
+            "messages": messages,
+        }));
+    }
     let answer = crate::commands::assistant::assistant_context(
         context.clone(),
         kind.clone(),

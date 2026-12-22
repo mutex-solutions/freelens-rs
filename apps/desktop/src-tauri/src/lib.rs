@@ -87,6 +87,7 @@ pub fn run() {
             commands::templates::template_save,
             commands::templates::template_delete,
             commands::assistant::assistant_context,
+            commands::assistant::assistant_cluster_context,
             commands::assistant_llm::assistant_set_llm_key,
             commands::assistant_llm::assistant_validate_endpoint,
             commands::assistant_llm::assistant_llm_key_status,

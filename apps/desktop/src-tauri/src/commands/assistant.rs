@@ -3,8 +3,8 @@
 use chrono::Utc;
 use freelens_core::{
     EventQuery, LogOptions, ResourceCatalog, ResourceDescriptor, ResourceSummary, Session,
-    diagnose_workload, events_for_object, get_resource, list_events, pod_logs, redact_for_agent,
-    redact_text, summarize_resource, truncate_log_text,
+    cluster_summary, diagnose_workload, events_for_object, get_resource, list_events, pod_logs,
+    redact_for_agent, redact_text, summarize_resource, truncate_log_text,
 };
 use serde_json::{Value, json};
 
@@ -532,6 +532,121 @@ pub async fn assistant_context(
         "finding_codes": finding_codes,
         "events": events,
         "logs_excerpt": logs_excerpt,
+        "prompt": prompt,
+        "suggested_actions": suggested_actions,
+    }))
+}
+
+/// Collect local, offline-friendly cluster-wide context for an open-ended question.
+#[tauri::command]
+pub async fn assistant_cluster_context(
+    context: Option<String>,
+    question: Option<String>,
+) -> ApiResult<Value> {
+    let question = non_empty(question);
+    let session = connect(context, None).await?;
+    let catalog = ResourceCatalog::discover(session.client()).await?;
+    let summary = cluster_summary(&session, &catalog).await?;
+    let identity = session.identity();
+    let facts = vec![
+        format!(
+            "Context: {} (cluster {}, server {})",
+            identity.context, identity.cluster, identity.server
+        ),
+        format!(
+            "Nodes: {} ready / {} total",
+            summary.nodes_ready, summary.nodes_total
+        ),
+        format!(
+            "Pods: {} running, {} pending, {} failed, {} succeeded, {} unknown ({} total)",
+            summary.pods_running,
+            summary.pods_pending,
+            summary.pods_failed,
+            summary.pods_succeeded,
+            summary.pods_unknown,
+            summary.pods_total
+        ),
+        format!("Namespaces: {}", summary.namespaces),
+        format!("Warning events: {}", summary.warning_events),
+    ];
+    let mut observations: Vec<String> = Vec::new();
+    let mut finding_codes: Vec<String> = Vec::new();
+    if summary.warning_events > 0 {
+        finding_codes.push("EventClusterWarnings".to_string());
+        observations.push(format!(
+            "{} warning event(s) reported in the cluster",
+            summary.warning_events
+        ));
+    }
+    if !summary.degraded_workloads.is_empty() {
+        finding_codes.push("ClusterDegradedWorkloads".to_string());
+        let names: Vec<String> = summary
+            .degraded_workloads
+            .iter()
+            .take(12)
+            .map(|workload| {
+                format!(
+                    "{} {}/{}",
+                    workload.kind,
+                    workload.namespace.as_deref().unwrap_or("-"),
+                    workload.name
+                )
+            })
+            .collect();
+        observations.push(format!(
+            "Degraded workloads ({}): {}",
+            summary.degraded_workloads.len(),
+            names.join(", ")
+        ));
+    }
+    let mut events: Vec<Value> = Vec::new();
+    for event in summary.recent_warnings.iter().take(MAX_EVENTS) {
+        let mut value = serde_json::to_value(event)?;
+        redact_json_strings(&mut value);
+        events.push(value);
+    }
+    let mut suggested_actions: Vec<String> = Vec::new();
+    push_unique(
+        &mut suggested_actions,
+        "Open Events with warning-only filtering to review recent cluster warnings".to_string(),
+    );
+    push_unique(
+        &mut suggested_actions,
+        "Inspect degraded workloads and their pods, restarts and events".to_string(),
+    );
+    push_unique(
+        &mut suggested_actions,
+        "Check node readiness, pressure conditions and kubelet health".to_string(),
+    );
+    let summary_line = format!(
+        "nodes {}/{} ready, pods {} running / {} pending / {} failed ({} total), namespaces {}, warning events {}",
+        summary.nodes_ready,
+        summary.nodes_total,
+        summary.pods_running,
+        summary.pods_pending,
+        summary.pods_failed,
+        summary.pods_total,
+        summary.namespaces,
+        summary.warning_events
+    );
+    let prompt = build_assistant_prompt(
+        question.as_deref(),
+        "Cluster",
+        &summary_line,
+        &facts,
+        &observations,
+        &events,
+        "",
+        &suggested_actions,
+    );
+    Ok(json!({
+        "title": "Cluster",
+        "summary": summary_line,
+        "facts": facts,
+        "observations": observations,
+        "finding_codes": finding_codes,
+        "events": events,
+        "logs_excerpt": "",
         "prompt": prompt,
         "suggested_actions": suggested_actions,
     }))

@@ -139,3 +139,8 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 - Draft-close confirmation for edited YAML dock tabs (Cancel/Escape preserves text and diff; unchanged/reverted tabs close immediately).
 - Focus-trapped native ChangeDialog across action→approval transitions; keyboard Accessible Events and Helm release row controls.
 - Demo cost estimate shows effective custom rates; CLI help/quick-start docs updated.
+
+## v0.1.7 changes
+
+- Chat-first Assistant: single prompt box with Enter-to-send, cluster-wide context by default or a resource scope chip when opened from a resource, automatic read-only evidence collection, one-step model answer, optional request review, conversation history and evidence inspection.
+- Model remains text-only with no cluster tools; delete/write/exec and plan approval stay outside the model behind human approval.

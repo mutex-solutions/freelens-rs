@@ -686,7 +686,48 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       return { configured: Boolean(a.key) };
     case "assistant_llm_test":
       return { ok: true, host: "mock.local", model: a.model || "demo-model", latency_ms: 12, reply: "OK" };
+    case "assistant_cluster_context":
+      return {
+        title: "Cluster",
+        summary: "nodes 6/6 ready, pods 286 running / 0 pending / 0 failed (293 total), namespaces 12, warning events 1",
+        facts: [
+          "Context: prod-us-east-1 (cluster prod-us-east-1, server demo)",
+          "Nodes: 6 ready / 6 total",
+          "Pods: 286 running, 0 pending, 0 failed, 7 succeeded, 0 unknown (293 total)",
+          "Namespaces: 12",
+          "Warning events: 1",
+        ],
+        observations: ["1 warning event(s) reported in the cluster"],
+        finding_codes: ["EventClusterWarnings"],
+        events: warnings.slice(0, 3),
+        logs_excerpt: "",
+        prompt: "Demo cluster prompt",
+        suggested_actions: ["Open Events with warning-only filtering to review recent cluster warnings"],
+      };
     case "assistant_llm_prepare":
+      if (!String(a.kind ?? "").trim() || !String(a.name ?? "").trim()) {
+        return {
+          host: "mock.local",
+          chat_url: "https://mock.local/v1/chat/completions",
+          model: a.model || "demo-model",
+          payload: {
+            kind: "Cluster",
+            question: a.question ?? "",
+            status: "nodes 6/6 ready, pods 286 running / 0 pending / 0 failed (293 total), namespaces 12, warning events 1",
+            resource: a.includeIdentifiers ? "prod-us-east-1" : null,
+            observations: ["warning:PodWarning"],
+            events: a.includeEvents ? ["Warning BackOff: demo event"] : [],
+            logs_excerpt: null,
+            included_events: Boolean(a.includeEvents),
+            included_logs: false,
+            included_identifiers: Boolean(a.includeIdentifiers),
+          },
+          messages: [
+            { role: "system", content: "Demo system prompt" },
+            { role: "user", content: `Question: ${a.question ?? ""}` },
+          ],
+        };
+      }
       return {
         host: "mock.local",
         chat_url: "https://mock.local/v1/chat/completions",
@@ -720,9 +761,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         truncated: false,
       };
     case "update_check":
-      return { available: false, current_version: "0.1.6" };
+      return { available: false, current_version: "0.1.7" };
     case "app_version":
-      return "0.1.6";
+      return "0.1.7";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":
