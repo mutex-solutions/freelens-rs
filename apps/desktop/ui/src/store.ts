@@ -544,19 +544,30 @@ export class AppStore {
     });
   }
 
+  contextShortId(name: string): string {
+    const match = /^fl-managed-([0-9a-f]{12})-/.exec(name);
+    return match ? match[1].slice(0, 6) : "";
+  }
+
   contextLabel(name: string): string {
     const context = this.contexts.find((c) => c.name === name);
-    return context?.display_name?.trim() || name;
+    const base = context?.display_name?.trim() || name;
+    if (!context?.managed) return base;
+    const short = this.contextShortId(name);
+    return short ? `${base} [${short}]` : base;
   }
 
   contextOptionLabel(name: string): string {
     const context = this.contexts.find((c) => c.name === name);
-    if (!context?.managed) return context?.display_name?.trim() || name;
-    return `${context.display_name?.trim() || name} · ${context.source || "attached"}`;
+    const base = context?.display_name?.trim() || name;
+    if (!context?.managed) return base;
+    const short = this.contextShortId(name);
+    return `${base} · ${context.source || "attached"}${short ? ` [${short}]` : ""}`;
   }
 
   async removeManagedKubeconfig(id: string, removedAliases: string[]): Promise<boolean> {
     let aliases = removedAliases;
+    let refreshFailed = false;
     try {
       const result = await api.apiKubeconfigRemove(id);
       if (result.contexts?.length) aliases = result.contexts;
@@ -595,16 +606,45 @@ export class AppStore {
       const recent = desk.prefs.recent.filter((name) => !aliases.includes(name));
       if (recent.length !== desk.prefs.recent.length) nextPrefs.recent = recent;
       if (Object.keys(nextPrefs).length > 0) desk.set(nextPrefs);
+      this.contexts = this.contexts.filter((c) => !aliases.includes(c.name));
       if (removedActive) {
         desk.reset();
         this.clearSelection();
         this.identity = null;
         this.actionDialog = null;
+        this.selectedContext = "";
+        this.namespace = "";
       }
       if (removedApproval) this.forceResetApproval();
       if (removedPlan) this.selectedPlan = null;
     });
-    await this.refreshContexts(true);
+    try {
+      await this.refreshContexts(true);
+    } catch {
+      refreshFailed = true;
+    }
+    runInAction(() => {
+      this.contexts = this.contexts.filter((c) => !aliases.includes(c.name));
+      if (aliases.includes(this.selectedContext)) {
+        desk.reset();
+        this.clearSelection();
+        this.identity = null;
+        this.actionDialog = null;
+        this.selectedContext = "";
+        this.namespace = "";
+      }
+      if (this.contexts.length === 0) {
+        this.selectedContext = "";
+        this.namespace = "";
+        this.identity = null;
+        this.overview = null;
+        this.connection = "idle";
+        this.overviewError =
+          "No kubeconfig contexts found. Check KUBECONFIG or ~/.kube/config.";
+      } else if (refreshFailed) {
+        this.showToast("Removed attached kubeconfig, but could not refresh contexts.", "error");
+      }
+    });
     if (!this.selectedContext) {
       if (this.view !== "catalog") this.setView("catalog");
     } else if (!removedActive) {

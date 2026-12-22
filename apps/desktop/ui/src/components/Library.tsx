@@ -57,6 +57,7 @@ export const Catalog = observer(function Catalog() {
   const [addError, setAddError] = useState("");
   const [addNotice, setAddNotice] = useState("");
   const fileInput = useRef<HTMLInputElement>(null);
+  const readSeq = useRef(0);
   const saved = useQuery(() => apiKubeconfigList(), [d.refresh]);
   const notices = useQuery(() => apiKubeconfigNotices(), [d.refresh]);
   const p = d.prefs;
@@ -64,19 +65,23 @@ export const Catalog = observer(function Catalog() {
     p.starred.includes(n) ? -1 : p.recent.includes(n) ? p.recent.indexOf(n) : 100;
 
   const readFile = async (file: File | undefined) => {
-    if (!file) return;
+    const seq = ++readSeq.current;
     setAddError("");
     setAddNotice("");
+    setFileName("");
+    setFileYaml("");
+    if (!file) return;
     if (file.size > 512 * 1024) {
       setAddError("Kubeconfig file is too large (limit 512 KB).");
       return;
     }
     try {
       const text = await file.text();
+      if (seq !== readSeq.current) return;
       setFileName(file.name);
       setFileYaml(text);
     } catch {
-      setAddError("Could not read the selected file.");
+      if (seq === readSeq.current) setAddError("Could not read the selected file.");
     }
   };
 
@@ -126,7 +131,8 @@ export const Catalog = observer(function Catalog() {
 
   const removeFile = async (file: SavedKubeconfig) => {
     const aliases = file.contexts.map((context) => context.name);
-    const message = `Remove attached kubeconfig "${file.name}" from Freelens? This deletes the private Freelens copy and its ${aliases.length} context${aliases.length === 1 ? "" : "s"}. Your original file is untouched. Running port forwards on these contexts will be stopped and open tools/approvals using them will be closed.`;
+    const shortId = file.id.slice(0, 6);
+    const message = `Remove attached kubeconfig "${file.name}" [${shortId}] from Freelens? This deletes the private Freelens copy and its ${aliases.length} context${aliases.length === 1 ? "" : "s"}. Your original file is untouched. Running port forwards on these contexts will be stopped and open tools/approvals using them will be closed.`;
     if (!window.confirm(message)) return;
     const ok = await s.removeManagedKubeconfig(file.id, aliases);
     if (ok) {
@@ -217,7 +223,6 @@ export const Catalog = observer(function Catalog() {
                 ref={fileInput}
                 className="hidden-file-input"
                 type="file"
-                accept=".yaml,.yml,.conf,.kubeconfig,text/yaml,application/yaml"
                 aria-label="Choose kubeconfig file"
                 onChange={(event) => {
                   void readFile(event.target.files?.[0]);
@@ -283,6 +288,7 @@ export const Catalog = observer(function Catalog() {
             const star = p.starred.includes(c.name);
             const active = c.name === s.selectedContext;
             const display = c.display_name?.trim() || c.name;
+            const shortId = /^fl-managed-([0-9a-f]{12})-/.exec(c.name)?.[1].slice(0, 6);
             const stateText = active
               ? s.connection === "connected"
                 ? "Active · Connected"
@@ -312,7 +318,8 @@ export const Catalog = observer(function Catalog() {
                   <small>{c.server || c.cluster}</small>
                   {c.managed ? (
                     <small className="context-source">
-                      Attached from {c.source || "kubeconfig"} · private copy in Freelens
+                      Attached from {c.source || "kubeconfig"}
+                      {shortId ? ` [${shortId}]` : ""} · private copy in Freelens
                     </small>
                   ) : null}
                   <div className="row">
@@ -356,7 +363,8 @@ export const Catalog = observer(function Catalog() {
               <div className="panel attached-file" key={file.id}>
                 <div className="row">
                   <div>
-                    <strong>{file.name}</strong>
+                    <strong>{file.name}</strong>{" "}
+                    <span className="subtle">[{file.id.slice(0, 6)}]</span>
                     <small className="subtle">
                       {file.error
                         ? "disabled — remove and re-import"

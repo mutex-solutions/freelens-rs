@@ -41,6 +41,47 @@ fn managed_dir(root: &Path) -> PathBuf {
     root.join(KUBECONFIG_DIR)
 }
 
+fn managed_dir_is_symlink(dir: &Path) -> bool {
+    fs::symlink_metadata(dir)
+        .map(|meta| meta.file_type().is_symlink())
+        .unwrap_or(false)
+}
+
+fn is_legacy_uuid_stem(stem: &str) -> bool {
+    // Only copies created by the previous desktop release used canonical
+    // lowercase hyphenated UUID filenames (`<uuid>.yaml`).
+    Uuid::parse_str(stem)
+        .map(|uuid| uuid.hyphenated().to_string() == stem)
+        .unwrap_or(false)
+}
+
+fn same_file(a: &Path, b: &Path) -> bool {
+    if let (Ok(a), Ok(b)) = (fs::canonicalize(a), fs::canonicalize(b)) {
+        return a == b;
+    }
+    let absolute = |path: &Path| {
+        if path.is_absolute() {
+            path.to_path_buf()
+        } else {
+            std::env::current_dir()
+                .map(|cwd| cwd.join(path))
+                .unwrap_or_else(|_| path.to_path_buf())
+        }
+    };
+    absolute(a) == absolute(b)
+}
+
+fn referenced_by_live_kubeconfig(path: &Path) -> bool {
+    let mut live: Vec<PathBuf> = Vec::new();
+    if let Ok(value) = std::env::var("KUBECONFIG") {
+        live.extend(std::env::split_paths(&value));
+    }
+    if let Some(home) = std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")) {
+        live.push(PathBuf::from(home).join(".kube").join("config"));
+    }
+    live.iter().any(|candidate| same_file(path, candidate))
+}
+
 fn is_valid_id(id: &str) -> bool {
     id.len() == ID_LEN
         && id
@@ -53,7 +94,7 @@ fn managed_context_id(alias: &str) -> Option<&str> {
     if rest.len() < ID_LEN + 2 {
         return None;
     }
-    let id = &rest[..ID_LEN];
+    let id = rest.get(..ID_LEN)?;
     if !is_valid_id(id) || rest.as_bytes().get(ID_LEN) != Some(&b'-') {
         return None;
     }
@@ -128,13 +169,9 @@ fn sanitize_filename_label(raw: Option<&str>) -> String {
 }
 
 fn looks_absolute_path(path: &str) -> bool {
-    let trimmed = path.trim();
-    trimmed.starts_with('/')
-        || trimmed.starts_with('\\')
-        || (trimmed.len() >= 3
-            && trimmed.as_bytes()[0].is_ascii_alphabetic()
-            && trimmed.as_bytes()[1] == b':'
-            && matches!(trimmed.as_bytes()[2], b'/' | b'\\'))
+    // Use the consuming host's path rules so a Windows drive path is not
+    // accepted (and then rebased) on Unix, and vice versa.
+    Path::new(path.trim()).is_absolute()
 }
 
 fn relative_path_error(field: &str) -> ApiError {
@@ -236,6 +273,11 @@ fn validate_kubeconfig_yaml(yaml: &str) -> ApiResult<Kubeconfig> {
 }
 
 fn write_managed_file(dir: &Path, path: &Path, bytes: &[u8]) -> ApiResult<()> {
+    if managed_dir_is_symlink(dir) {
+        return Err(util::other(
+            "managed kubeconfig directory is a symlink; refusing to write",
+        ));
+    }
     fs::create_dir_all(dir)
         .map_err(|_| util::other("failed to create managed kubeconfig directory"))?;
     #[cfg(unix)]
@@ -344,6 +386,9 @@ fn yaml_path(dir: &Path, id: &str) -> PathBuf {
 
 fn ensure_migrated_unlocked(root: &Path) {
     let dir = managed_dir(root);
+    if managed_dir_is_symlink(&dir) {
+        return;
+    }
     let Ok(entries) = fs::read_dir(&dir) else {
         return;
     };
@@ -361,13 +406,19 @@ fn ensure_migrated_unlocked(root: &Path) {
             .and_then(|ext| ext.to_str())
             .map(str::to_ascii_lowercase)
             .unwrap_or_default();
-        if !matches!(extension.as_str(), "yaml" | "yml") {
+        if extension != "yaml" {
             continue;
         }
         let Some(stem) = path.file_stem().and_then(|stem| stem.to_str()) else {
             continue;
         };
-        if is_valid_id(stem) && manifest_path(&dir, stem).is_file() {
+        // Only migrate canonical old UUID copies. New-format/arbitrary YAML
+        // files (including 12-hex files missing a manifest) are never
+        // rewritten or deleted automatically.
+        if !is_legacy_uuid_stem(stem) || manifest_path(&dir, stem).is_file() {
+            continue;
+        }
+        if referenced_by_live_kubeconfig(&path) {
             continue;
         }
         legacy_paths.push(path);
@@ -424,6 +475,9 @@ fn ensure_migrated_unlocked(root: &Path) {
 
 fn scan_entries_unlocked(root: &Path) -> Vec<ManagedEntry> {
     let dir = managed_dir(root);
+    if managed_dir_is_symlink(&dir) {
+        return Vec::new();
+    }
     let Ok(read_dir) = fs::read_dir(&dir) else {
         return Vec::new();
     };
@@ -641,6 +695,11 @@ pub(crate) fn save_kubeconfig_to(
     let _guard = io_lock()
         .lock()
         .map_err(|_| util::other("kubeconfig store lock poisoned"))?;
+    if managed_dir_is_symlink(&managed_dir(root)) {
+        return Err(util::other(
+            "managed kubeconfig directory is a symlink; refusing to store kubeconfig",
+        ));
+    }
     ensure_migrated_unlocked(root);
     let kubeconfig = validate_kubeconfig_yaml(yaml)?;
     let dir = managed_dir(root);
@@ -682,8 +741,13 @@ pub(crate) fn remove_kubeconfig_in(root: &Path, id: &str) -> ApiResult<Value> {
     if !is_valid_id(id) {
         return Err(util::invalid_argument("managed kubeconfig id is invalid"));
     }
-    ensure_migrated_unlocked(root);
     let dir = managed_dir(root);
+    if managed_dir_is_symlink(&dir) {
+        return Err(util::other(
+            "managed kubeconfig directory is a symlink; refusing to remove",
+        ));
+    }
+    ensure_migrated_unlocked(root);
     let yaml = yaml_path(&dir, id);
     let manifest_file = manifest_path(&dir, id);
     let contexts: Vec<String> = fs::read(&manifest_file)
@@ -885,5 +949,69 @@ mod tests {
         assert_eq!(result["removed"], json!(true));
         assert!(!path.exists());
         assert!(remove_kubeconfig_in(&root, "../escape").is_err());
+    }
+
+    #[test]
+    fn only_migrates_canonical_uuid_legacy_copies() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path().join("state");
+        let dir_path = root.join("kubeconfigs");
+        fs::create_dir_all(&dir_path).expect("dir");
+        // Arbitrary valid YAML must not be migrated or deleted.
+        let arbitrary = dir_path.join("notes.yaml");
+        fs::write(&arbitrary, SAMPLE).expect("arbitrary");
+        // A new-format 12-hex file missing its manifest stays disabled.
+        let missing_manifest = dir_path.join("abcdef123456.yaml");
+        fs::write(&missing_manifest, SAMPLE).expect("12hex");
+        let legacy = dir_path.join("11111111-2222-4333-8444-555555555555.yaml");
+        fs::write(&legacy, SAMPLE).expect("legacy");
+        let saved = saved_kubeconfigs_in(&root);
+        assert!(arbitrary.exists(), "arbitrary yaml untouched");
+        assert!(
+            missing_manifest.exists(),
+            "manifest-less 12hex file untouched"
+        );
+        assert!(!legacy.exists(), "canonical legacy uuid migrated");
+        assert_eq!(saved.len(), 2, "migrated + disabled 12hex entry");
+        let disabled = saved
+            .iter()
+            .find(|entry| entry["id"] == json!("abcdef123456"))
+            .expect("disabled entry");
+        assert!(disabled["error"].as_str().is_some());
+        let valid = saved
+            .iter()
+            .find(|entry| entry["id"] != json!("abcdef123456"))
+            .expect("migrated entry");
+        assert!(
+            valid["contexts"][0]["name"]
+                .as_str()
+                .unwrap()
+                .starts_with(MANAGED_PREFIX)
+        );
+    }
+
+    #[test]
+    fn handles_unicode_alias_without_panicking() {
+        assert_eq!(managed_context_id("fl-managed-éééééééééééé-0-x"), None);
+        assert_eq!(managed_context_id("fl-managed-é"), None);
+        assert_eq!(
+            managed_context_id("fl-managed-abcdef123456-0-é"),
+            Some("abcdef123456")
+        );
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn refuses_symlinked_managed_directory() {
+        use std::os::unix::fs::symlink;
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path().join("state");
+        let target = dir.path().join("target");
+        fs::create_dir_all(&target).expect("target");
+        fs::create_dir_all(&root).expect("root");
+        symlink(&target, root.join("kubeconfigs")).expect("symlink");
+        assert!(saved_kubeconfigs_in(&root).is_empty());
+        assert!(save_kubeconfig_to(&root, SAMPLE, Some("x.yaml")).is_err());
+        assert!(remove_kubeconfig_in(&root, "abcdef123456").is_err());
     }
 }
