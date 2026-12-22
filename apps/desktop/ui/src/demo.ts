@@ -4,8 +4,8 @@
  */
 import { parse, stringify } from "yaml";
 import { RESOURCE_VIEWS, KIND_QUERY_BY_KIND, type ViewId } from "./views";
-import type { ResourceSummary } from "./api";
-const contexts = ["prod-us-east-1", "staging-eu-west", "local-kind"].map((name, i) => ({
+import type { ContextInfo, ResourceSummary } from "./api";
+const contexts: ContextInfo[] = ["prod-us-east-1", "staging-eu-west", "local-kind"].map((name, i) => ({
   name,
   cluster: name,
   user: "platform",
@@ -561,10 +561,40 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       return;
     case "kubeconfig_saved_list":
       return saved;
+    case "kubeconfig_notices":
+      return [];
     case "kubeconfig_add": {
-      const result = { path: "browser-simulation", contexts: [contexts[1]] };
+      const seq = saved.length + 1;
+      const id = `d${String(seq).padStart(11, "0")}`;
+      const source = String(a.filename ?? "demo-kubeconfig.yaml");
+      const attached: ContextInfo = {
+        name: `fl-managed-${id}-0-demo-attached`,
+        cluster: "demo-attached",
+        user: "demo-user",
+        namespace: "default",
+        server: "https://attached.example.invalid:6443",
+        current: false,
+        display_name: "demo-attached",
+        source,
+        managed: true,
+      };
+      if (!contexts.some((c) => c.name === attached.name)) contexts.push(attached);
+      const result = { id, name: source, contexts: [attached] };
       saved.push(result);
       return result;
+    }
+    case "kubeconfig_remove": {
+      const id = String(a.id ?? "");
+      const entry = saved.find((item) => item.id === id) as
+        | { id: string; name: string; contexts: ContextInfo[] }
+        | undefined;
+      const aliases = entry?.contexts.map((c) => c.name) ?? [];
+      saved = saved.filter((item) => item.id !== id);
+      for (const alias of aliases) {
+        const index = contexts.findIndex((c) => c.name === alias);
+        if (index >= 0) contexts.splice(index, 1);
+      }
+      return { removed: Boolean(entry), contexts: aliases };
     }
     case "port_forward_list":
       return forwards;
@@ -761,9 +791,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         truncated: false,
       };
     case "update_check":
-      return { available: false, current_version: "0.1.7" };
+      return { available: false, current_version: "0.1.8" };
     case "app_version":
-      return "0.1.7";
+      return "0.1.8";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

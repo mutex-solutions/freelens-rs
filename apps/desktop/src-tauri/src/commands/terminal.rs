@@ -53,16 +53,14 @@ pub(crate) fn choose_local_shell(
 /// Build `kubectl ... exec -it` argv (shell-free, one argv element per token).
 pub(crate) fn pod_exec_argv(
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     namespace: Option<&str>,
     pod: &str,
     container: Option<&str>,
     shell: Option<&str>,
 ) -> Vec<String> {
     let mut args = Vec::new();
-    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
-        args.push("--context".to_string());
-        args.push(context.to_string());
-    }
+    crate::commands::push_kubectl_scope(&mut args, context, kubeconfig);
     if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
         args.push("-n".to_string());
         args.push(namespace.to_string());
@@ -87,15 +85,13 @@ pub(crate) fn pod_exec_argv(
 /// approved node debug pod. All tokens are validated before this is called.
 pub(crate) fn node_host_shell_argv(
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     namespace: Option<&str>,
     pod: &str,
     container: Option<&str>,
 ) -> Vec<String> {
     let mut args = Vec::new();
-    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
-        args.push("--context".to_string());
-        args.push(context.to_string());
-    }
+    crate::commands::push_kubectl_scope(&mut args, context, kubeconfig);
     if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
         args.push("-n".to_string());
         args.push(namespace.to_string());
@@ -124,16 +120,14 @@ pub(crate) const POD_SHELL_CANDIDATES: &[&str] =
 /// Build a bounded, non-interactive kubectl exec probe argv for one shell candidate.
 pub(crate) fn pod_probe_argv(
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     namespace: Option<&str>,
     pod: &str,
     container: Option<&str>,
     candidate: &str,
 ) -> Vec<String> {
     let mut args = vec!["--request-timeout=8s".to_string()];
-    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
-        args.push("--context".to_string());
-        args.push(context.to_string());
-    }
+    crate::commands::push_kubectl_scope(&mut args, context, kubeconfig);
     if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
         args.push("-n".to_string());
         args.push(namespace.to_string());
@@ -165,12 +159,13 @@ fn candidate_missing(stderr: &str) -> bool {
 fn resolve_pod_shell(
     binary: &str,
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     namespace: Option<&str>,
     pod: &str,
     container: Option<&str>,
 ) -> ApiResult<String> {
     for candidate in POD_SHELL_CANDIDATES {
-        let args = pod_probe_argv(context, namespace, pod, container, candidate);
+        let args = pod_probe_argv(context, kubeconfig, namespace, pod, container, candidate);
         let mut command = std::process::Command::new(binary);
         command
             .args(&args)
@@ -332,8 +327,13 @@ pub async fn terminal_create(
             .map(|name| util::validate_token_arg(name, "container"))
             .transpose()?;
         let binary = util::kubectl_binary();
+        let (kubeconfig_path, scoped_context) =
+            crate::commands::resolve_kubectl_scope(context.clone())?;
+        let kubeconfig = kubeconfig_path
+            .as_ref()
+            .map(|path| path.to_string_lossy().to_string());
         if host {
-            let context_name = context
+            let context_name = scoped_context
                 .as_deref()
                 .map(|value| util::validate_token_arg(value, "context"))
                 .transpose()?;
@@ -364,7 +364,7 @@ pub async fn terminal_create(
             }
             // Host nsenter mode is only allowed for the exact approved
             // node-debug Pod (labels + UID + node + privileged debug container).
-            let session = connect_uncached(context.clone(), None).await?;
+            let session = connect_uncached(scoped_context.clone(), kubeconfig.clone()).await?;
             let pods: Api<Pod> = Api::namespaced(session.client().clone(), namespace_name);
             let pod_object = pods
                 .get_opt(&pod_name)
@@ -385,6 +385,7 @@ pub async fn terminal_create(
             }
             let args = node_host_shell_argv(
                 context_name.as_deref(),
+                kubeconfig.as_deref(),
                 Some(namespace_name),
                 &pod_name,
                 Some(container_name),
@@ -397,7 +398,8 @@ pub async fn terminal_create(
                 }
                 _ => {
                     let probe_binary = binary.clone();
-                    let probe_context = context.clone();
+                    let probe_context = scoped_context.clone();
+                    let probe_kubeconfig = kubeconfig.clone();
                     let probe_namespace = namespace_name.clone();
                     let probe_pod = pod_name.clone();
                     let probe_container = container_name.clone();
@@ -405,6 +407,7 @@ pub async fn terminal_create(
                         resolve_pod_shell(
                             &probe_binary,
                             probe_context.as_deref(),
+                            probe_kubeconfig.as_deref(),
                             probe_namespace.as_deref(),
                             &probe_pod,
                             probe_container.as_deref(),
@@ -415,7 +418,8 @@ pub async fn terminal_create(
                 }
             };
             let args = pod_exec_argv(
-                context.as_deref(),
+                scoped_context.as_deref(),
+                kubeconfig.as_deref(),
                 namespace_name.as_deref(),
                 &pod_name,
                 container_name.as_deref(),
@@ -597,6 +601,7 @@ mod tests {
     fn node_host_shell_argv_is_fixed() {
         let args = node_host_shell_argv(
             Some("dev"),
+            Some("/state/kubeconfigs/abc.yaml"),
             Some("default"),
             "freelens-node-debug-1",
             Some("debug"),
@@ -604,6 +609,8 @@ mod tests {
         assert_eq!(
             args,
             vec![
+                "--kubeconfig",
+                "/state/kubeconfigs/abc.yaml",
                 "--context",
                 "dev",
                 "-n",
@@ -630,11 +637,20 @@ mod tests {
 
     #[test]
     fn probe_argv_is_bounded_and_shell_free() {
-        let args = pod_probe_argv(Some("dev"), Some("shop"), "api-1", Some("app"), "/bin/bash");
+        let args = pod_probe_argv(
+            Some("dev"),
+            Some("/state/kubeconfigs/abc.yaml"),
+            Some("shop"),
+            "api-1",
+            Some("app"),
+            "/bin/bash",
+        );
         assert_eq!(
             args,
             vec![
                 "--request-timeout=8s",
+                "--kubeconfig",
+                "/state/kubeconfigs/abc.yaml",
                 "--context",
                 "dev",
                 "-n",
@@ -660,8 +676,17 @@ mod tests {
     #[test]
     fn builds_pod_exec_argv_without_shell_interpolation() {
         assert_eq!(
-            pod_exec_argv(Some("kind-dev"), Some("shop"), "api-1", Some("app"), None),
+            pod_exec_argv(
+                Some("kind-dev"),
+                Some("/state/kubeconfigs/abc.yaml"),
+                Some("shop"),
+                "api-1",
+                Some("app"),
+                None,
+            ),
             vec![
+                "--kubeconfig",
+                "/state/kubeconfigs/abc.yaml",
                 "--context",
                 "kind-dev",
                 "-n",
@@ -676,12 +701,12 @@ mod tests {
             ]
         );
         assert_eq!(
-            pod_exec_argv(None, None, "api-1", None, Some("/bin/bash")),
+            pod_exec_argv(None, None, None, "api-1", None, Some("/bin/bash")),
             vec!["exec", "-it", "api-1", "--", "/bin/bash"]
         );
         // A shell string stays a single argv token (no splitting on spaces).
         assert_eq!(
-            pod_exec_argv(None, Some("ns"), "pod", None, Some("sh -c id")),
+            pod_exec_argv(None, None, Some("ns"), "pod", None, Some("sh -c id")),
             vec!["-n", "ns", "exec", "-it", "pod", "--", "sh -c id"]
         );
     }

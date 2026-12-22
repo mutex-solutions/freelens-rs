@@ -96,6 +96,8 @@ pub fn run() {
             commands::assistant_llm::assistant_llm_test,
             commands::kubeconfig_saved::kubeconfig_add,
             commands::kubeconfig_saved::kubeconfig_saved_list,
+            commands::kubeconfig_saved::kubeconfig_remove,
+            commands::kubeconfig_saved::kubeconfig_notices,
             commands::marketplace::marketplace_catalog,
             commands::marketplace::marketplace_install,
             commands::marketplace::extension_verify,

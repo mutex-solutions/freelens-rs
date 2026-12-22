@@ -1300,7 +1300,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-bridge"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "chrono",
  "freelens-core",
@@ -1317,7 +1317,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-core"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "chrono",
  "crossterm",
@@ -1345,7 +1345,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-desktop"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "chrono",
  "freelens-bridge",
@@ -1359,6 +1359,7 @@ dependencies = [
  "serde",
  "serde_json",
  "serde_yaml_ng",
+ "sha2 0.10.9",
  "tauri",
  "tauri-build",
  "tauri-plugin-updater",
@@ -1369,7 +1370,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-extensions"
-version = "0.1.7"
+version = "0.1.8"
 dependencies = [
  "chrono",
  "ed25519-dalek",

@@ -33,22 +33,21 @@ pub(crate) fn logs_args(
     namespace: &str,
     pod: &str,
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     container: Option<&str>,
     tail_lines: Option<u32>,
     timestamps: bool,
     previous: bool,
     follow: bool,
 ) -> Vec<String> {
-    let mut args = vec![
+    let mut args = Vec::new();
+    crate::commands::push_kubectl_scope(&mut args, context, kubeconfig);
+    args.extend([
         "logs".to_string(),
         pod.to_string(),
         "-n".to_string(),
         namespace.to_string(),
-    ];
-    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
-        args.push("--context".to_string());
-        args.push(context.to_string());
-    }
+    ]);
     if let Some(container) = container.map(str::trim).filter(|c| !c.is_empty()) {
         args.push("--container".to_string());
         args.push(container.to_string());
@@ -124,13 +123,17 @@ pub fn logs_stream_start(
 ) -> ApiResult<String> {
     let namespace = util::validate_token_arg(&namespace, "namespace")?;
     let pod = util::validate_token_arg(&pod, "pod")?;
-    let context = non_empty(context);
+    let (kubeconfig_path, context) = crate::commands::resolve_kubectl_scope(context)?;
+    let kubeconfig = kubeconfig_path
+        .as_ref()
+        .map(|path| path.to_string_lossy().to_string());
     let container = non_empty(container);
     let binary = util::kubectl_binary();
     let args = logs_args(
         &namespace,
         &pod,
         context.as_deref(),
+        kubeconfig.as_deref(),
         container.as_deref(),
         tail_lines,
         timestamps,
@@ -303,7 +306,7 @@ mod tests {
     #[test]
     fn builds_kubectl_logs_args_in_contract_order() {
         assert_eq!(
-            logs_args("shop", "api-1", None, None, None, false, false, false),
+            logs_args("shop", "api-1", None, None, None, None, false, false, false),
             vec!["logs", "api-1", "-n", "shop"]
         );
         assert_eq!(
@@ -311,6 +314,7 @@ mod tests {
                 "shop",
                 "api-1",
                 Some("kind-dev"),
+                Some("/state/kubeconfigs/abc.yaml"),
                 Some("app"),
                 Some(200),
                 true,
@@ -318,12 +322,14 @@ mod tests {
                 true,
             ),
             vec![
+                "--kubeconfig",
+                "/state/kubeconfigs/abc.yaml",
+                "--context",
+                "kind-dev",
                 "logs",
                 "api-1",
                 "-n",
                 "shop",
-                "--context",
-                "kind-dev",
                 "--container",
                 "app",
                 "--tail=200",
@@ -338,6 +344,7 @@ mod tests {
                 "default",
                 "pod",
                 Some("  "),
+                Some(" "),
                 Some(""),
                 Some(0),
                 false,

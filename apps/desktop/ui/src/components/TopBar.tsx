@@ -211,21 +211,21 @@ export const TopBar = observer(function TopBar() {
                   {pinned.length > 0 && (
                     <optgroup label="Pinned contexts">
                       {pinned.map((n) => (
-                        <option key={n}>{n}</option>
+                        <option key={n} value={n}>{s.contextOptionLabel(n)}</option>
                       ))}
                     </optgroup>
                   )}
                   {recent.length > 0 && (
                     <optgroup label="Recent">
                       {recent.map((n) => (
-                        <option key={n}>{n}</option>
+                        <option key={n} value={n}>{s.contextOptionLabel(n)}</option>
                       ))}
                     </optgroup>
                   )}
                   {others.length > 0 && (
                     <optgroup label={pinned.length || recent.length ? "All contexts" : "Contexts"}>
                       {others.map((n) => (
-                        <option key={n}>{n}</option>
+                        <option key={n} value={n}>{s.contextOptionLabel(n)}</option>
                       ))}
                     </optgroup>
                   )}
@@ -483,7 +483,7 @@ const Palette = observer(function Palette() {
     ...routes.map((id) => ({ title: label(id), group: "View", run: () => go(id) })),
     ...actions.map(([title, run]) => ({ title, group: "Command", run })),
     ...s.contexts.map((c) => ({
-      title: c.name,
+      title: s.contextOptionLabel(c.name),
       group: d.prefs.starred.includes(c.name) ? "Pinned context" : "Context",
       run: () => s.openContext(c.name),
     })),

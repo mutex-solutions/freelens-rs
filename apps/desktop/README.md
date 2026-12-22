@@ -36,7 +36,7 @@ Backend command modules live in `src-tauri/src/commands/`:
 - `helm_ext.rs` — Helm repositories, chart search, history, values, manifest, template
 - `templates.rs` — 16 built-in Kubernetes YAML templates plus user templates
 - `assistant.rs` — local resource/context/prompt builder; `assistant_llm.rs` — optional OpenAI-compatible endpoint client (HTTPS, loopback HTTP, or explicit insecure-HTTP opt-in; origin-bound session key, redacted allowlisted preview, no streaming; no external calls unless configured and confirmed)
-- `kubeconfig_saved.rs` — validated private kubeconfig copies under the state directory
+- `kubeconfig_saved.rs` — managed kubeconfig library: validated private 0600 copies under the state directory, qualified context aliases, manifest digests, legacy migration, strict alias resolution, legacy-compatible removal
 - `marketplace.rs` — extension catalog browsing/install and signature verification
 - `util.rs` — shared helpers and structured `ApiError` mapping
 - `update.rs` — auto-update checks/install/restart via `tauri-plugin-updater`
@@ -81,7 +81,7 @@ Added desktop commands:
 - Preferences/themes: `preferences_get/set`, `themes_list`, `theme_save`, `theme_delete`
 - Streaming/sessions: `watch_start/stop`, `logs_stream_start/stop`, `terminal_create/write/resize/close`, `port_forward_start/stop/list`
 - Helm: `helm_repos_list/add/remove`, `helm_charts_search`, `helm_history`, `helm_manifest`, `helm_values`, `helm_template`
-- Resources/tools: `templates_list/save/delete`, `assistant_context`, `kubeconfig_add/kubeconfig_saved_list`, `marketplace_catalog/install`, `extension_verify`
+- Resources/tools: `templates_list/save/delete`, `assistant_context`, `kubeconfig_add/kubeconfig_saved_list/kubeconfig_remove/kubeconfig_notices`, `marketplace_catalog/install`, `extension_verify`
 
 ## UI features
 
@@ -144,3 +144,10 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 
 - Chat-first Assistant: single prompt box with Enter-to-send, cluster-wide context by default or a resource scope chip when opened from a resource, automatic read-only evidence collection, one-step model answer, optional request review, conversation history and evidence inspection.
 - Model remains text-only with no cluster tools; delete/write/exec and plan approval stay outside the model behind human approval.
+
+## v0.1.8 changes
+
+- Managed kubeconfigs: attach via file picker, drag & drop, or pasted YAML in Cluster catalog. Freelens validates (`Kubeconfig::from_yaml`, size cap, rejects relative certificate/key/exec paths), stores a private 0600 copy under `$state/kubeconfigs/<id>.yaml` with a manifest digest, and rewrites every context to a reserved qualified alias (`fl-managed-<id>-<index>-<name>`); the original file and `~/.kube/config`/`$KUBECONFIG` are never modified.
+- Attached contexts appear in the catalog and context picker (friendly display name + source label, never the private path or digest). Boot/fallback selection skips managed contexts; opening one resolves its private kubeconfig explicitly in `connect`/`connect_uncached`/session cache, watches, plans/approvals, Assistant, node debug, Helm, and kubectl subprocesses (`--kubeconfig` + `--context` for logs, exec/probe/host shell, port-forward). Missing/tampered copies fail closed and never fall back to a bare default context.
+- Removing a file from Freelens deletes only the private copy, clears sessions, stops port forwards for its contexts, closes tools/selections/stale approvals, prunes starred/recent entries, and refreshes contexts. Legacy copies migrate atomically. Notice shown when default kubeconfig is unavailable but managed files exist.
+- Explicit merge/export into the user's default kubeconfig is deliberately deferred (KUBECONFIG chain precedence, comments/layout, backups, conflict renames need a separate preview/diff flow).

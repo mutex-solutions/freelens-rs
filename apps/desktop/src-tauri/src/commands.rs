@@ -383,8 +383,78 @@ pub async fn bridge_status(state: State<'_, BridgeState>) -> ApiResult<Value> {
 }
 
 fn contexts_for(kubeconfig: Option<&str>) -> ApiResult<Vec<ContextInfo>> {
-    let kubeconfig = load_kubeconfig(kubeconfig.map(Path::new))?;
-    Ok(core_list_contexts(&kubeconfig))
+    if let Some(path) = kubeconfig {
+        let loaded = load_kubeconfig(Some(Path::new(path)))?;
+        return Ok(core_list_contexts(&loaded));
+    }
+    let root = state_paths().root;
+    let managed = crate::commands::kubeconfig_saved::managed_contexts_in(&root);
+    let mut contexts = Vec::new();
+    match load_kubeconfig(None) {
+        Ok(loaded) => {
+            for context in core_list_contexts(&loaded) {
+                if !crate::commands::kubeconfig_saved::is_reserved_managed_context(&context.name) {
+                    contexts.push(context);
+                }
+            }
+        }
+        Err(err) => {
+            if managed.is_empty() {
+                return Err(err.into());
+            }
+        }
+    }
+    for context in managed {
+        if !contexts
+            .iter()
+            .any(|existing| existing.name == context.name)
+        {
+            contexts.push(context);
+        }
+    }
+    Ok(contexts)
+}
+
+pub(crate) fn resolve_kubeconfig_path(
+    context: Option<&str>,
+    kubeconfig: Option<String>,
+) -> ApiResult<Option<PathBuf>> {
+    if let Some(path) = non_empty(kubeconfig) {
+        return Ok(Some(PathBuf::from(path)));
+    }
+    if let Some(context) = context.map(str::trim).filter(|value| !value.is_empty())
+        && let Some(path) = crate::commands::kubeconfig_saved::resolve_managed_context_in(
+            &state_paths().root,
+            context,
+        )?
+    {
+        return Ok(Some(path));
+    }
+    Ok(None)
+}
+
+pub(crate) fn resolve_kubectl_scope(
+    context: Option<String>,
+) -> ApiResult<(Option<PathBuf>, Option<String>)> {
+    let context = non_empty(context);
+    let path = resolve_kubeconfig_path(context.as_deref(), None)?;
+    Ok((path, context))
+}
+
+/// Add global kubectl scope flags (`--kubeconfig` then `--context`).
+pub(crate) fn push_kubectl_scope(
+    args: &mut Vec<String>,
+    context: Option<&str>,
+    kubeconfig: Option<&str>,
+) {
+    if let Some(kubeconfig) = kubeconfig.map(str::trim).filter(|value| !value.is_empty()) {
+        args.push("--kubeconfig".to_string());
+        args.push(kubeconfig.to_string());
+    }
+    if let Some(context) = context.map(str::trim).filter(|value| !value.is_empty()) {
+        args.push("--context".to_string());
+        args.push(context.to_string());
+    }
 }
 
 #[derive(Default)]
@@ -407,14 +477,23 @@ pub async fn clear_cluster_sessions() {
     session_cache().lock().await.cells.clear();
 }
 
-fn desktop_connect_options(context: Option<String>, kubeconfig: Option<String>) -> ConnectOptions {
+fn connect_options_for(context: Option<String>, kubeconfig: Option<PathBuf>) -> ConnectOptions {
     ConnectOptions {
-        kubeconfig: non_empty(kubeconfig).map(PathBuf::from),
-        context: non_empty(context),
+        kubeconfig,
+        context,
         request_timeout: Some(REQUEST_TIMEOUT),
         non_interactive_exec: true,
         ..ConnectOptions::default()
     }
+}
+
+fn desktop_connect_options(
+    context: Option<String>,
+    kubeconfig: Option<String>,
+) -> ApiResult<ConnectOptions> {
+    let context = non_empty(context);
+    let resolved = resolve_kubeconfig_path(context.as_deref(), kubeconfig)?;
+    Ok(connect_options_for(context, resolved))
 }
 
 /// Build a fresh session, bypassing the read-path session cache. Used for
@@ -424,7 +503,7 @@ pub(crate) async fn connect_uncached(
     context: Option<String>,
     kubeconfig: Option<String>,
 ) -> ApiResult<Session> {
-    let options = desktop_connect_options(context, kubeconfig);
+    let options = desktop_connect_options(context, kubeconfig)?;
     Ok(Session::connect(&options).await?)
 }
 
@@ -434,9 +513,13 @@ pub(crate) async fn connect(
 ) -> ApiResult<Session> {
     let context = non_empty(context);
     let kubeconfig = non_empty(kubeconfig);
+    let resolved = resolve_kubeconfig_path(context.as_deref(), kubeconfig)?;
     let key = format!(
         "{}|{}",
-        kubeconfig.as_deref().unwrap_or_default(),
+        resolved
+            .as_ref()
+            .map(|path| path.to_string_lossy().to_string())
+            .unwrap_or_default(),
         context.as_deref().unwrap_or_default()
     );
     let cell = {
@@ -454,7 +537,7 @@ pub(crate) async fn connect(
     };
     let session = cell
         .get_or_try_init(|| async {
-            let options = desktop_connect_options(context.clone(), kubeconfig.clone());
+            let options = connect_options_for(context.clone(), resolved.clone());
             Session::connect(&options).await
         })
         .await;

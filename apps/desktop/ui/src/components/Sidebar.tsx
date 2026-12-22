@@ -124,7 +124,7 @@ export const Sidebar = observer(function Sidebar() {
                     key={name}
                   >
                     <button
-                      title={`Open context ${name}`}
+                      title={`Open context ${s.contextLabel(name)}`}
                       onClick={() => {
                         s.openContext(name);
                         if (window.matchMedia("(max-width: 850px)").matches)
@@ -134,7 +134,7 @@ export const Sidebar = observer(function Sidebar() {
                       }}
                     >
                       <Cloud />
-                      <span>{name}</span>
+                      <span>{s.contextLabel(name)}</span>
                       {name === s.selectedContext && <i className={"lamp " + s.connection} />}
                     </button>
                   </div>

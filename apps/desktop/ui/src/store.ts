@@ -413,11 +413,19 @@ export class AppStore {
       return;
     }
     if (!this.selectedContext) {
+      if (this.contexts.length > 0) {
+        runInAction(() => {
+          this.connection = "idle";
+          this.overviewError = null;
+        });
+        this.setView("catalog");
+        return;
+      }
       runInAction(() => {
         this.connection = "error";
         this.overviewError = "No kubeconfig contexts found. Check KUBECONFIG or ~/.kube/config.";
-        this.setView("catalog");
       });
+      this.setView("catalog");
       return;
     }
     desk.remember(this.selectedContext);
@@ -518,19 +526,91 @@ export class AppStore {
       this.contexts = contexts;
       const stillValid = preserveSelection && contexts.some((c) => c.name === this.selectedContext);
       if (!stillValid) {
-        const current = contexts.find((c) => c.current) ?? contexts[0];
+        // Never auto-connect attached managed kubeconfigs; only default
+        // kubeconfig contexts participate in boot/fallback selection.
+        const selectable = contexts.filter((c) => !c.managed);
+        const current = selectable.find((c) => c.current) ?? selectable[0];
         if (preserveSelection && this.selectedContext !== current?.name) {
           desk.reset();
           this.clearSelection();
           this.identity = null;
           this.actionDialog = null;
-          this.setView("catalog");
+          if (this.view !== "catalog") this.setView("catalog");
         }
         this.selectedContext = current?.name ?? "";
         this.namespace = current?.namespace ?? "";
         if (!preserveSelection) this.allNamespaces = true;
       }
     });
+  }
+
+  contextLabel(name: string): string {
+    const context = this.contexts.find((c) => c.name === name);
+    return context?.display_name?.trim() || name;
+  }
+
+  contextOptionLabel(name: string): string {
+    const context = this.contexts.find((c) => c.name === name);
+    if (!context?.managed) return context?.display_name?.trim() || name;
+    return `${context.display_name?.trim() || name} · ${context.source || "attached"}`;
+  }
+
+  async removeManagedKubeconfig(id: string, removedAliases: string[]): Promise<boolean> {
+    let aliases = removedAliases;
+    try {
+      const result = await api.apiKubeconfigRemove(id);
+      if (result.contexts?.length) aliases = result.contexts;
+    } catch (err) {
+      this.showToast(errorMessage(err), "error");
+      return false;
+    }
+    try {
+      await api.apiClearClusterSessions();
+    } catch {
+      // Host may be older; continue cleanup.
+    }
+    try {
+      const forwards = await api.invoke<Array<{ id: string; context?: string | null }>>(
+        "port_forward_list",
+      );
+      for (const forward of forwards) {
+        if (forward.context && aliases.includes(forward.context)) {
+          await api.invoke("port_forward_stop", { id: forward.id }).catch(() => undefined);
+        }
+      }
+    } catch {
+      // Forward cleanup is best-effort.
+    }
+    const removedActive = aliases.includes(this.selectedContext);
+    const removedApproval = Boolean(
+      this.approvalPlan && aliases.includes(this.approvalPlan.context.context),
+    );
+    const removedPlan = Boolean(
+      this.selectedPlan && aliases.includes(this.selectedPlan.context.context),
+    );
+    runInAction(() => {
+      const nextPrefs: Partial<typeof desk.prefs> = {};
+      const starred = desk.prefs.starred.filter((name) => !aliases.includes(name));
+      if (starred.length !== desk.prefs.starred.length) nextPrefs.starred = starred;
+      const recent = desk.prefs.recent.filter((name) => !aliases.includes(name));
+      if (recent.length !== desk.prefs.recent.length) nextPrefs.recent = recent;
+      if (Object.keys(nextPrefs).length > 0) desk.set(nextPrefs);
+      if (removedActive) {
+        desk.reset();
+        this.clearSelection();
+        this.identity = null;
+        this.actionDialog = null;
+      }
+      if (removedApproval) this.forceResetApproval();
+      if (removedPlan) this.selectedPlan = null;
+    });
+    await this.refreshContexts(true);
+    if (!this.selectedContext) {
+      if (this.view !== "catalog") this.setView("catalog");
+    } else if (!removedActive) {
+      void this.refreshCurrentView();
+    }
+    return true;
   }
 
   async refresh(): Promise<void> {

@@ -11,7 +11,7 @@ use serde_json::{Map, Value, json};
 use tauri::{AppHandle, Emitter, State};
 use uuid::Uuid;
 
-use crate::commands::{ApiError, ApiResult, non_empty, util};
+use crate::commands::{ApiError, ApiResult, util};
 
 struct ForwardRecord {
     id: String,
@@ -36,6 +36,7 @@ pub struct PortForwards {
 /// Build `kubectl [--context ...] -n ns port-forward --address 127.0.0.1 ...`.
 pub(crate) fn port_forward_args(
     context: Option<&str>,
+    kubeconfig: Option<&str>,
     namespace: &str,
     kind: &str,
     name: &str,
@@ -43,10 +44,7 @@ pub(crate) fn port_forward_args(
     remote_port: u16,
 ) -> Vec<String> {
     let mut args = Vec::new();
-    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
-        args.push("--context".to_string());
-        args.push(context.to_string());
-    }
+    crate::commands::push_kubectl_scope(&mut args, context, kubeconfig);
     args.push("-n".to_string());
     args.push(namespace.to_string());
     args.push("port-forward".to_string());
@@ -151,7 +149,10 @@ pub async fn port_forward_start(
             "remote_port must be between 1 and 65535",
         ));
     }
-    let context = non_empty(context);
+    let (kubeconfig_path, context) = crate::commands::resolve_kubectl_scope(context)?;
+    let kubeconfig = kubeconfig_path
+        .as_ref()
+        .map(|path| path.to_string_lossy().to_string());
     let local_port = match local_port {
         Some(port) if port > 0 => port,
         _ => pick_free_local_port()?,
@@ -159,6 +160,7 @@ pub async fn port_forward_start(
     let binary = util::kubectl_binary();
     let args = port_forward_args(
         context.as_deref(),
+        kubeconfig.as_deref(),
         &namespace,
         &kind,
         &name,
@@ -362,8 +364,18 @@ mod tests {
     #[test]
     fn builds_port_forward_args_with_context() {
         assert_eq!(
-            port_forward_args(Some("kind-dev"), "shop", "pod", "api-1", 8080, 80),
+            port_forward_args(
+                Some("kind-dev"),
+                Some("/state/kubeconfigs/abc.yaml"),
+                "shop",
+                "pod",
+                "api-1",
+                8080,
+                80
+            ),
             vec![
+                "--kubeconfig",
+                "/state/kubeconfigs/abc.yaml",
                 "--context",
                 "kind-dev",
                 "-n",
@@ -376,7 +388,7 @@ mod tests {
             ]
         );
         assert_eq!(
-            port_forward_args(None, "default", "svc", "web", 9000, 8080),
+            port_forward_args(None, None, "default", "svc", "web", 9000, 8080),
             vec![
                 "-n",
                 "default",
@@ -388,7 +400,7 @@ mod tests {
             ]
         );
         assert_eq!(
-            port_forward_args(Some("  "), "ns", "deployment", "api", 1, 2),
+            port_forward_args(Some("  "), Some(" "), "ns", "deployment", "api", 1, 2),
             vec![
                 "-n",
                 "ns",

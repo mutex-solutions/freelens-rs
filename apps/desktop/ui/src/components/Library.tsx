@@ -10,12 +10,14 @@ import {
   invoke,
   apiAssistantLlmPrepare,
   apiAssistantLlmSend,
-  apiClusterOverview,
+  apiKubeconfigAdd,
+  apiKubeconfigList,
+  apiKubeconfigNotices,
   errorMessage,
   isTauriRuntime,
-  type ContextInfo,
   type LlmPreview,
   type LlmSendResult,
+  type SavedKubeconfig,
   type ResourceSummary,
 } from "../api";
 import { store as s } from "../store";
@@ -25,16 +27,115 @@ import { KIND_QUERY_BY_KIND } from "../views";
 import { newYaml } from "./TopBar";
 import { Fields } from "./Inspect";
 
-type Saved = { contexts: ContextInfo[]; path: string };
+const DEMO_KUBECONFIG = `apiVersion: v1
+kind: Config
+current-context: demo-attached
+clusters:
+- name: demo-attached
+  cluster:
+    server: https://attached.example.invalid:6443
+users:
+- name: demo-user
+  user:
+    token: demo-placeholder
+contexts:
+- name: demo-attached
+  context:
+    cluster: demo-attached
+    user: demo-user
+    namespace: default
+`;
+
 export const Catalog = observer(function Catalog() {
-  const [yaml, input] = useState("");
   const [show, toggle] = useState(false);
-  const [busy, set] = useState(false);
-  const [preview, render] = useState("");
-  const saved = useQuery(() => invoke<Saved[]>("kubeconfig_saved_list"), [d.refresh]);
+  const [mode, setMode] = useState<"file" | "paste">("file");
+  const [fileName, setFileName] = useState("");
+  const [fileYaml, setFileYaml] = useState("");
+  const [pasteYaml, setPasteYaml] = useState("");
+  const [pasteName, setPasteName] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [addError, setAddError] = useState("");
+  const [addNotice, setAddNotice] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const saved = useQuery(() => apiKubeconfigList(), [d.refresh]);
+  const notices = useQuery(() => apiKubeconfigNotices(), [d.refresh]);
   const p = d.prefs;
   const order = (n: string) =>
     p.starred.includes(n) ? -1 : p.recent.includes(n) ? p.recent.indexOf(n) : 100;
+
+  const readFile = async (file: File | undefined) => {
+    if (!file) return;
+    setAddError("");
+    setAddNotice("");
+    if (file.size > 512 * 1024) {
+      setAddError("Kubeconfig file is too large (limit 512 KB).");
+      return;
+    }
+    try {
+      const text = await file.text();
+      setFileName(file.name);
+      setFileYaml(text);
+    } catch {
+      setAddError("Could not read the selected file.");
+    }
+  };
+
+  const attach = async () => {
+    if (busy) return;
+    setBusy(true);
+    setAddError("");
+    setAddNotice("");
+    try {
+      const demo = !isTauriRuntime();
+      const yaml = demo
+        ? DEMO_KUBECONFIG
+        : mode === "file"
+          ? fileYaml
+          : pasteYaml;
+      const filename = demo
+        ? "demo-kubeconfig.yaml"
+        : mode === "file"
+          ? fileName || null
+          : pasteName.trim() || null;
+      if (!yaml.trim()) {
+        setAddError(mode === "file" ? "Choose a kubeconfig file first." : "Paste kubeconfig YAML first.");
+        return;
+      }
+      const result = await apiKubeconfigAdd(yaml, filename);
+      const names = result.contexts
+        .map((context) => context.display_name || context.name)
+        .join(", ");
+      setAddNotice(
+        `Attached ${result.contexts.length} context${result.contexts.length === 1 ? "" : "s"} from ${result.name}${names ? ` (${names})` : ""}. A private copy is stored in Freelens; your original file and kubectl settings are unchanged.`,
+      );
+      setFileYaml("");
+      setFileName("");
+      setPasteYaml("");
+      setPasteName("");
+      if (fileInput.current) fileInput.current.value = "";
+      toggle(false);
+      await s.refreshContexts(true);
+      saved.reload();
+      notices.reload();
+    } catch (err) {
+      setAddError(errorMessage(err));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const removeFile = async (file: SavedKubeconfig) => {
+    const aliases = file.contexts.map((context) => context.name);
+    const message = `Remove attached kubeconfig "${file.name}" from Freelens? This deletes the private Freelens copy and its ${aliases.length} context${aliases.length === 1 ? "" : "s"}. Your original file is untouched. Running port forwards on these contexts will be stopped and open tools/approvals using them will be closed.`;
+    if (!window.confirm(message)) return;
+    const ok = await s.removeManagedKubeconfig(file.id, aliases);
+    if (ok) {
+      s.showToast(`Removed attached kubeconfig ${file.name} from Freelens`, "info");
+      saved.reload();
+      notices.reload();
+    }
+  };
+
   return (
     <div className="page">
       <div className="row heading">
@@ -44,46 +145,133 @@ export const Catalog = observer(function Catalog() {
             {s.contexts.length} available contexts · Agent bridge: {s.bridgeLabel}
           </small>
         </div>
-        <button className="btn btn-primary" onClick={() => toggle(!show)}>
+        <button
+          className="btn btn-primary"
+          onClick={() => {
+            setAddError("");
+            toggle(!show);
+          }}
+        >
           Add kubeconfig
         </button>
       </div>
+      {notices.data?.map((notice, index) => (
+        <p key={index} className="alert alert-warn">
+          {notice}
+        </p>
+      ))}
+      {addNotice ? <p className="alert alert-ok">{addNotice}</p> : null}
       {show && (
         <form
-          className="panel"
-          onSubmit={(e) => {
-            e.preventDefault();
-            set(true);
-            invoke("kubeconfig_add", { yaml })
-              .then(() => {
-                input("");
-                toggle(false);
-                saved.reload();
-              })
-              .catch(fail)
-              .finally(() => set(false));
+          className="panel kubeconfig-import"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void attach();
+          }}
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault();
+            if (!isTauriRuntime()) return;
+            void readFile(event.dataTransfer.files?.[0]);
           }}
         >
-          <p>
-            Only import trusted kubeconfigs. Saved files are separate from the live context list. Configure
-            KUBECONFIG to use them across the IDE.
+          <div className="row">
+            <h2>Attach kubeconfig</h2>
+            {isTauriRuntime() ? (
+              <div className="tools">
+                <button
+                  type="button"
+                  className={"chip " + (mode === "file" ? "current" : "")}
+                  onClick={() => {
+                    setMode("file");
+                    setAddError("");
+                  }}
+                >
+                  Upload file
+                </button>
+                <button
+                  type="button"
+                  className={"chip " + (mode === "paste" ? "current" : "")}
+                  onClick={() => {
+                    setMode("paste");
+                    setAddError("");
+                  }}
+                >
+                  Paste YAML
+                </button>
+              </div>
+            ) : null}
+          </div>
+          <p className="hint-line">
+            Import a private copy into Freelens. Your original file and kubectl settings won’t change.
+            Reimport to update. Only import trusted files: authentication plugins can run local programs.
+            Attached contexts appear in the catalog and context picker; remove the Freelens copy at any time
+            without touching the original. Sections marked relative paths must be converted to embedded or
+            absolute paths before importing.
           </p>
-          {isTauriRuntime() ? (
-            <textarea
-              required
-              className="full"
-              rows={6}
-              autoComplete="off"
-              placeholder="Paste kubeconfig YAML"
-              value={yaml}
-              onChange={(e) => input(e.target.value)}
-            />
+          {!isTauriRuntime() ? (
+            <p className="hint-line">Browser demo: uses a sample only. Do not enter real credentials.</p>
+          ) : mode === "file" ? (
+            <div className="kubeconfig-drop">
+              <input
+                ref={fileInput}
+                className="hidden-file-input"
+                type="file"
+                accept=".yaml,.yml,.conf,.kubeconfig,text/yaml,application/yaml"
+                aria-label="Choose kubeconfig file"
+                onChange={(event) => {
+                  void readFile(event.target.files?.[0]);
+                }}
+              />
+              <button type="button" className="btn" onClick={() => fileInput.current?.click()}>
+                Choose kubeconfig file…
+              </button>
+              <span className="subtle">
+                {fileName ? (
+                  <>
+                    <strong>{fileName}</strong> · {Math.max(1, Math.ceil(fileYaml.length / 1024))} KB selected
+                  </>
+                ) : (
+                  "or drag & drop a kubeconfig file here"
+                )}
+              </span>
+            </div>
           ) : (
-            <p>Browser demo: uses a sample only. Do not enter credentials.</p>
+            <>
+              <input
+                className="search-input"
+                value={pasteName}
+                onChange={(event) => setPasteName(event.target.value)}
+                placeholder="Optional label, e.g. prod.yaml"
+                aria-label="Kubeconfig filename label"
+              />
+              <textarea
+                className="full"
+                rows={6}
+                autoComplete="off"
+                spellCheck={false}
+                placeholder="Paste kubeconfig YAML"
+                value={pasteYaml}
+                onChange={(event) => setPasteYaml(event.target.value)}
+              />
+            </>
           )}
-          <button disabled={busy} className="btn">
-            {isTauriRuntime() ? "Save locally" : "Simulate import"}
-          </button>
+          {addError ? (
+            <div className="alert alert-error" role="alert">
+              {addError}
+            </div>
+          ) : null}
+          <div className="tools">
+            <button
+              disabled={busy || (isTauriRuntime() && (mode === "file" ? !fileYaml.trim() : !pasteYaml.trim()))}
+              className="btn btn-primary"
+            >
+              {busy ? "Attaching…" : isTauriRuntime() ? "Attach kubeconfig" : "Simulate attach"}
+            </button>
+            <button type="button" className="btn" onClick={() => toggle(false)} disabled={busy}>
+              Cancel
+            </button>
+          </div>
         </form>
       )}
       {s.overviewError && <p className="alert alert-warn">{s.overviewError}</p>}
@@ -94,6 +282,7 @@ export const Catalog = observer(function Catalog() {
           .map((c) => {
             const star = p.starred.includes(c.name);
             const active = c.name === s.selectedContext;
+            const display = c.display_name?.trim() || c.name;
             const stateText = active
               ? s.connection === "connected"
                 ? "Active · Connected"
@@ -109,18 +298,23 @@ export const Catalog = observer(function Catalog() {
               <section className={"panel context-card" + (active ? " active" : "")} key={c.name}>
                 <button
                   className="context-card-hit"
-                  aria-label={`Open context ${c.name}`}
+                  aria-label={`Open context ${display}`}
                   onClick={() => s.openContext(c.name)}
                 />
                 <div className="context-card-body">
                   <div className="row">
                     <Cloud />
-                    <h2>{c.name}</h2>
+                    <h2>{display}</h2>
                   </div>
                   <p>
                     {c.user} · {c.namespace || "default"}
                   </p>
                   <small>{c.server || c.cluster}</small>
+                  {c.managed ? (
+                    <small className="context-source">
+                      Attached from {c.source || "kubeconfig"} · private copy in Freelens
+                    </small>
+                  ) : null}
                   <div className="row">
                     <span className="link">
                       Open context <ArrowUpRight />
@@ -131,7 +325,7 @@ export const Catalog = observer(function Catalog() {
                 <button
                   className="pin context-pin"
                   aria-pressed={star}
-                  aria-label={star ? `Unpin ${c.name}` : `Pin ${c.name} to sidebar and context picker`}
+                  aria-label={star ? `Unpin ${display}` : `Pin ${display} to sidebar and context picker`}
                   title={star ? "Unpin context" : "Pin context to sidebar and context picker"}
                   onClick={() =>
                     d.set({
@@ -145,6 +339,64 @@ export const Catalog = observer(function Catalog() {
             );
           })}
       </div>
+      {(saved.data?.length ?? 0) > 0 ? (
+        <section className="attached-kubeconfigs">
+          <h2>Attached kubeconfigs</h2>
+          <p className="hint-line">
+            Private copies managed by Freelens. Your original files and kubectl config are unchanged.
+            Remove from Freelens only deletes the private copy.
+          </p>
+          {saved.error ? (
+            <div className="alert alert-error" role="alert">
+              {saved.error}
+            </div>
+          ) : null}
+          <div className="attached-list">
+            {saved.data?.map((file) => (
+              <div className="panel attached-file" key={file.id}>
+                <div className="row">
+                  <div>
+                    <strong>{file.name}</strong>
+                    <small className="subtle">
+                      {file.error
+                        ? "disabled — remove and re-import"
+                        : `${file.contexts.length} context${file.contexts.length === 1 ? "" : "s"}`}
+                    </small>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-danger btn-small"
+                    onClick={() => void removeFile(file)}
+                  >
+                    Remove from Freelens
+                  </button>
+                </div>
+                {file.error ? (
+                  <p className="hint-line">{file.error}</p>
+                ) : (
+                  <div className="tools">
+                    {file.contexts.map((context) => (
+                      <button
+                        type="button"
+                        className="btn btn-small"
+                        key={context.name}
+                        title={context.name}
+                        onClick={() => s.openContext(context.name)}
+                      >
+                        Open {context.display_name || context.name}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : saved.error ? (
+        <div className="alert alert-error" role="alert">
+          {saved.error}
+        </div>
+      ) : null}
       <div className="tools">
         {(["templates", "approvals", "preferences", "assistant"] as const).map((id) => (
           <button className="btn" key={id} onClick={() => s.setView(id)}>
@@ -152,30 +404,6 @@ export const Catalog = observer(function Catalog() {
           </button>
         ))}
       </div>
-      {saved.error ||
-        saved.data?.map((file) => (
-          <div className="panel" key={file.path}>
-            <small>{file.path}</small>
-            {file.contexts.map((c) => (
-              <button
-                className="link"
-                key={c.name}
-                onClick={() =>
-                  apiClusterOverview(c.name, file.path)
-                    .then((x) =>
-                      render(
-                        `${c.name} · ${x.summary.nodes_ready} ready nodes · ${x.summary.pods_running} running pods`,
-                      ),
-                    )
-                    .catch(fail)
-                }
-              >
-                Preview {c.name}
-              </button>
-            ))}
-          </div>
-        ))}
-      {preview}
     </div>
   );
 });

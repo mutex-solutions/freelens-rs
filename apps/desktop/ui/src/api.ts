@@ -29,7 +29,17 @@ export interface ContextInfo {
   namespace?: string | null;
   server?: string | null;
   current: boolean;
+  display_name?: string | null;
+  source?: string | null;
+  managed?: boolean | null;
 }
+
+export type SavedKubeconfig = {
+  id: string;
+  name: string;
+  contexts: ContextInfo[];
+  error?: string;
+};
 
 export interface ClusterIdentity {
   context: string;
@@ -427,6 +437,27 @@ export function errorMessage(err: unknown): string {
 // Invoke wrappers. Command argument names are camelCase on the JS side (Tauri
 // default); nested ChangeRequest fields keep the core's snake_case serde shape.
 // ---------------------------------------------------------------------------
+
+export async function apiKubeconfigAdd(
+  yaml: string,
+  filename?: string | null,
+): Promise<{ id: string; name: string; contexts: ContextInfo[] }> {
+  return invoke("kubeconfig_add", { yaml, filename: filename ?? null });
+}
+
+export async function apiKubeconfigList(): Promise<SavedKubeconfig[]> {
+  return invoke<SavedKubeconfig[]>("kubeconfig_saved_list");
+}
+
+export async function apiKubeconfigRemove(
+  id: string,
+): Promise<{ removed: boolean; contexts: string[] }> {
+  return invoke("kubeconfig_remove", { id });
+}
+
+export async function apiKubeconfigNotices(): Promise<string[]> {
+  return invoke<string[]>("kubeconfig_notices");
+}
 
 export async function apiListContexts(kubeconfig?: string | null): Promise<ContextInfo[]> {
   return invoke<ContextInfo[]>("list_contexts", { kubeconfig: kubeconfig ?? null });

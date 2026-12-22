@@ -18,6 +18,15 @@ pub struct ContextInfo {
     pub namespace: Option<String>,
     pub server: Option<String>,
     pub current: bool,
+    /// Human-friendly context label for managed/imported kubeconfigs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub display_name: Option<String>,
+    /// Source file label for managed/imported kubeconfigs (never a full path).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub source: Option<String>,
+    /// True for private attached kubeconfigs managed by the desktop app.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub managed: Option<bool>,
 }
 
 /// Load a kubeconfig from an explicit path or from `$KUBECONFIG` / `~/.kube/config`.
@@ -49,6 +58,9 @@ pub fn list_contexts(kubeconfig: &Kubeconfig) -> Vec<ContextInfo> {
                 namespace: ctx.namespace.clone(),
                 server,
                 current: current == Some(named.name.as_str()),
+                display_name: None,
+                source: None,
+                managed: None,
             })
         })
         .collect()
