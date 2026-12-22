@@ -42,6 +42,7 @@ pub(crate) fn default_preferences() -> Value {
         "allowUntrustedCAs": false,
         "httpsProxy": "",
         "ai": {
+            "mode": "local",
             "endpoint": "",
             "model": "",
             "apiKey": ""

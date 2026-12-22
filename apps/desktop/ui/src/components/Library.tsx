@@ -7,10 +7,15 @@ import { observer } from "mobx-react";
 import { ArrowUpRight, Cloud, Star } from "lucide-react";
 import {
   invoke,
+  apiAssistantLlmPrepare,
+  apiAssistantLlmSend,
   apiClusterOverview,
   apiListResources,
+  errorMessage,
   isTauriRuntime,
   type ContextInfo,
+  type LlmPreview,
+  type LlmSendResult,
   type ResourceSummary,
 } from "../api";
 import { store as s } from "../store";
@@ -259,7 +264,23 @@ export const Assistant = observer(function Assistant() {
   const [question, ask] = useState("Explain the current health of this resource.");
   const [answer, set] = useState<Answer>();
   const [busy, wait] = useState(false);
+  const [includeEvents, setIncludeEvents] = useState(false);
+  const [includeLogs, setIncludeLogs] = useState(false);
+  const [includeIds, setIncludeIds] = useState(false);
+  const [preview, setPreview] = useState<LlmPreview>();
+  const [previewBusy, setPreviewBusy] = useState(false);
+  const [sendBusy, setSendBusy] = useState(false);
+  const [llmResult, setLlmResult] = useState<LlmSendResult>();
+  const [llmError, setLlmError] = useState("");
   const context = s.selectedContext;
+  const mode = d.prefs.assistantMode;
+  const endpoint = d.prefs.assistantEndpoint.trim();
+  const model = d.prefs.assistantModel.trim();
+  const clearLlm = () => {
+    setPreview(undefined);
+    setLlmResult(undefined);
+    setLlmError("");
+  };
   const list = useQuery(
     async () =>
       !d.prefs.assistant || kind.toLowerCase().startsWith("secret")
@@ -276,11 +297,23 @@ export const Assistant = observer(function Assistant() {
         </button>
       </div>
     );
+  const canPrepare =
+    mode === "openai" &&
+    endpoint !== "" &&
+    model !== "" &&
+    name.trim() !== "" &&
+    namespace.trim() !== "" &&
+    kind.trim() !== "" &&
+    !kind.toLowerCase().startsWith("secret");
   return (
     <div className="page">
       <div className="heading">
         <h1>Troubleshooting</h1>
-        <small>Local only — reads your cluster; no AI model connected.</small>
+        <small>
+          {mode === "openai"
+            ? `OpenAI-compatible · model ${model || "not configured"} · endpoint ${endpoint || "not configured"}`
+            : "Local only — reads your cluster; no AI model connected."}
+        </small>
       </div>
       <form
         className="panel"
@@ -302,6 +335,7 @@ export const Assistant = observer(function Assistant() {
             onChange={(e) => {
               setKind(e.target.value);
               choose("");
+              clearLlm();
             }}
           />
           <datalist id="assistKinds">
@@ -313,13 +347,24 @@ export const Assistant = observer(function Assistant() {
                 </option>
               ))}
           </datalist>
-          <input required value={namespace} onChange={(e) => setNs(e.target.value)} placeholder="Namespace" />
+          <input
+            required
+            value={namespace}
+            onChange={(e) => {
+              setNs(e.target.value);
+              clearLlm();
+            }}
+            placeholder="Namespace"
+          />
           <input
             required
             list="assistNames"
             placeholder="Resource name"
             value={name}
-            onChange={(e) => choose(e.target.value)}
+            onChange={(e) => {
+              choose(e.target.value);
+              clearLlm();
+            }}
           />
           <datalist id="assistNames">
             {list.data?.map((x) => (
@@ -328,22 +373,209 @@ export const Assistant = observer(function Assistant() {
           </datalist>
         </div>
         <label>
-          Question to include in copied prompt
-          <textarea className="full" value={question} onChange={(e) => ask(e.target.value)} />
+          Question to include in copied prompt / model request
+          <textarea
+            className="full"
+            value={question}
+            onChange={(e) => {
+              ask(e.target.value);
+              clearLlm();
+            }}
+          />
         </label>
         <div className="tools">
           <button
             type="button"
             className="chip"
-            onClick={() => ask("Diagnose recent failures and suggest next steps.")}
+            onClick={() => {
+              ask("Diagnose recent failures and suggest next steps.");
+              clearLlm();
+            }}
           >
             Diagnose failures
           </button>
           <button className="btn btn-primary" disabled={busy || kind.toLowerCase().startsWith("secret")}>
             {busy ? "Collecting evidence…" : "Collect evidence"}
           </button>
+          {mode === "openai" ? (
+            <button
+              type="button"
+              className="btn"
+              disabled={previewBusy || sendBusy || !canPrepare}
+              onClick={() => {
+                setPreviewBusy(true);
+                setPreview(undefined);
+                setLlmResult(undefined);
+                setLlmError("");
+                apiAssistantLlmPrepare({
+                  context,
+                  kind,
+                  name,
+                  namespace,
+                  question,
+                  endpoint,
+                  model,
+                  includeEvents,
+                  includeLogs,
+                  includeIdentifiers: includeIds,
+                })
+                  .then(setPreview)
+                  .catch((err) => setLlmError(errorMessage(err)))
+                  .finally(() => setPreviewBusy(false));
+              }}
+            >
+              {previewBusy ? "Preparing preview…" : "Prepare model request…"}
+            </button>
+          ) : null}
+          <button
+            type="button"
+            className="link"
+            onClick={() => {
+              d.setPrefsSection("Assistant");
+              s.setView("preferences");
+            }}
+          >
+            Assistant settings
+          </button>
         </div>
+        {mode === "openai" ? (
+          <div className="llm-options">
+            <div className="tools">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={includeEvents}
+                  onChange={(e) => {
+                    setIncludeEvents(e.target.checked);
+                    clearLlm();
+                  }}
+                />
+                Include events (opt-in)
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={includeLogs}
+                  onChange={(e) => {
+                    setIncludeLogs(e.target.checked);
+                    clearLlm();
+                  }}
+                />
+                Include logs excerpt (opt-in)
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={includeIds}
+                  onChange={(e) => {
+                    setIncludeIds(e.target.checked);
+                    clearLlm();
+                  }}
+                />
+                Include resource names/identifiers (opt-in)
+              </label>
+            </div>
+            <p className="hint-line">
+              Payload is allowlisted and redacted; identifiers, events and logs are off by default.
+              Nothing is sent until you review the exact preview and click <strong>Send</strong>.
+              Model output is untrusted and no commands are executed automatically.
+            </p>
+            {!endpoint || !model ? (
+              <p className="hint-line">
+                Configure a base URL and model in{" "}
+                <button
+                  type="button"
+                  className="link"
+                  onClick={() => {
+                    d.setPrefsSection("Assistant");
+                    s.setView("preferences");
+                  }}
+                >
+                  Preferences → Assistant
+                </button>{" "}
+                to enable model requests.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </form>
+
+      {preview ? (
+        <section className="panel llm-preview">
+          <div className="row">
+            <h2>Review before sending</h2>
+            <span className="scope-note">External request</span>
+          </div>
+          <p>
+            This sends the evidence below to <strong>{preview.host}</strong> using model{" "}
+            <strong>{preview.model}</strong>. The API key is never included in the preview or request
+            body. Cluster data is untrusted; the AI response can be wrong and nothing is executed
+            automatically.
+          </p>
+          {s.llmKeyConfigured !== true ? (
+            <p className="hint-line">
+              No session API key is configured. This only works if your endpoint accepts unauthenticated
+              requests; you can add a key in Preferences → Assistant.
+            </p>
+          ) : null}
+          <details open>
+            <summary>Exact request preview (messages)</summary>
+            <pre className="code-block">
+              {JSON.stringify(
+                { url: preview.chat_url, model: preview.model, messages: preview.messages },
+                null,
+                2,
+              )}
+            </pre>
+          </details>
+          {llmError ? (
+            <div className="alert alert-error" role="alert">
+              {llmError}
+            </div>
+          ) : null}
+          <div className="tools">
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={sendBusy}
+              onClick={() => {
+                setSendBusy(true);
+                setLlmError("");
+                apiAssistantLlmSend(endpoint, model, preview.payload)
+                  .then(setLlmResult)
+                  .catch((err) => setLlmError(errorMessage(err)))
+                  .finally(() => setSendBusy(false));
+              }}
+            >
+              {sendBusy ? "Sending…" : `Send to ${preview.host} · ${preview.model}`}
+            </button>
+            <button type="button" className="btn" onClick={clearLlm} disabled={sendBusy}>
+              Cancel
+            </button>
+          </div>
+        </section>
+      ) : null}
+
+      {llmResult ? (
+        <section className="panel">
+          <div className="row">
+            <h2>Model response</h2>
+            <span className="scope-note">Untrusted AI output</span>
+          </div>
+          <small>
+            Model: {llmResult.model}
+            {llmResult.truncated ? " · response truncated" : ""}
+          </small>
+          <pre className="code-block" style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+            {llmResult.content}
+          </pre>
+          <p className="hint-line">
+            Verify suggestions against cluster state. Nothing in this response is executed
+            automatically; mutations still require a plan and approval.
+          </p>
+        </section>
+      ) : null}
+
       {answer && (
         <section className="panel">
           <h2>{answer.title}</h2>

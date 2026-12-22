@@ -127,6 +127,9 @@ const defaults = {
   allowUntrustedCAs: false,
   catalogPath: "",
   assistant: true,
+  assistantMode: "local" as "local" | "openai",
+  assistantEndpoint: "",
+  assistantModel: "",
   autoRefresh: true,
   showExtensionUI: true,
   hotbar: ["pods", "deployments", "services", "events", "nodes", "helm", "templates", "terminal"] as ViewId[],
@@ -154,6 +157,9 @@ const fields: Partial<Record<keyof Preferences, string>> = {
   autoHide: "hotbarAutoHide",
   proxy: "httpsProxy",
   catalogPath: "marketplaceIndexUrl",
+  assistantMode: "ai.mode",
+  assistantEndpoint: "ai.endpoint",
+  assistantModel: "ai.model",
 };
 function toWire(patch: Partial<Preferences>) {
   const wire: Record<string, unknown> = {};
@@ -175,6 +181,7 @@ export type Tool = {
   text?: string;
   plan?: ActionPlan;
   readonly?: boolean;
+  nodeShell?: { node: string; namespace: string; pod: string; container: string };
 };
 let serial = 0;
 let save = Promise.resolve();
@@ -195,10 +202,23 @@ class Workspace {
   tools: (Tool & { id: number })[] = [];
   active = 0;
   dockHeight = 340;
+  detailDock: "right" | "bottom" = "right";
+  detailWidth = 560;
+  detailHeight = 340;
   minimized = false;
   assistantItem: ResourceSummary | null = null;
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
+    try {
+      const dock = localStorage.getItem("freelens.detailDock");
+      if (dock === "right" || dock === "bottom") this.detailDock = dock;
+      const width = Number(localStorage.getItem("freelens.detailWidth"));
+      if (Number.isFinite(width) && width >= 340) this.detailWidth = Math.min(width, 1200);
+      const height = Number(localStorage.getItem("freelens.detailHeight"));
+      if (Number.isFinite(height) && height >= 180) this.detailHeight = Math.min(height, 1000);
+    } catch {
+      // ignore storage errors
+    }
     const narrow = window.matchMedia("(max-width: 850px)");
     this.navOpen = !narrow.matches;
     narrow.addEventListener("change", (event) => {
@@ -257,6 +277,35 @@ class Workspace {
   setPrefsSection(section: string) {
     this.prefsSection = section;
   }
+  setDetailDock(dock: "right" | "bottom") {
+    this.detailDock = dock;
+    try {
+      localStorage.setItem("freelens.detailDock", dock);
+    } catch {
+      // localStorage may be unavailable in restricted webviews.
+    }
+  }
+  toggleDetailDock() {
+    this.setDetailDock(this.detailDock === "right" ? "bottom" : "right");
+  }
+  setDetailSize(size: number) {
+    if (this.detailDock === "right") {
+      this.detailWidth = Math.max(340, Math.min(size, Math.max(340, window.innerWidth - 360)));
+      try {
+        localStorage.setItem("freelens.detailWidth", String(Math.round(this.detailWidth)));
+      } catch {
+        // ignore
+      }
+    } else {
+      this.detailHeight = Math.max(180, Math.min(size, Math.max(180, window.innerHeight - 220)));
+      try {
+        localStorage.setItem("freelens.detailHeight", String(Math.round(this.detailHeight)));
+      } catch {
+        // ignore
+      }
+    }
+  }
+
   set(patch: Partial<Preferences>) {
     Object.assign(this.prefs, patch);
     const preferences = toWire(toJS(patch));

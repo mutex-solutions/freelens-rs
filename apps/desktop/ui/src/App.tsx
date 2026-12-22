@@ -33,6 +33,37 @@ import { ActionDialog } from "./components/ActionDialog";
 import { Toast } from "./components/Toast";
 import { ErrorState } from "./components/StateViews";
 
+
+function DetailResizer() {
+  return (
+    <div
+      className={`detail-resizer ${desk.detailDock}`}
+      role="separator"
+      aria-orientation={desk.detailDock === "right" ? "vertical" : "horizontal"}
+      aria-label="Resize details panel"
+      onPointerDown={(event) => {
+        event.preventDefault();
+        const startX = event.clientX;
+        const startY = event.clientY;
+        const startSize = desk.detailDock === "right" ? desk.detailWidth : desk.detailHeight;
+        const dock = desk.detailDock;
+        const move = (moveEvent: PointerEvent) => {
+          if (dock === "right") desk.setDetailSize(startSize - (moveEvent.clientX - startX));
+          else desk.setDetailSize(startSize - (moveEvent.clientY - startY));
+        };
+        const up = () => {
+          window.removeEventListener("pointermove", move);
+          window.removeEventListener("pointerup", up);
+          window.removeEventListener("pointercancel", up);
+        };
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", up);
+        window.addEventListener("pointercancel", up);
+      }}
+    />
+  );
+}
+
 export const App = observer(function App() {
   useEffect(() => {
     void store.init();
@@ -152,12 +183,28 @@ export const App = observer(function App() {
         <Sidebar />
         <div className="workbench">
           <TabStrip />
-          <main className="main-area" key={store.selectedContext}>
-            <div className="content-pane" key={store.view}>
-              {viewNode}
+          <main
+            className={`main-area detail-${desk.detailDock}`}
+            key={store.selectedContext}
+            style={
+              {
+                "--detail-width": `${desk.detailWidth}px`,
+                "--detail-height": `${desk.detailHeight}px`,
+              } as CSSProperties
+            }
+          >
+            <div className="main-views">
+              <div className="content-pane" key={store.view}>
+                {viewNode}
+              </div>
+              {desk.split && <SplitView />}
             </div>
-            {desk.split && <SplitView />}
-            {hasDetail ? <DetailPanel /> : null}
+            {hasDetail ? (
+              <>
+                <DetailResizer />
+                <DetailPanel />
+              </>
+            ) : null}
           </main>
           <Dock />
         </div>

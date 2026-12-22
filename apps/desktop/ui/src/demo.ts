@@ -618,6 +618,76 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       ];
     case "plugin_run":
       return { stdout: JSON.stringify(a.args), stderr: "", exit_code: 0 };
+    case "node_debug_ready":
+      return { ready: true, phase: "Running" };
+    case "node_debug_cleanup":
+      return { deleted: true };
+    case "node_debug_plan":
+      return {
+        plan_id: "plan_demo_node_debug",
+        plan_hash: "demo-node-debug-hash",
+        created_at: new Date().toISOString(),
+        expires_at: new Date(Date.now() + 300000).toISOString(),
+        context: identity,
+        request: {
+          action: "apply",
+          manifest: {
+            apiVersion: "v1",
+            kind: "Pod",
+            metadata: {
+              name: "freelens-node-debug-demo",
+              namespace: a.namespace,
+              labels: { "app.kubernetes.io/managed-by": "freelens-rust", "freelens.dev/node-debug": "true" },
+            },
+            spec: { nodeName: a.node, activeDeadlineSeconds: a.ttlSeconds, containers: [{ image: a.image }] },
+          },
+        },
+        targets: [{ kind: "Pod", namespace: a.namespace, name: "freelens-node-debug-demo" }],
+        preconditions: [],
+        diff: "+ node debug pod (demo)",
+        risk: "high",
+        summary: `create node debug pod for ${a.node} (demo)`,
+        status: "pending",
+      };
+    case "assistant_llm_key_status":
+      return { configured: false };
+    case "assistant_set_llm_key":
+      return { configured: Boolean(a.key) };
+    case "assistant_llm_test":
+      return { ok: true, host: "mock.local", model: a.model || "demo-model", latency_ms: 12, reply: "OK" };
+    case "assistant_llm_prepare":
+      return {
+        host: "mock.local",
+        chat_url: "https://mock.local/v1/chat/completions",
+        model: a.model || "demo-model",
+        payload: {
+          kind: a.kind,
+          question: a.question ?? "",
+          status: "Running",
+          ready: "1/1",
+          restarts: 0,
+          age: "1h",
+          resource: a.includeIdentifiers ? `${a.kind}/${a.name}` : null,
+          namespace: a.includeIdentifiers ? a.namespace : null,
+          observations: ["No critical findings in demo data"],
+          events: a.includeEvents ? ["Normal Scheduled: demo event"] : [],
+          logs_excerpt: a.includeLogs ? "demo log line" : null,
+          included_events: Boolean(a.includeEvents),
+          included_logs: Boolean(a.includeLogs),
+          included_identifiers: Boolean(a.includeIdentifiers),
+        },
+        messages: [
+          { role: "system", content: "Demo system prompt" },
+          { role: "user", content: `Question: ${a.question ?? ""}` },
+        ],
+      };
+    case "assistant_llm_send":
+      return {
+        content: "Demo model response: verify cluster state before acting.",
+        model: a.model || "demo-model",
+        usage: null,
+        truncated: false,
+      };
     case "update_check":
       return { available: false, current_version: "0.1.3" };
     case "app_version":

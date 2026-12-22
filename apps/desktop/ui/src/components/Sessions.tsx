@@ -93,8 +93,8 @@ export const Logs = observer(function Logs({
         .join("\n")
     : text;
   return (
-    <div className="toolstack">
-      <div className="tools">
+    <div className="toolstack log-toolstack">
+      <div className="tools logs-controls">
         <select aria-label="Container" value={container} onChange={(e) => pick(e.target.value)}>
           <option value="">Default container</option>
           {info.data?.map((x) => (
@@ -137,15 +137,30 @@ export const Logs = observer(function Logs({
       <small>
         {namespace}/{pod} · {status}
       </small>
-      <pre ref={ref} className="output" style={{ whiteSpace: wrap ? "pre-wrap" : "pre" }}>
+      <pre
+        ref={ref}
+        className="output"
+        style={{
+          whiteSpace: wrap ? "pre-wrap" : "pre",
+          overflowWrap: wrap ? "anywhere" : undefined,
+          wordBreak: wrap ? "break-word" : undefined,
+        }}
+      >
         {lines || "No matching output"}
       </pre>
     </div>
   );
 });
 
-type Session = { context: string; namespace?: string; pod?: string; container?: string; shell?: string };
-const Console = observer(function Console({ session }: { session: Session }) {
+type Session = {
+  context: string;
+  namespace?: string;
+  pod?: string;
+  container?: string;
+  shell?: string;
+  host?: boolean;
+};
+const Console = observer(function Console({ session, nodeName }: { session: Session; nodeName?: string }) {
   const element = useRef<HTMLDivElement>(null);
   const terminal = useRef<XTerm | null>(null);
   const [status, set] = useState("Connecting…");
@@ -216,13 +231,24 @@ const Console = observer(function Console({ session }: { session: Session }) {
       stop?.();
       terminal.current?.dispose();
       terminal.current = null;
+      if (session.host && session.namespace && session.pod) {
+        void invoke("node_debug_cleanup", {
+          context: session.context,
+          namespace: session.namespace,
+          pod: session.pod,
+        }).catch(() => undefined);
+      }
     };
   }, [session]);
   return (
     <div className="toolstack">
       <div className="tools">
         <strong>
-          {session.pod ? `${session.context} · ${session.namespace}/${session.pod}` : "Local shell"}
+          {session.host
+            ? `Node shell · ${nodeName ?? session.pod} · privileged host namespaces`
+            : session.pod
+              ? `${session.context} · ${session.namespace}/${session.pod}`
+              : "Local shell"}
         </strong>
         <small>{status}</small>
         <button onClick={() => copy(terminal.current?.getSelection() || "")}>Copy</button>
@@ -242,7 +268,21 @@ const Console = observer(function Console({ session }: { session: Session }) {
     </div>
   );
 });
-export const Terminal = observer(function Terminal({ item, containers = [] }: Partial<Tool>) {
+const NodeConsole = observer(function NodeConsole({
+  nodeShell,
+}: {
+  nodeShell: NonNullable<Tool["nodeShell"]>;
+}) {
+  const [session] = useState<Session>(() => ({
+    context: s.selectedContext,
+    namespace: nodeShell.namespace,
+    pod: nodeShell.pod,
+    container: nodeShell.container,
+    host: true,
+  }));
+  return <Console session={session} nodeName={nodeShell.node} />;
+});
+export const Terminal = observer(function Terminal({ item, containers = [], nodeShell }: Partial<Tool>) {
   const [remote, setRemote] = useState(!!item);
   const [ns, setNs] = useState(item?.namespace || s.namespace || "default");
   const [pod, choose] = useState(item?.name || "");
@@ -252,9 +292,11 @@ export const Terminal = observer(function Terminal({ item, containers = [] }: Pa
   const [session, set] = useState<Session>();
   const context = s.selectedContext;
   const pods = useQuery(
-    async () => (remote ? (await apiListResources(context, "pods", ns, false)).items : []),
-    [context, remote, ns],
+    async () =>
+      nodeShell || !remote ? [] : (await apiListResources(context, "pods", ns, false)).items,
+    [context, remote, ns, nodeShell],
   );
+  if (nodeShell) return <NodeConsole nodeShell={nodeShell} />;
   if (session) return <Console session={session} />;
   return (
     <div className="sessionform">

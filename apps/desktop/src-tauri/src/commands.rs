@@ -38,11 +38,13 @@ use tauri::{AppHandle, Emitter, Manager, State};
 use tokio::sync::broadcast;
 
 pub mod assistant;
+pub mod assistant_llm;
 pub mod helm_ext;
 pub mod interface;
 pub mod kubeconfig_saved;
 pub mod logs_stream;
 pub mod marketplace;
+pub mod node_debug;
 pub mod port_forward;
 pub mod preferences;
 pub mod templates;

@@ -81,6 +81,41 @@ pub(crate) fn pod_exec_argv(
     args
 }
 
+/// Build a fixed `kubectl exec -it ... -- nsenter ... /bin/sh` argv for an
+/// approved node debug pod. All tokens are validated before this is called.
+pub(crate) fn node_host_shell_argv(
+    context: Option<&str>,
+    namespace: Option<&str>,
+    pod: &str,
+    container: Option<&str>,
+) -> Vec<String> {
+    let mut args = Vec::new();
+    if let Some(context) = context.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("--context".to_string());
+        args.push(context.to_string());
+    }
+    if let Some(namespace) = namespace.map(str::trim).filter(|n| !n.is_empty()) {
+        args.push("-n".to_string());
+        args.push(namespace.to_string());
+    }
+    args.push("exec".to_string());
+    args.push("-it".to_string());
+    args.push(pod.to_string());
+    if let Some(container) = container.map(str::trim).filter(|c| !c.is_empty()) {
+        args.push("-c".to_string());
+        args.push(container.to_string());
+    }
+    args.push("--".to_string());
+    args.extend(
+        [
+            "nsenter", "-t", "1", "-m", "-u", "-i", "-n", "-p", "--", "/bin/sh",
+        ]
+        .iter()
+        .map(|value| (*value).to_string()),
+    );
+    args
+}
+
 pub(crate) const POD_SHELL_CANDIDATES: &[&str] =
     &["/bin/bash", "/bin/sh", "/bin/ash", "/usr/bin/bash", "sh"];
 
@@ -258,6 +293,7 @@ fn spawn_reader_thread(
 /// Create a PTY terminal (local shell, or kubectl exec into a pod).
 /// Pod shells default to Auto, probing common shells and using the first one
 /// that exists in the container.
+#[allow(clippy::too_many_arguments)]
 #[tauri::command]
 pub async fn terminal_create(
     app: AppHandle,
@@ -267,12 +303,19 @@ pub async fn terminal_create(
     pod: Option<String>,
     container: Option<String>,
     shell: Option<String>,
+    host: Option<bool>,
 ) -> ApiResult<String> {
     let context = non_empty(context);
     let namespace = non_empty(namespace);
     let container = non_empty(container);
     let shell = non_empty(shell);
     let pod = non_empty(pod);
+    let host = host.unwrap_or(false);
+    if host && pod.is_none() {
+        return Err(util::invalid_argument(
+            "host shell mode requires a debug pod",
+        ));
+    }
 
     let (program, args) = if let Some(pod_name) = pod.as_deref() {
         let pod_name = util::validate_token_arg(pod_name, "pod")?;
@@ -285,37 +328,51 @@ pub async fn terminal_create(
             .map(|name| util::validate_token_arg(name, "container"))
             .transpose()?;
         let binary = util::kubectl_binary();
-        let shell_token = match shell.as_deref() {
-            Some(shell) if !shell.eq_ignore_ascii_case("auto") => {
-                util::validate_token_arg(shell, "shell")?
-            }
-            _ => {
-                let probe_binary = binary.clone();
-                let probe_context = context.clone();
-                let probe_namespace = namespace_name.clone();
-                let probe_pod = pod_name.clone();
-                let probe_container = container_name.clone();
-                tokio::task::spawn_blocking(move || {
-                    resolve_pod_shell(
-                        &probe_binary,
-                        probe_context.as_deref(),
-                        probe_namespace.as_deref(),
-                        &probe_pod,
-                        probe_container.as_deref(),
-                    )
-                })
-                .await
-                .map_err(|err| util::other(format!("shell detection task failed: {err}")))??
-            }
-        };
-        let args = pod_exec_argv(
-            context.as_deref(),
-            namespace_name.as_deref(),
-            &pod_name,
-            container_name.as_deref(),
-            Some(&shell_token),
-        );
-        (binary, args)
+        if host {
+            let context_name = context
+                .as_deref()
+                .map(|value| util::validate_token_arg(value, "context"))
+                .transpose()?;
+            let args = node_host_shell_argv(
+                context_name.as_deref(),
+                namespace_name.as_deref(),
+                &pod_name,
+                container_name.as_deref(),
+            );
+            (binary, args)
+        } else {
+            let shell_token = match shell.as_deref() {
+                Some(shell) if !shell.eq_ignore_ascii_case("auto") => {
+                    util::validate_token_arg(shell, "shell")?
+                }
+                _ => {
+                    let probe_binary = binary.clone();
+                    let probe_context = context.clone();
+                    let probe_namespace = namespace_name.clone();
+                    let probe_pod = pod_name.clone();
+                    let probe_container = container_name.clone();
+                    tokio::task::spawn_blocking(move || {
+                        resolve_pod_shell(
+                            &probe_binary,
+                            probe_context.as_deref(),
+                            probe_namespace.as_deref(),
+                            &probe_pod,
+                            probe_container.as_deref(),
+                        )
+                    })
+                    .await
+                    .map_err(|err| util::other(format!("shell detection task failed: {err}")))??
+                }
+            };
+            let args = pod_exec_argv(
+                context.as_deref(),
+                namespace_name.as_deref(),
+                &pod_name,
+                container_name.as_deref(),
+                Some(&shell_token),
+            );
+            (binary, args)
+        }
     } else {
         let env_shell = std::env::var("SHELL").ok();
         let bash_exists = std::path::Path::new("/bin/bash").exists();
@@ -484,6 +541,41 @@ mod tests {
         assert_eq!(choose_local_shell(None, None, true), "/bin/bash");
         assert_eq!(choose_local_shell(None, Some(""), true), "/bin/bash");
         assert_eq!(choose_local_shell(None, None, false), "/bin/sh");
+    }
+
+    #[test]
+    fn node_host_shell_argv_is_fixed() {
+        let args = node_host_shell_argv(
+            Some("dev"),
+            Some("default"),
+            "freelens-node-debug-1",
+            Some("debug"),
+        );
+        assert_eq!(
+            args,
+            vec![
+                "--context",
+                "dev",
+                "-n",
+                "default",
+                "exec",
+                "-it",
+                "freelens-node-debug-1",
+                "-c",
+                "debug",
+                "--",
+                "nsenter",
+                "-t",
+                "1",
+                "-m",
+                "-u",
+                "-i",
+                "-n",
+                "-p",
+                "--",
+                "/bin/sh"
+            ]
+        );
     }
 
     #[test]

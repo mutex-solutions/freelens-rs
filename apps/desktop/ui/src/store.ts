@@ -147,6 +147,7 @@ export class AppStore {
 
   // ---- app / updates -------------------------------------------------------
   appVersion = "";
+  llmKeyConfigured: boolean | null = null;
 
   // ---- auth / connection failure -------------------------------------------
   authFailure: { context: string; message: string } | null = null;
@@ -345,6 +346,14 @@ export class AppStore {
     if (this.initStarted) return;
     this.initStarted = true;
     await desk.init();
+    void api
+      .apiAssistantLlmKeyStatus()
+      .then((status) =>
+        runInAction(() => {
+          this.llmKeyConfigured = status.configured;
+        }),
+      )
+      .catch(() => undefined);
     void api
       .apiAppVersion()
       .then((version) =>
@@ -1692,6 +1701,21 @@ export class AppStore {
     }
   }
 
+  async openNodeHostShell(context: string, namespace: string, pod: string, node: string): Promise<void> {
+    try {
+      await api.apiNodeDebugReady(context, namespace, pod);
+      this.forceResetApproval();
+      desk.open({
+        type: "terminal",
+        title: `Node shell · ${node}`,
+        nodeShell: { node, namespace, pod, container: "debug" },
+      });
+      this.showToast(`Node debug pod ${namespace}/${pod} is ready. Closing the shell deletes it.`, "info");
+    } catch (err) {
+      this.showToast(`Node shell not ready: ${errorMessage(err)}`, "error");
+    }
+  }
+
   // ---- approval modal ------------------------------------------------------
 
   openApprovalModal(plan: ActionPlan): void {
@@ -1833,6 +1857,13 @@ export class AppStore {
   }
 
   // ---- updates -------------------------------------------------------------
+
+  async setLlmKey(key: string | null): Promise<void> {
+    const result = await api.apiAssistantSetLlmKey(key);
+    runInAction(() => {
+      this.llmKeyConfigured = result.configured;
+    });
+  }
 
   async checkForUpdates(silent = false): Promise<void> {
     if (this.updateState === "checking" || this.updateState === "installing") return;
