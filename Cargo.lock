@@ -1105,7 +1105,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-agent-install"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "dirs",
  "freelens-skills",
@@ -1120,7 +1120,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-bridge"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "chrono",
  "freelens-core",
@@ -1138,7 +1138,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-cli"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "chrono",
@@ -1166,7 +1166,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-core"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "chrono",
  "crossterm",
@@ -1194,7 +1194,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-extensions"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "chrono",
  "ed25519-dalek",
@@ -1220,7 +1220,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-mcp"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "anyhow",
  "axum",
@@ -1243,7 +1243,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-skills"
-version = "0.1.5"
+version = "0.1.6"
 dependencies = [
  "sha2 0.10.9",
 ]

@@ -720,9 +720,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         truncated: false,
       };
     case "update_check":
-      return { available: false, current_version: "0.1.5" };
+      return { available: false, current_version: "0.1.6" };
     case "app_version":
-      return "0.1.5";
+      return "0.1.6";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

@@ -133,3 +133,9 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 - Pods view filters: namespace, node (server-side field selector, including watch), status; clear filters.
 - Node detail **Pods** tab with namespace/status/search filters and Open in Pods view.
 - Assistant explicit **Allow unencrypted HTTP endpoint** opt-in (warning shown; key remains origin-bound and session-only).
+
+## v0.1.6 changes
+
+- Draft-close confirmation for edited YAML dock tabs (Cancel/Escape preserves text and diff; unchanged/reverted tabs close immediately).
+- Focus-trapped native ChangeDialog across action→approval transitions; keyboard Accessible Events and Helm release row controls.
+- Demo cost estimate shows effective custom rates; CLI help/quick-start docs updated.
