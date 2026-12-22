@@ -378,16 +378,17 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     }
     case "cost_estimate": {
       const hours = Number(a.hours ?? 730);
-      const total_cost =
-        (Number(a.cpuPriceHour ?? 0.04) * 12 + Number(a.memoryGibHour ?? 0.005) * 28) * hours;
+      const cpu_core_hour_price = Number(a.cpuPriceHour ?? 0.04);
+      const memory_gib_hour_price = Number(a.memoryGibHour ?? 0.005);
+      const total_cost = (cpu_core_hour_price * 12 + memory_gib_hour_price * 28) * hours;
       return {
         hours,
         total_cost,
         total_cpu_cores: 12,
         total_memory_gib: 28,
         pods: 128,
-        cpu_core_hour_price: 0.04,
-        memory_gib_hour_price: 0.005,
+        cpu_core_hour_price,
+        memory_gib_hour_price,
         namespaces: namespaces.map((namespace) => ({
           namespace,
           monthly_cost: total_cost / 12,
