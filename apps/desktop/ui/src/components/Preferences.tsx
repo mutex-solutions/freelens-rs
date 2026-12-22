@@ -152,6 +152,7 @@ const AssistantSettings = observer(function AssistantSettings() {
   const openai = p.assistantMode === "openai";
   const [endpointDraft, setEndpointDraft] = useState(p.assistantEndpoint);
   const [modelDraft, setModelDraft] = useState(p.assistantModel);
+  const [allowInsecureDraft, setAllowInsecureDraft] = useState(p.assistantAllowInsecureHttp);
   const [saveBusy, setSaveBusy] = useState(false);
   const [saveMessage, setSaveMessage] = useState("");
   const [saveError, setSaveError] = useState("");
@@ -164,13 +165,21 @@ const AssistantSettings = observer(function AssistantSettings() {
   useEffect(() => {
     setEndpointDraft(p.assistantEndpoint);
     setModelDraft(p.assistantModel);
-  }, [p.assistantEndpoint, p.assistantModel]);
+    setAllowInsecureDraft(p.assistantAllowInsecureHttp);
+  }, [p.assistantEndpoint, p.assistantModel, p.assistantAllowInsecureHttp]);
   useEffect(() => {
-    if (openai) void store.refreshLlmKeyStatus(p.assistantEndpoint || null);
-  }, [openai, p.assistantEndpoint]);
+    if (openai)
+      void store.refreshLlmKeyStatus(
+        p.assistantEndpoint || null,
+        p.assistantAllowInsecureHttp,
+      );
+  }, [openai, p.assistantEndpoint, p.assistantAllowInsecureHttp]);
   const savedEndpoint = p.assistantEndpoint;
   const dirty =
-    endpointDraft.trim() !== savedEndpoint || modelDraft.trim() !== p.assistantModel;
+    endpointDraft.trim() !== savedEndpoint ||
+    modelDraft.trim() !== p.assistantModel ||
+    allowInsecureDraft !== p.assistantAllowInsecureHttp;
+  const draftIsInsecureHttp = /^http:\/\//i.test(endpointDraft.trim());
   const saveSettings = () => {
     if (saveBusy) return;
     setSaveBusy(true);
@@ -183,13 +192,17 @@ const AssistantSettings = observer(function AssistantSettings() {
       setSaveBusy(false);
       return;
     }
-    apiAssistantValidateEndpoint(endpoint)
+    apiAssistantValidateEndpoint(endpoint, allowInsecureDraft)
       .then((validated) => {
-        d.set({ assistantEndpoint: endpoint, assistantModel: model });
+        d.set({
+          assistantEndpoint: endpoint,
+          assistantModel: model,
+          assistantAllowInsecureHttp: allowInsecureDraft,
+        });
         setEndpointDraft(endpoint);
         setModelDraft(model);
         setSaveMessage(`Endpoint validated: ${validated.host}`);
-        return store.refreshLlmKeyStatus(endpoint);
+        return store.refreshLlmKeyStatus(endpoint, allowInsecureDraft);
       })
       .catch((err) => setSaveError(errorMessage(err)))
       .finally(() => setSaveBusy(false));
@@ -224,9 +237,10 @@ const AssistantSettings = observer(function AssistantSettings() {
             />
           </label>
           <p className="subtle">
-            HTTPS is required; plain http:// is allowed only for localhost/loopback. Base URL usually
-            ends with <code>/v1</code>; use an endpoint compatible with <code>/chat/completions</code>.
-            Settings are validated before saving and are not auto-persisted while typing.
+            HTTPS is recommended; plain http:// is always allowed for localhost/loopback, or for other
+            hosts when you enable the insecure-HTTP opt-in below. Base URL usually ends with{" "}
+            <code>/v1</code>; use an endpoint compatible with <code>/chat/completions</code>. Settings
+            are validated before saving and are not auto-persisted while typing.
           </p>
           <label className="setting">
             Model
@@ -237,6 +251,20 @@ const AssistantSettings = observer(function AssistantSettings() {
               spellCheck={false}
             />
           </label>
+          <label className="setting">
+            Allow unencrypted HTTP endpoint
+            <input
+              type="checkbox"
+              checked={allowInsecureDraft}
+              onChange={(e) => setAllowInsecureDraft(e.target.checked)}
+            />
+          </label>
+          {allowInsecureDraft || (draftIsInsecureHttp && !/localhost|127\.0\.0\.1/.test(endpointDraft)) ? (
+            <p className="hint-line">
+              Warning: plain HTTP sends prompts and any session API key in cleartext over the network.
+              Only enable this for a trusted local/LAN endpoint you control.
+            </p>
+          ) : null}
           <div className="tools">
             <button className="btn btn-primary" disabled={saveBusy || !dirty} onClick={saveSettings}>
               {saveBusy ? "Validating…" : "Save endpoint settings"}
@@ -270,7 +298,7 @@ const AssistantSettings = observer(function AssistantSettings() {
                 setKeyBusy(true);
                 setKeyMessage("");
                 store
-                  .setLlmKey(keyDraft, savedEndpoint)
+                  .setLlmKey(keyDraft, savedEndpoint, p.assistantAllowInsecureHttp)
                   .then(() => {
                     setKeyDraft("");
                     setKeyMessage("Session key saved for this endpoint origin.");
@@ -288,7 +316,7 @@ const AssistantSettings = observer(function AssistantSettings() {
                 setKeyBusy(true);
                 setKeyMessage("");
                 store
-                  .setLlmKey(null, null)
+                  .setLlmKey(null, null, p.assistantAllowInsecureHttp)
                   .then(() => setKeyMessage("Session key cleared."))
                   .catch((err) => setKeyMessage(errorMessage(err)))
                   .finally(() => setKeyBusy(false));
@@ -313,7 +341,11 @@ const AssistantSettings = observer(function AssistantSettings() {
                 setTestBusy(true);
                 setTestResult("");
                 setTestError("");
-                apiAssistantLlmTest(savedEndpoint, p.assistantModel.trim())
+                apiAssistantLlmTest(
+                  savedEndpoint,
+                  p.assistantModel.trim(),
+                  p.assistantAllowInsecureHttp,
+                )
                   .then((result) =>
                     setTestResult(
                       `Connected to ${result.host} · ${result.model} · ${result.latency_ms} ms · reply: ${result.reply}`,

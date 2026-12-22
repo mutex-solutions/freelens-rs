@@ -11,10 +11,17 @@ import { desk } from "../workspace";
 import { runInAction } from "mobx";
 import { useState, type ReactNode } from "react";
 import { observer } from "mobx-react";
-import { apiNodeDebugPlan, errorMessage, type ResourceSummary } from "../api";
+import {
+  apiListResources,
+  apiNodeDebugPlan,
+  errorMessage,
+  type ResourceSummary,
+} from "../api";
 import { store } from "../store";
 import type { DetailTab } from "../store";
 import { DIAGNOSABLE_KINDS } from "../views";
+import { useQuery } from "../live";
+import { matchesSummary } from "../format";
 import {
   asRecord,
   formatTimestamp,
@@ -30,7 +37,7 @@ import {
 } from "../format";
 import { Badge } from "./Badge";
 import { DiffView } from "./DiffView";
-import { ErrorState, LoadingState } from "./StateViews";
+import { EmptyState, ErrorState, LoadingState } from "./StateViews";
 
 function PanelShell({
   title,
@@ -269,6 +276,131 @@ const NodeShellDialog = observer(function NodeShellDialog({
   );
 });
 
+
+const NodePods = observer(function NodePods({ nodeName }: { nodeName: string }) {
+  const [q, setQ] = useState("");
+  const [namespace, setNamespace] = useState("");
+  const [status, setStatus] = useState("");
+  const ctx = store.selectedContext;
+  const { data, error, busy, reload } = useQuery(
+    () => apiListResources(ctx, "pods", null, true, `spec.nodeName=${nodeName}`),
+    [ctx, nodeName, desk.refresh],
+  );
+  const rows = data?.items ?? [];
+  const namespaces = [...new Set(rows.map((row) => row.namespace).filter(Boolean) as string[])].sort();
+  const statuses = [...new Set(rows.map((row) => row.status).filter(Boolean))].sort();
+  const filtered = rows.filter(
+    (row) =>
+      (!namespace || row.namespace === namespace) &&
+      (!status || row.status === status) &&
+      matchesSummary(row, q),
+  );
+  return (
+    <div className="tab-body node-pods">
+      <div className="tools node-pods-tools">
+        <input
+          className="search-input"
+          type="search"
+          aria-label="Filter pods on node"
+          placeholder="Filter pods on this node…"
+          value={q}
+          onChange={(event) => setQ(event.target.value)}
+        />
+        <select
+          className="filter-select"
+          aria-label="Filter pods on node by namespace"
+          value={namespace}
+          onChange={(event) => setNamespace(event.target.value)}
+        >
+          <option value="">All namespaces</option>
+          {namespaces.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+        <select
+          className="filter-select"
+          aria-label="Filter pods on node by status"
+          value={status}
+          onChange={(event) => setStatus(event.target.value)}
+        >
+          <option value="">All statuses</option>
+          {statuses.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+        <button className="btn" onClick={reload} disabled={busy}>
+          {busy ? "Refreshing…" : "Refresh"}
+        </button>
+        <button className="link" onClick={() => store.showPodsForNode(nodeName)}>
+          Open in Pods view →
+        </button>
+      </div>
+      {error ? (
+        <ErrorState message={error} onRetry={reload} />
+      ) : busy && !data ? (
+        <LoadingState label="Loading pods on node…" />
+      ) : !filtered.length ? (
+        <EmptyState
+          title={rows.length ? "No matching pods" : "No pods scheduled on this node"}
+          hint={
+            rows.length
+              ? "Change the namespace, status or search filter."
+              : "The node has no pods in the current cluster state."
+          }
+        />
+      ) : (
+        <div className="table-wrap">
+          <table className="compact-table node-pods-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Namespace</th>
+                <th>Status</th>
+                <th>Ready</th>
+                <th>Restarts</th>
+                <th>Age</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((row) => (
+                <tr
+                  key={row.uid ?? `${row.namespace}/${row.name}`}
+                  className="clickable"
+                  onClick={() => void store.openSummary(row, "pods")}
+                >
+                  <td className="cell-name" title={row.name}>
+                    <button
+                      className="link"
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        void store.openSummary(row, "pods");
+                      }}
+                    >
+                      {row.name}
+                    </button>
+                  </td>
+                  <td>{row.namespace ?? "—"}</td>
+                  <td>
+                    <Badge tone={statusTone(row.status)}>{row.status || "—"}</Badge>
+                  </td>
+                  <td>{row.ready ?? "—"}</td>
+                  <td>{row.restarts != null ? String(row.restarts) : "—"}</td>
+                  <td>{row.age}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <small className="subtle">
+            {filtered.length}
+            {filtered.length !== rows.length ? ` / ${rows.length}` : ""} pods · field selector{" "}
+            <code>spec.nodeName={nodeName}</code>
+          </small>
+        </div>
+      )}
+    </div>
+  );
+});
+
 const ResourceDetail = observer(function ResourceDetail() {
   const [nodeShellOpen, setNodeShellOpen] = useState(false);
   const detail = store.detail;
@@ -284,6 +416,7 @@ const ResourceDetail = observer(function ResourceDetail() {
   const tabs: { id: DetailTab; label: string }[] = [];
   if (detail) {
     tabs.push({ id: "overview", label: "Overview" });
+    if (isNode) tabs.push({ id: "pods", label: "Pods" });
     if (kind !== "Secret") tabs.push({ id: "yaml", label: "YAML" }, { id: "json", label: "JSON" });
     if (isPod || isNode) tabs.push({ id: "metrics", label: "Metrics" });
     tabs.push({ id: "events", label: `Events (${detail.events.length})` });
@@ -441,6 +574,7 @@ const ResourceDetail = observer(function ResourceDetail() {
           </div>
 
           {store.detailTab === "overview" && <Inspect detail={detail} />}
+          {store.detailTab === "pods" && isNode ? <NodePods nodeName={summary.name} /> : null}
           {store.detailTab === "metrics" && <Metrics detail={detail} />}
           {kind !== "Secret" && store.detailTab === "yaml" ? (
             <div className="tab-body">

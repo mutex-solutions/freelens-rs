@@ -37,7 +37,15 @@ import { DIAGNOSABLE_KINDS, descriptorQuery, isResourceView, type ViewId } from 
 
 export type ConnectionState = "idle" | "connecting" | "connected" | "error";
 
-export type DetailTab = "overview" | "metrics" | "yaml" | "json" | "events" | "logs" | "diagnose";
+export type DetailTab =
+  | "overview"
+  | "pods"
+  | "metrics"
+  | "yaml"
+  | "json"
+  | "events"
+  | "logs"
+  | "diagnose";
 
 export type ActionKind =
   | "delete"
@@ -275,6 +283,7 @@ export class AppStore {
   diagnoseError: string | null = null;
 
   nodeShellPending: string | null = null;
+  podNodeFilter = "";
 
   // ---- approval modal ------------------------------------------------------
   approvalPlan: ActionPlan | null = null;
@@ -369,7 +378,10 @@ export class AppStore {
     if (this.initStarted) return;
     this.initStarted = true;
     await desk.init();
-    void this.refreshLlmKeyStatus(desk.prefs.assistantEndpoint || null);
+    void this.refreshLlmKeyStatus(
+      desk.prefs.assistantEndpoint || null,
+      desk.prefs.assistantAllowInsecureHttp,
+    );
     void api
       .apiAppVersion()
       .then((version) =>
@@ -750,7 +762,13 @@ export class AppStore {
     }
     if (!this.identity) this.connection = "connecting";
     try {
-      const result = await api.apiListResources(context, kind, this.namespace || null, this.allNamespaces);
+      const result = await api.apiListResources(
+        context,
+        kind,
+        this.namespace || null,
+        this.allNamespaces,
+        this.podFieldSelector(kind),
+      );
       if (seq !== this.refreshSeq) return;
       runInAction(() => {
         this.resource = result;
@@ -863,7 +881,13 @@ export class AppStore {
       });
       if (!query) return;
       try {
-        const result = await api.apiListResources(context, query, this.namespace || null, this.allNamespaces);
+        const result = await api.apiListResources(
+          context,
+          query,
+          this.namespace || null,
+          this.allNamespaces,
+          this.podFieldSelector(query),
+        );
         if (seq !== this.refreshSeq) return;
         runInAction(() => {
           this.resource = result;
@@ -1301,6 +1325,7 @@ export class AppStore {
     this.namespace = ctx?.namespace ?? "";
     this.identity = null;
     this.connection = "connecting";
+    this.podNodeFilter = "";
     this.authFailure = null;
     this.overviewError = null;
     this.resourceError = null;
@@ -1353,6 +1378,42 @@ export class AppStore {
       return;
     }
     if (!isClusterScopedView(this.view)) this.setView("overview");
+  }
+
+  podFieldSelector(kind: string | null = null): string | null {
+    const effective = kind ?? this.view;
+    if ((effective === "pods" || effective === "Pod") && this.podNodeFilter) {
+      return `spec.nodeName=${this.podNodeFilter}`;
+    }
+    return null;
+  }
+
+  setPodNodeFilter(node: string): void {
+    if (this.podNodeFilter === node) return;
+    this.podNodeFilter = node;
+    this.clearSelection();
+    if (this.view === "pods" || (this.view === "allkinds" && this.allKindsQuery === "pods")) {
+      void this.refreshCurrentView();
+    }
+  }
+
+  showPodsForNode(node: string): void {
+    this.podNodeFilter = node;
+    this.namespace = "";
+    this.allNamespaces = true;
+    this.clearSelection();
+    if (this.view === "pods") void this.refreshCurrentView();
+    else this.setView("pods");
+  }
+
+  filterNamespace(namespace: string | null): void {
+    const next = namespace ?? "";
+    const all = namespace === null;
+    if (this.namespace === next && this.allNamespaces === all) return;
+    this.namespace = next;
+    this.allNamespaces = all;
+    this.clearSelection();
+    void this.refreshCurrentView();
   }
 
   applyNamespace(namespace: string): void {
@@ -1927,9 +1988,12 @@ export class AppStore {
 
   // ---- updates -------------------------------------------------------------
 
-  async refreshLlmKeyStatus(endpoint: string | null): Promise<void> {
+  async refreshLlmKeyStatus(
+    endpoint: string | null,
+    allowInsecureHttp: boolean = desk.prefs.assistantAllowInsecureHttp,
+  ): Promise<void> {
     try {
-      const result = await api.apiAssistantLlmKeyStatus(endpoint);
+      const result = await api.apiAssistantLlmKeyStatus(endpoint, allowInsecureHttp);
       runInAction(() => {
         this.llmKeyConfigured = result.configured;
       });
@@ -1940,8 +2004,12 @@ export class AppStore {
     }
   }
 
-  async setLlmKey(key: string | null, endpoint: string | null): Promise<void> {
-    const result = await api.apiAssistantSetLlmKey(key, endpoint);
+  async setLlmKey(
+    key: string | null,
+    endpoint: string | null,
+    allowInsecureHttp: boolean = desk.prefs.assistantAllowInsecureHttp,
+  ): Promise<void> {
+    const result = await api.apiAssistantSetLlmKey(key, endpoint, allowInsecureHttp);
     runInAction(() => {
       this.llmKeyConfigured = result.configured;
     });

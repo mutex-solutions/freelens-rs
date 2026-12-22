@@ -130,6 +130,7 @@ const defaults = {
   assistantMode: "local" as "local" | "openai",
   assistantEndpoint: "",
   assistantModel: "",
+  assistantAllowInsecureHttp: false,
   autoRefresh: true,
   showExtensionUI: true,
   hotbar: ["pods", "deployments", "services", "events", "nodes", "helm", "templates", "terminal"] as ViewId[],
@@ -160,6 +161,7 @@ const fields: Partial<Record<keyof Preferences, string>> = {
   assistantMode: "ai.mode",
   assistantEndpoint: "ai.endpoint",
   assistantModel: "ai.model",
+  assistantAllowInsecureHttp: "ai.allowInsecureHttp",
 };
 function toWire(patch: Partial<Preferences>) {
   const wire: Record<string, unknown> = {};

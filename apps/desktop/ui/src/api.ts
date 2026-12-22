@@ -447,12 +447,14 @@ export async function apiListResources(
   kind: string,
   namespace: string | null,
   allNamespaces: boolean,
+  fieldSelector: string | null = null,
 ): Promise<ResourceListResult> {
   return invoke<ResourceListResult>("list_resources", {
     context,
     kind,
     namespace,
     allNamespaces,
+    fieldSelector,
   });
 }
 
@@ -728,21 +730,34 @@ export type LlmTestResult = {
 
 export async function apiAssistantLlmKeyStatus(
   endpoint: string | null,
+  allowInsecureHttp: boolean,
 ): Promise<{ configured: boolean }> {
-  return invoke<{ configured: boolean }>("assistant_llm_key_status", { endpoint });
+  return invoke<{ configured: boolean }>("assistant_llm_key_status", {
+    endpoint,
+    allowInsecureHttp,
+  });
 }
 
 export async function apiAssistantSetLlmKey(
   key: string | null,
   endpoint: string | null,
+  allowInsecureHttp: boolean,
 ): Promise<{ configured: boolean }> {
-  return invoke<{ configured: boolean }>("assistant_set_llm_key", { key, endpoint });
+  return invoke<{ configured: boolean }>("assistant_set_llm_key", {
+    key,
+    endpoint,
+    allowInsecureHttp,
+  });
 }
 
 export async function apiAssistantValidateEndpoint(
   endpoint: string,
+  allowInsecureHttp: boolean,
 ): Promise<{ host: string; chat_url: string }> {
-  return invoke<{ host: string; chat_url: string }>("assistant_validate_endpoint", { endpoint });
+  return invoke<{ host: string; chat_url: string }>("assistant_validate_endpoint", {
+    endpoint,
+    allowInsecureHttp,
+  });
 }
 
 export async function apiAssistantLlmPrepare(args: {
@@ -756,6 +771,7 @@ export async function apiAssistantLlmPrepare(args: {
   includeEvents: boolean;
   includeLogs: boolean;
   includeIdentifiers: boolean;
+  allowInsecureHttp: boolean;
 }): Promise<LlmPreview> {
   return invoke<LlmPreview>("assistant_llm_prepare", args);
 }
@@ -764,12 +780,22 @@ export async function apiAssistantLlmSend(
   endpoint: string,
   model: string,
   payload: LlmPayload,
+  allowInsecureHttp: boolean,
 ): Promise<LlmSendResult> {
-  return invoke<LlmSendResult>("assistant_llm_send", { endpoint, model, payload });
+  return invoke<LlmSendResult>("assistant_llm_send", {
+    endpoint,
+    model,
+    payload,
+    allowInsecureHttp,
+  });
 }
 
-export async function apiAssistantLlmTest(endpoint: string, model: string): Promise<LlmTestResult> {
-  return invoke<LlmTestResult>("assistant_llm_test", { endpoint, model });
+export async function apiAssistantLlmTest(
+  endpoint: string,
+  model: string,
+  allowInsecureHttp: boolean,
+): Promise<LlmTestResult> {
+  return invoke<LlmTestResult>("assistant_llm_test", { endpoint, model, allowInsecureHttp });
 }
 
 export async function apiNodeDebugPlan(args: {

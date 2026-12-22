@@ -285,8 +285,8 @@ export const Assistant = observer(function Assistant() {
     setPreviewBusy(false);
   };
   useEffect(() => {
-    void s.refreshLlmKeyStatus(endpoint || null);
-  }, [endpoint]);
+    void s.refreshLlmKeyStatus(endpoint || null, d.prefs.assistantAllowInsecureHttp);
+  }, [endpoint, d.prefs.assistantAllowInsecureHttp]);
   const list = useQuery(
     async () =>
       !d.prefs.assistant || kind.toLowerCase().startsWith("secret")
@@ -425,6 +425,7 @@ export const Assistant = observer(function Assistant() {
                   includeEvents,
                   includeLogs,
                   includeIdentifiers: includeIds,
+                  allowInsecureHttp: d.prefs.assistantAllowInsecureHttp,
                 })
                   .then((prepared) => {
                     if (seq === llmRevision.current) setPreview(prepared);
@@ -531,6 +532,12 @@ export const Assistant = observer(function Assistant() {
             body. Cluster data is untrusted; the AI response can be wrong and nothing is executed
             automatically.
           </p>
+          {preview.chat_url.startsWith("http://") ? (
+            <div className="alert alert-warn">
+              Unencrypted HTTP endpoint: prompts and any session API key will be sent in cleartext on
+              the network. Use HTTPS or a trusted local/LAN endpoint.
+            </div>
+          ) : null}
           {s.llmKeyConfigured !== true ? (
             <p className="hint-line">
               No session API key is configured. This only works if your endpoint accepts unauthenticated
@@ -560,7 +567,12 @@ export const Assistant = observer(function Assistant() {
               onClick={() => {
                 setSendBusy(true);
                 setLlmError("");
-                apiAssistantLlmSend(preview.chat_url, preview.model, preview.payload)
+                apiAssistantLlmSend(
+                  preview.chat_url,
+                  preview.model,
+                  preview.payload,
+                  d.prefs.assistantAllowInsecureHttp,
+                )
                   .then(setLlmResult)
                   .catch((err) => setLlmError(errorMessage(err)))
                   .finally(() => setSendBusy(false));

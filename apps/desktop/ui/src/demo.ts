@@ -228,15 +228,20 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
           warnings: [],
         },
       };
-    case "list_resources":
+    case "list_resources": {
+      let list = rows();
+      const field = typeof a.fieldSelector === "string" ? a.fieldSelector : "";
+      const nodeMatch = /^spec\.nodeName=(.+)$/.exec(field);
+      if (nodeMatch) list = list.filter((row) => row.columns?.node === nodeMatch[1]);
       return {
         context: identity,
-        items: rows(),
-        count: rows().length,
+        items: list,
+        count: list.length,
         all_namespaces: a.allNamespaces,
         namespace,
         descriptor: descriptor(key),
       };
+    }
     case "list_resource_kinds":
       return [...Object.keys(RESOURCE_VIEWS), "widgets.example.io"].map(descriptor);
     case "get_resource": {
@@ -664,10 +669,14 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     }
     case "assistant_validate_endpoint": {
       const endpoint = String(a.endpoint ?? "").trim();
-      if (endpoint.startsWith("http://") && !/localhost|127\.0\.0\.1/.test(endpoint))
-        throw new Error("LLM endpoint must use HTTPS unless it targets localhost/loopback");
-      if (!endpoint.startsWith("https://") && !endpoint.startsWith("http://localhost") && !endpoint.startsWith("http://127.0.0.1"))
-        throw new Error("LLM endpoint must use https:// (or http:// for localhost)");
+      const allowHttp = Boolean(a.allowInsecureHttp);
+      const loopback = /localhost|127\.0\.0\.1/.test(endpoint);
+      if (endpoint.startsWith("http://") && !loopback && !allowHttp)
+        throw new Error(
+          "LLM endpoint uses plain HTTP. Enable “Allow unencrypted HTTP endpoint” in Preferences → Assistant (or use HTTPS; http:// is always allowed for localhost/loopback).",
+        );
+      if (!endpoint.startsWith("https://") && !endpoint.startsWith("http://"))
+        throw new Error("LLM endpoint must use https:// (or http:// with explicit opt-in)");
       return { host: new URL(endpoint).host, chat_url: endpoint.replace(/\/+$/, "") + "/chat/completions" };
     }
     case "assistant_llm_key_status":
@@ -710,9 +719,9 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         truncated: false,
       };
     case "update_check":
-      return { available: false, current_version: "0.1.4" };
+      return { available: false, current_version: "0.1.5" };
     case "app_version":
-      return "0.1.4";
+      return "0.1.5";
     case "update_install":
       return { installed: false, up_to_date: true };
     case "update_restart":

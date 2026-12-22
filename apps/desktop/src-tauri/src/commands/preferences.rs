@@ -44,7 +44,8 @@ pub(crate) fn default_preferences() -> Value {
         "ai": {
             "mode": "local",
             "endpoint": "",
-            "model": ""
+            "model": "",
+            "allowInsecureHttp": false
         },
         "marketplaceIndexUrl": "",
         "favorites": [],

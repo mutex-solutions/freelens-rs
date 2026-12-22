@@ -56,7 +56,11 @@ fn configured_key_for(endpoint: &ValidatedEndpoint) -> Option<String> {
 /// A saved key is bound to the validated endpoint origin; changing providers
 /// requires re-entering it. The key is never persisted, returned, or logged.
 #[tauri::command]
-pub fn assistant_set_llm_key(key: Option<String>, endpoint: Option<String>) -> ApiResult<Value> {
+pub fn assistant_set_llm_key(
+    key: Option<String>,
+    endpoint: Option<String>,
+    allow_insecure_http: Option<bool>,
+) -> ApiResult<Value> {
     let key = key
         .map(|value| value.trim().to_string())
         .filter(|value| !value.is_empty());
@@ -76,7 +80,8 @@ pub fn assistant_set_llm_key(key: Option<String>, endpoint: Option<String>) -> A
                 .ok_or_else(|| {
                     util::invalid_argument("LLM endpoint is required when saving a session key")
                 })?;
-            let validated = validate_llm_endpoint(raw_endpoint)?;
+            let validated =
+                validate_llm_endpoint(raw_endpoint, allow_insecure_http.unwrap_or(false))?;
             *guard = Some(SessionKey {
                 key,
                 origin: validated.origin,
@@ -87,14 +92,17 @@ pub fn assistant_set_llm_key(key: Option<String>, endpoint: Option<String>) -> A
 }
 
 #[tauri::command]
-pub fn assistant_llm_key_status(endpoint: Option<String>) -> ApiResult<Value> {
+pub fn assistant_llm_key_status(
+    endpoint: Option<String>,
+    allow_insecure_http: Option<bool>,
+) -> ApiResult<Value> {
     let configured = match endpoint
         .as_deref()
         .map(str::trim)
         .filter(|value| !value.is_empty())
     {
         Some(raw) => {
-            let validated = validate_llm_endpoint(raw)?;
+            let validated = validate_llm_endpoint(raw, allow_insecure_http.unwrap_or(false))?;
             configured_key_for(&validated).is_some()
         }
         None => key_cell().lock().ok().is_some_and(|guard| guard.is_some()),
@@ -104,8 +112,14 @@ pub fn assistant_llm_key_status(endpoint: Option<String>) -> ApiResult<Value> {
 
 /// Validate an endpoint without network access or persisting it.
 #[tauri::command]
-pub fn assistant_validate_endpoint(endpoint: Option<String>) -> ApiResult<Value> {
-    let validated = validate_llm_endpoint(endpoint.as_deref().unwrap_or(""))?;
+pub fn assistant_validate_endpoint(
+    endpoint: Option<String>,
+    allow_insecure_http: Option<bool>,
+) -> ApiResult<Value> {
+    let validated = validate_llm_endpoint(
+        endpoint.as_deref().unwrap_or(""),
+        allow_insecure_http.unwrap_or(false),
+    )?;
     Ok(json!({
         "host": validated.host,
         "chat_url": validated.chat_url,
@@ -123,10 +137,14 @@ fn endpoint_invalid(message: impl Into<String>) -> ApiError {
     util::invalid_argument(message)
 }
 
-/// Validate and normalize an OpenAI-compatible base URL. HTTPS is required
-/// except for explicit loopback hosts; credentials, query strings and
-/// fragments are rejected.
-pub(crate) fn validate_llm_endpoint(raw: &str) -> Result<ValidatedEndpoint, ApiError> {
+/// Validate and normalize an OpenAI-compatible base URL. HTTPS is preferred;
+/// plain HTTP is allowed for loopback hosts or when the user explicitly opts
+/// in via `allow_insecure_http`. Credentials, query strings and fragments are
+/// always rejected.
+pub(crate) fn validate_llm_endpoint(
+    raw: &str,
+    allow_insecure_http: bool,
+) -> Result<ValidatedEndpoint, ApiError> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
         return Err(endpoint_invalid("LLM endpoint is required"));
@@ -155,15 +173,15 @@ pub(crate) fn validate_llm_endpoint(raw: &str) -> Result<ValidatedEndpoint, ApiE
             .is_ok_and(|address| address.is_loopback());
     match url.scheme() {
         "https" => {}
-        "http" if loopback => {}
+        "http" if loopback || allow_insecure_http => {}
         "http" => {
             return Err(endpoint_invalid(
-                "LLM endpoint must use HTTPS unless it targets localhost/loopback",
+                "LLM endpoint uses plain HTTP. Enable “Allow unencrypted HTTP endpoint” in Preferences → Assistant (or use HTTPS; http:// is always allowed for localhost/loopback).",
             ));
         }
         _ => {
             return Err(endpoint_invalid(
-                "LLM endpoint must use https:// (or http:// for localhost)",
+                "LLM endpoint must use https:// (or http:// with explicit opt-in)",
             ));
         }
     }
@@ -352,8 +370,9 @@ pub async fn assistant_llm_prepare(
     include_events: Option<bool>,
     include_logs: Option<bool>,
     include_identifiers: Option<bool>,
+    allow_insecure_http: Option<bool>,
 ) -> ApiResult<Value> {
-    let endpoint = validate_llm_endpoint(&endpoint)?;
+    let endpoint = validate_llm_endpoint(&endpoint, allow_insecure_http.unwrap_or(false))?;
     let model = validate_model(&model)?;
     let include_events = include_events.unwrap_or(false);
     let include_logs = include_logs.unwrap_or(false);
@@ -613,8 +632,9 @@ pub async fn assistant_llm_send(
     endpoint: String,
     model: String,
     payload: LlmPayload,
+    allow_insecure_http: Option<bool>,
 ) -> ApiResult<Value> {
-    let endpoint = validate_llm_endpoint(&endpoint)?;
+    let endpoint = validate_llm_endpoint(&endpoint, allow_insecure_http.unwrap_or(false))?;
     let model = validate_model(&model)?;
     let payload = sanitize_payload(payload)?;
     let messages = build_messages(&payload)?;
@@ -624,8 +644,12 @@ pub async fn assistant_llm_send(
 /// Test connectivity/authentication with a synthetic minimal request; no
 /// cluster data or evidence is included.
 #[tauri::command]
-pub async fn assistant_llm_test(endpoint: String, model: String) -> ApiResult<Value> {
-    let endpoint = validate_llm_endpoint(&endpoint)?;
+pub async fn assistant_llm_test(
+    endpoint: String,
+    model: String,
+    allow_insecure_http: Option<bool>,
+) -> ApiResult<Value> {
+    let endpoint = validate_llm_endpoint(&endpoint, allow_insecure_http.unwrap_or(false))?;
     let model = validate_model(&model)?;
     let started = Instant::now();
     let messages = vec![json!({
@@ -671,15 +695,16 @@ mod tests {
     }
 
     #[test]
-    fn endpoint_policy_requires_tls_except_loopback() {
-        assert!(validate_llm_endpoint("https://api.openai.com/v1").is_ok());
-        assert!(validate_llm_endpoint("http://127.0.0.1:11434/v1").is_ok());
-        assert!(validate_llm_endpoint("http://localhost:8000/v1").is_ok());
-        assert!(validate_llm_endpoint("http://example.com/v1").is_err());
-        assert!(validate_llm_endpoint("https://user:pass@example.com/v1").is_err());
-        assert!(validate_llm_endpoint("https://example.com/v1?key=abc").is_err());
-        assert!(validate_llm_endpoint("ftp://example.com/v1").is_err());
-        let normalized = validate_llm_endpoint("https://api.example.com/v1/").unwrap();
+    fn endpoint_policy_requires_tls_except_loopback_or_explicit_opt_in() {
+        assert!(validate_llm_endpoint("https://api.openai.com/v1", false).is_ok());
+        assert!(validate_llm_endpoint("http://127.0.0.1:11434/v1", false).is_ok());
+        assert!(validate_llm_endpoint("http://localhost:8000/v1", false).is_ok());
+        assert!(validate_llm_endpoint("http://example.com/v1", false).is_err());
+        assert!(validate_llm_endpoint("http://example.com/v1", true).is_ok());
+        assert!(validate_llm_endpoint("https://user:pass@example.com/v1", true).is_err());
+        assert!(validate_llm_endpoint("https://example.com/v1?key=abc", true).is_err());
+        assert!(validate_llm_endpoint("ftp://example.com/v1", true).is_err());
+        let normalized = validate_llm_endpoint("https://api.example.com/v1/", false).unwrap();
         assert_eq!(
             normalized.chat_url,
             "https://api.example.com/v1/chat/completions"
@@ -728,18 +753,20 @@ mod tests {
         let set = assistant_set_llm_key(
             Some("sk-test-secret-value".to_string()),
             Some(endpoint.to_string()),
+            None,
         )
         .unwrap();
         assert_eq!(set["configured"], json!(true));
-        let status = assistant_llm_key_status(Some(endpoint.to_string())).unwrap();
+        let status = assistant_llm_key_status(Some(endpoint.to_string()), None).unwrap();
         assert_eq!(status["configured"], json!(true));
         assert!(!status.to_string().contains("sk-test-secret-value"));
         // A different provider origin must not receive the stored key.
-        let other = assistant_llm_key_status(Some("https://api.b.example/v1".to_string())).unwrap();
+        let other =
+            assistant_llm_key_status(Some("https://api.b.example/v1".to_string()), None).unwrap();
         assert_eq!(other["configured"], json!(false));
-        assistant_set_llm_key(None, None).unwrap();
+        assistant_set_llm_key(None, None, None).unwrap();
         assert_eq!(
-            assistant_llm_key_status(Some(endpoint.to_string())).unwrap()["configured"],
+            assistant_llm_key_status(Some(endpoint.to_string()), None).unwrap()["configured"],
             json!(false)
         );
     }
