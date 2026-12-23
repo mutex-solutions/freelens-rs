@@ -33,7 +33,7 @@ Prefer `freelens` MCP tools when connected; use the CLI for gaps. Don't shell ou
 - GitOps writes: `freelens gitops reconcile kustomization|helmrelease NS/NAME`, `freelens gitops sync NS/NAME`, `freelens gitops refresh NS/NAME`. Add `--no-input`; on exit 6 stop for human approval.
 - Change: `freelens plan ... -o json` -> show diff -> user approves (`approvals wait/approve`) -> `freelens apply-plan <id> --approval-id <approval_id> -o json`.
 - Bridge/HTTP: `freelens daemon`, `freelens bridge status -o json`; `freelens mcp --transport http --bind 127.0.0.1:38471 --token-file PATH`.
-- Extensions/plugins: `freelens extensions list|install|ui|broker|run-wasm|verify|catalog|catalog-install`; `freelens plugin list|run` (mutating needs TTY/`--yes`).
+- Extensions/plugins: `freelens extensions list|install|ui|broker|run-wasm|verify|catalog|catalog-install`; `freelens plugin list|run` (mutating needs human approval).
 - Setup: `freelens agent install claude|codex` or `freelens agent install dsh --profile NAME` previews; add `--apply` to write.
 
 ## MCP essentials

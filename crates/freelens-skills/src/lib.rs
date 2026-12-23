@@ -236,6 +236,18 @@ mod tests {
     }
 
     #[test]
+    fn freelens_skill_requires_human_approval_for_mutating_plugins() {
+        let freelens = find("freelens").expect("freelens skill");
+        let rule = freelens
+            .content
+            .lines()
+            .find(|line| line.contains("`freelens plugin "))
+            .expect("plugin guidance");
+        assert!(!rule.contains("--yes"), "agents must not self-approve");
+        assert!(rule.contains("mutating needs human approval"));
+    }
+
+    #[test]
     fn sha256_matches_known_vector() {
         assert_eq!(
             sha256_hex("abc"),
