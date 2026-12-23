@@ -2562,6 +2562,50 @@ mod tests {
     }
 
     #[test]
+    fn bundled_skills_document_real_logs_get_arguments() {
+        let logs = find_tool("logs_get");
+        let properties = logs
+            .input_schema
+            .get("properties")
+            .and_then(Value::as_object)
+            .expect("logs_get properties");
+        for skill in freelens_skills::SKILLS {
+            let (_, rest) = skill
+                .content
+                .split_once("`logs_get` (")
+                .unwrap_or_else(|| panic!("{} must document logs_get arguments", skill.name));
+            let (arguments, _) = rest.split_once(')').expect("closed argument list");
+            let documented: Vec<&str> = arguments
+                .split('`')
+                .skip(1)
+                .step_by(2)
+                .filter_map(|span| span.split_whitespace().next())
+                .collect();
+            for field in ["tail_lines", "since_seconds", "max_bytes"] {
+                assert!(
+                    documented.contains(&field),
+                    "{} must document {field}",
+                    skill.name
+                );
+            }
+            for field in documented {
+                assert!(
+                    properties.contains_key(field),
+                    "{} documents unknown logs_get argument {field}",
+                    skill.name
+                );
+            }
+            for stale in ["tailLines", "sinceSeconds", "maxBytes"] {
+                assert!(
+                    !skill.content.contains(stale),
+                    "{} documents unsupported argument {stale}",
+                    skill.name
+                );
+            }
+        }
+    }
+
+    #[test]
     fn exposes_expected_read_only_tools() {
         let expected = vec![
             "cluster_summary",

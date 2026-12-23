@@ -210,6 +210,28 @@ mod tests {
     }
 
     #[test]
+    fn freelens_skill_distinguishes_cli_get_from_redacted_mcp_output() {
+        let freelens = find("freelens").expect("freelens skill");
+        let rule = freelens
+            .content
+            .lines()
+            .find(|line| line.starts_with("- **Secrets stay hidden.**"))
+            .expect("secrets rule");
+        assert!(
+            !rule.contains("Freelens redacts"),
+            "redaction must not be claimed for every interface"
+        );
+        for needle in [
+            "MCP tools return summarized, redacted",
+            "`get -o json|yaml|ndjson`",
+            "Kubernetes-shaped",
+            "`--show-secrets`",
+        ] {
+            assert!(rule.contains(needle), "secrets rule missing: {needle}");
+        }
+    }
+
+    #[test]
     fn sha256_matches_known_vector() {
         assert_eq!(
             sha256_hex("abc"),

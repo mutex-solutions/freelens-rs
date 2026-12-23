@@ -235,6 +235,52 @@ fn agent_install_dry_run_plans_without_writing() {
 }
 
 #[test]
+fn bundled_skill_agent_install_examples_preview_without_writing() {
+    let skill = freelens_skills::find("freelens").expect("freelens skill");
+    let examples: Vec<&str> = skill
+        .content
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .filter(|span| span.starts_with("freelens agent install "))
+        .collect();
+    let mut previewed = Vec::new();
+    for example in examples {
+        let args: Vec<&str> = example.split_whitespace().skip(1).collect();
+        for agent in args[2].split('|') {
+            let home = tempfile::tempdir().expect("temp home");
+            let home_str = home.path().to_str().expect("utf8 home");
+            let mut args = args.clone();
+            args[2] = agent;
+            args.push("--json");
+            let output = Command::new(binary())
+                .args(&args)
+                .env("HOME", home_str)
+                .env("PATH", home_str)
+                .env_remove("DSH_PROFILE")
+                .env_remove("XDG_DATA_HOME")
+                .env_remove("CODEX_HOME")
+                .env_remove("CLAUDE_CONFIG_DIR")
+                .output()
+                .expect("run freelens");
+            assert!(
+                output.status.success(),
+                "{example} ({agent}): {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+            let report: Value = serde_json::from_slice(&output.stdout).expect("json report");
+            assert_eq!(report["dry_run"], true, "{example} ({agent})");
+            assert_eq!(report["applied"], false, "{example} ({agent})");
+            let written = std::fs::read_dir(home.path()).expect("read home").count();
+            assert_eq!(written, 0, "{example} ({agent}) wrote files");
+            previewed.push(agent);
+        }
+    }
+    previewed.sort_unstable();
+    assert_eq!(previewed, ["claude", "codex", "dsh"]);
+}
+
+#[test]
 fn tui_refuses_non_tty() {
     let output = Command::new(binary())
         .arg("tui")
