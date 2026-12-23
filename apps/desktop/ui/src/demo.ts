@@ -2,8 +2,9 @@
  * Copyright (c) Freelens Authors. All rights reserved.
  * Licensed under MIT License. See LICENSE in root directory for more information.
  */
+import pkg from "../package.json" with { type: "json" };
 import { parse, stringify } from "yaml";
-import { RESOURCE_VIEWS, KIND_QUERY_BY_KIND, type ViewId } from "./views";
+import { RESOURCE_VIEWS, KIND_QUERY_BY_KIND, type ViewId } from "./views.ts";
 import type { ContextInfo, ResourceSummary } from "./api";
 const contexts: ContextInfo[] = ["prod-us-east-1", "staging-eu-west", "local-kind"].map((name, i) => ({
   name,
@@ -190,6 +191,10 @@ let extensions = [extension];
 function emit(name: string, detail: unknown) {
   setTimeout(() => window.dispatchEvent(new CustomEvent(name, { detail })), 50);
 }
+// Sample releases sit ahead of the app version so release bumps cannot make them stale.
+const [major, minor, patch] = pkg.version.split(".").map((part) => parseInt(part, 10));
+const sampleUpdate = `${major}.${minor}.${patch + 1}`;
+const changedUpdate = `${major}.${minor}.${patch + 2}`;
 export function demo(cmd: string, a: Record<string, unknown>): unknown {
   const name = String(a.name ?? "");
   const key = String(a.kind ?? "pods");
@@ -822,8 +827,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       if (params.get("update") === "1") {
         return {
           available: true,
-          current_version: "0.1.11",
-          version: "0.1.11",
+          current_version: pkg.version,
+          version: sampleUpdate,
           date: "2026-12-23",
           body: "Friendlier update card\n• Direct Install / Download buttons right in the reminder\n• Download progress with verification status\n• Clear Restart now / Install & restart actions",
           install_restarts_app: params.get("restart") === "1",
@@ -831,7 +836,7 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       }
       return {
         available: false,
-        current_version: "0.1.11",
+        current_version: pkg.version,
         version: null,
         date: null,
         body: null,
@@ -839,18 +844,18 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       };
     }
     case "app_version":
-      return "0.1.10";
+      return pkg.version;
     case "update_download": {
       const params = new URLSearchParams(window.location.search);
       if (params.get("fail") === "download") return Promise.reject(Error("Simulated download failure"));
       if (params.get("fail") === "changed") {
         return Promise.reject(
           Error(
-            "available update changed from 0.1.11 to 0.1.12; check for updates again",
+            `available update changed from ${sampleUpdate} to ${changedUpdate}; check for updates again`,
           ),
         );
       }
-      const version = String(a.expectedVersion ?? "0.1.11");
+      const version = String(a.expectedVersion ?? sampleUpdate);
       const total = params.get("total") === "unknown" ? null : 88 * 1024 * 1024;
       const emitProgress = (detail: Record<string, unknown>) =>
         window.dispatchEvent(new CustomEvent("update-progress", { detail }));
@@ -879,7 +884,7 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
                   resolve({
                     downloaded: true,
                     version,
-                    previous_version: "0.1.10",
+                    previous_version: pkg.version,
                     size: downloaded,
                     install_restarts_app: params.get("restart") === "1",
                   }),
@@ -894,12 +899,12 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     case "update_install": {
       const params = new URLSearchParams(window.location.search);
       if (params.get("fail") === "install") return Promise.reject(Error("Simulated install failure"));
-      const version = String(a.expectedVersion ?? "0.1.11");
+      const version = String(a.expectedVersion ?? sampleUpdate);
       if (params.get("restart") === "1") return new Promise(() => {});
       return {
         installed: true,
         version,
-        previous_version: "0.1.10",
+        previous_version: pkg.version,
         restart_required: true,
         install_restarts_app: false,
       };
