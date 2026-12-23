@@ -262,7 +262,7 @@ const AssistantSettings = observer(function AssistantSettings() {
           </label>
           {allowInsecureDraft || (draftIsInsecureHttp && !/localhost|127\.0\.0\.1/.test(endpointDraft)) ? (
             <p className="hint-line">
-              Warning: plain HTTP sends prompts and any session API key in cleartext over the network.
+              Warning: plain HTTP sends prompts and any saved API key in cleartext over the network.
               Only enable this for a trusted local/LAN endpoint you control.
             </p>
           ) : null}
@@ -276,11 +276,13 @@ const AssistantSettings = observer(function AssistantSettings() {
           </div>
           {saveMessage ? <p className="subtle">{saveMessage}</p> : null}
           {saveError ? <p className="error-text">{saveError}</p> : null}
-          <h3>Session API key</h3>
+          <h3>Saved API key</h3>
           <p className="subtle">
-            Held only in memory for this app session and bound to the saved endpoint origin; changing
-            providers requires re-entering it. Never written to preferences, logs, or localStorage.
-            Leave empty for local endpoints that do not require authentication.
+            Stored privately on this device in a 0600 file next to preferences, bound to the saved
+            endpoint origin, and kept across app restarts and updates. Changing providers requires
+            re-entering it. It is never written to preferences.json, logs, or localStorage, and is
+            never shown again after saving. Leave empty for local endpoints that do not require
+            authentication.
           </p>
           <div className="tools">
             <input
@@ -288,8 +290,8 @@ const AssistantSettings = observer(function AssistantSettings() {
               autoComplete="off"
               value={keyDraft}
               onChange={(e) => setKeyDraft(e.target.value)}
-              placeholder="Paste API key (not saved to disk)"
-              aria-label="Session API key"
+              placeholder="Paste API key (saved privately on this device)"
+              aria-label="API key"
             />
             <button
               className="btn"
@@ -302,13 +304,13 @@ const AssistantSettings = observer(function AssistantSettings() {
                   .setLlmKey(keyDraft, savedEndpoint, p.assistantAllowInsecureHttp)
                   .then(() => {
                     setKeyDraft("");
-                    setKeyMessage("Session key saved for this endpoint origin.");
+                    setKeyMessage("API key saved privately for this endpoint origin.");
                   })
                   .catch((err) => setKeyMessage(errorMessage(err)))
                   .finally(() => setKeyBusy(false));
               }}
             >
-              Save session key
+              Save API key
             </button>
             <button
               className="btn"
@@ -326,7 +328,7 @@ const AssistantSettings = observer(function AssistantSettings() {
               Clear key
             </button>
             <span className="subtle">
-              Status: {store.llmKeyConfigured === true ? "configured for this endpoint" : "no session key for this endpoint"}
+              Status: {store.llmKeyConfigured === true ? "saved key configured for this endpoint" : "no saved key for this endpoint"}
             </span>
           </div>
           {dirty ? (

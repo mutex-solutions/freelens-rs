@@ -35,7 +35,7 @@ Backend command modules live in `src-tauri/src/commands/`:
 - `port_forward.rs` — `kubectl port-forward` process manager with free local port selection and readiness polling
 - `helm_ext.rs` — Helm repositories, chart search, history, values, manifest, template
 - `templates.rs` — 16 built-in Kubernetes YAML templates plus user templates
-- `assistant.rs` — local resource/context/prompt builder; `assistant_llm.rs` — optional OpenAI-compatible endpoint client (HTTPS, loopback HTTP, or explicit insecure-HTTP opt-in; origin-bound session key, redacted allowlisted preview, no streaming; no external calls unless configured and confirmed)
+- `assistant.rs` — local resource/context/prompt builder; `assistant_llm.rs` — optional OpenAI-compatible endpoint client (HTTPS, loopback HTTP, or explicit insecure-HTTP opt-in; origin-bound private-file API key stored 0600 next to preferences for persistence across updates, redacted allowlisted preview, no streaming; no external calls unless configured and confirmed)
 - `kubeconfig_saved.rs` — managed kubeconfig library: validated private 0600 copies under the state directory, qualified context aliases, manifest digests, legacy migration, strict alias resolution, legacy-compatible removal
 - `marketplace.rs` — extension catalog browsing/install and signature verification
 - `util.rs` — shared helpers and structured `ApiError` mapping
@@ -124,7 +124,7 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 - Local YAML validation checks syntax and identity only; the API server remains authoritative.
 - Saved kubeconfigs are previewed by path until added to the host `KUBECONFIG`; watch uses two-second polling; logs, terminal, port-forward, and Helm repository actions require `kubectl`/`helm`; port-forward exit is detected lazily.
 - Extension WASM modules are verified by `freelens-extensions` but the desktop UI does not execute WASM; extension UIs use the web-frame broker. Freelens v2 npm/Electron extensions are not loadable.
-- Assistant is local-only by default and makes no external network calls; only when you configure an OpenAI-compatible endpoint and explicitly confirm a preview does the app send an allowlisted/redacted payload. Session API keys are held in memory only and bound to the validated endpoint origin. Proxy and trust preferences are persisted for the host; the webview does not change TLS settings.
+- Assistant is local-only by default and makes no external network calls; only when you configure an OpenAI-compatible endpoint and explicitly confirm a preview does the app send an allowlisted/redacted payload. API keys are stored privately in a 0600 `assistant-key.json` file next to preferences, bound to the validated endpoint origin, never returned/logged or stored in preferences.json, and cleared by Clear key; this keeps credentials across restarts and app updates. Changing endpoint origin requires re-entering the key. Proxy and trust preferences are persisted for the host; the webview does not change TLS settings.
 - Multi-window layouts, full marketplace infrastructure, merged workload logs/attach, and server-side YAML schema validation are not included.
 
 ## v0.1.5 changes
@@ -132,7 +132,7 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 - Overview dashboard max-width/overflow fixes for ultrawide windows.
 - Pods view filters: namespace, node (server-side field selector, including watch), status; clear filters.
 - Node detail **Pods** tab with namespace/status/search filters and Open in Pods view.
-- Assistant explicit **Allow unencrypted HTTP endpoint** opt-in (warning shown; key remains origin-bound and session-only).
+- Assistant explicit **Allow unencrypted HTTP endpoint** opt-in (warning shown; key remains origin-bound and persists privately across restarts/updates).
 
 ## v0.1.6 changes
 
@@ -163,3 +163,9 @@ The desktop shell registers `tauri-plugin-updater` and exposes `update_check`, `
 
 - Safe Markdown rendering for Assistant model answers (`components/Markdown.tsx`, `markdown.ts`): `marked.lexer` with GFM + breaks, token-to-React rendering (no `dangerouslySetInnerHTML`), literal raw HTML, safe link scheme allowlist (`http`, `https`, `mailto`) + `noopener noreferrer`, no remote image loading; headings, emphasis, lists, task lists, inline/fenced code, blockquotes, tables, links styled in `workspace.css`.
 - UI dependency: `marked@18.4.4`; dashboard tests cover safe link filtering and GFM tokenization. Demo assistant reply showcases Markdown rendering.
+
+## v0.1.11 changes
+
+- Persisted Assistant LLM API key privately across restarts and app updates. Previously the key lived only in process-memory `SESSION_KEY`, so every update/restart (which relaunches the app) silently dropped it while endpoint/model stayed in preferences, causing HTTP 401 until the key was entered again.
+- New storage: `assistant-key.json` in the Freelens config directory next to `preferences.json`, written atomically via `write_private_file` with 0600 permissions, containing `{version, origin, key}`. Reads/writes refuse symlinks, bound record/input sizes, sanitize errors without echoing the key, and only send the key when the validated endpoint origin matches. `Clear key` deletes the file; no key is ever returned to the UI, logged, or stored in `preferences.json`/localStorage. Preferences copy, HTTP warnings, and docs updated from "session key" to "saved API key".
+- Backend helpers (`set_llm_key_at`, `configured_key_for_at`, `key_configured_at`) are tested with temp dirs for origin binding, 0600 permissions, clear removal, corrupt/symlink refusal, and input validation. Existing pre-v0.1.11 session keys were never persisted, so users enter the key once in v0.1.11; future updates keep it.

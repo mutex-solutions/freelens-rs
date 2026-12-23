@@ -806,7 +806,7 @@ export const Assistant = observer(function Assistant() {
             ) : null}
             {turn.preview && turn.preview.chat_url.startsWith("http://") ? (
               <div className="alert alert-warn">
-                Unencrypted HTTP endpoint: prompts and any session API key are sent in cleartext on the
+                Unencrypted HTTP endpoint: prompts and any saved API key are sent in cleartext on the
                 network.
               </div>
             ) : null}
