@@ -1511,9 +1511,48 @@ async fn run_version(cli: &Cli) -> Result<i32, CoreError> {
     Ok(0)
 }
 
+/// Count resource kinds and list stale group versions from the same responses.
+/// `ResourceCatalog` drops freshness, so doctor reads aggregated discovery itself.
+async fn discover_with_freshness(client: &kube::Client) -> Result<(usize, Vec<String>), CoreError> {
+    let core = client.list_core_api_versions_aggregated().await;
+    let named = client.list_api_groups_aggregated().await;
+    if let (Ok(core), Ok(named)) = (core, named)
+        && !core.items.is_empty()
+    {
+        let mut kinds = 0;
+        let mut stale = Vec::new();
+        for group in core.items.into_iter().chain(named.items) {
+            // The first version is the preferred one.
+            kinds += group.versions.first().map_or(0, |v| v.resources.len());
+            let name = group.metadata.and_then(|m| m.name).unwrap_or_default();
+            for version in group.versions {
+                if version.freshness.as_deref() == Some("Stale") {
+                    let version = version.version.unwrap_or_default();
+                    stale.push(if name.is_empty() {
+                        version
+                    } else {
+                        format!("{name}/{version}")
+                    });
+                }
+            }
+        }
+        return Ok((kinds, stale));
+    }
+    // Servers without aggregated discovery reject the request or answer with a
+    // plain list, which parses as no groups. Per-group reads carry no freshness.
+    let discovery = kube::discovery::Discovery::new(client.clone())
+        .run()
+        .await?;
+    let kinds = discovery
+        .groups()
+        .map(|group| group.recommended_resources().len())
+        .sum();
+    Ok((kinds, Vec::new()))
+}
+
 async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
     let mut checks: Vec<serde_json::Value> = Vec::new();
-    let mut critical_failure = false;
+    let mut exit_code = 0;
     let mut warnings: Vec<String> = Vec::new();
 
     let kubeconfig_result = load_kubeconfig(cli.kubeconfig.as_deref());
@@ -1534,7 +1573,7 @@ async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
             }
         }
         Err(err) => {
-            critical_failure = true;
+            exit_code = err.exit_code();
             checks.push(serde_json::json!({
                 "check": "kubeconfig",
                 "status": "fail",
@@ -1545,29 +1584,49 @@ async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
 
     if kubeconfig_result.is_ok() {
         let options = connect_options(cli)?;
-        match Session::connect(&options).await {
-            Ok(mut session) => {
-                session.enrich_identity().await;
+        // Building a client sends no request, so probe the API before reporting success.
+        let connected = match Session::connect(&options).await {
+            Ok(session) => {
+                let version = session.server_version().await;
+                // RBAC may hide /version from a working but restricted user.
+                let forbidden = matches!(
+                    &version,
+                    Err(CoreError::Kube(kube::Error::Api(status))) if status.code == 403
+                );
+                match version {
+                    Err(err) if !forbidden => Err(err),
+                    version => Ok((session, version)),
+                }
+            }
+            Err(err) => Err(err),
+        };
+        match connected {
+            Ok((session, version)) => {
                 let identity = session.identity();
                 checks.push(serde_json::json!({
                     "check": "connect",
                     "status": "ok",
                     "detail": format!("context={} server={}", identity.context, identity.server),
                 }));
-                if let Some(version) = &identity.server_version {
-                    checks.push(serde_json::json!({
-                        "check": "apiserver",
-                        "status": "ok",
-                        "detail": version,
-                    }));
-                }
-                match ResourceCatalog::discover(session.client()).await {
-                    Ok(catalog) => {
+                let (status, detail) = match version {
+                    Ok(version) => ("ok", version),
+                    Err(err) => ("warn", err.to_string()),
+                };
+                checks.push(serde_json::json!({
+                    "check": "apiserver",
+                    "status": status,
+                    "detail": detail,
+                }));
+                match discover_with_freshness(session.client()).await {
+                    Ok((kinds, stale)) => {
                         checks.push(serde_json::json!({
                             "check": "discovery",
-                            "status": "ok",
-                            "detail": format!("{} resource kinds", catalog.resources.len()),
+                            "status": if stale.is_empty() { "ok" } else { "warn" },
+                            "detail": format!("{kinds} resource kinds"),
                         }));
+                        if !stale.is_empty() {
+                            warnings.push(format!("discovery is stale for: {}", stale.join(", ")));
+                        }
                         match top_nodes(&session).await {
                             Ok(nodes) => {
                                 checks.push(serde_json::json!({
@@ -1596,7 +1655,7 @@ async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
                 }
             }
             Err(err) => {
-                critical_failure = true;
+                exit_code = err.exit_code();
                 checks.push(serde_json::json!({
                     "check": "connect",
                     "status": "fail",
@@ -1608,21 +1667,13 @@ async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
 
     let format = parse_output(cli.output.as_deref(), OutputFormat::Table)?;
     match format {
-        OutputFormat::Json => {
-            let envelope = Envelope::new(
-                serde_json::json!({"ok": !critical_failure, "checks": checks}),
-                None,
-            )?
-            .with_warnings(warnings);
-            print_json(&envelope)?;
-        }
-        OutputFormat::Yaml => {
-            let envelope = Envelope::new(
-                serde_json::json!({"ok": !critical_failure, "checks": checks}),
-                None,
-            )?
-            .with_warnings(warnings);
-            print_yaml(&envelope)?;
+        OutputFormat::Json | OutputFormat::Yaml => {
+            let ok = exit_code == 0;
+            let mut envelope =
+                Envelope::new(serde_json::json!({"ok": ok, "checks": checks}), None)?
+                    .with_warnings(warnings);
+            envelope.ok = ok;
+            print_envelope(&envelope, format)?;
         }
         _ => {
             let headers: Vec<String> = ["CHECK", "STATUS", "DETAIL"]
@@ -1659,7 +1710,7 @@ async fn run_doctor(cli: &Cli) -> Result<i32, CoreError> {
             }
         }
     }
-    Ok(if critical_failure { 1 } else { 0 })
+    Ok(exit_code)
 }
 
 fn run_agent(command: AgentCommand) -> Result<i32, CoreError> {
