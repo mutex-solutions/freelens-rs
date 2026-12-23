@@ -4,7 +4,7 @@ description: Use when working with Kubernetes clusters through the Freelens MCP 
 ---
 # Freelens Kubernetes Workflow
 
-Prefer `freelens` MCP tools when connected; use the CLI for missing commands/scripting/headless work. Don't shell out to `kubectl` when Freelens covers it.
+Prefer `freelens` MCP tools when connected; use the CLI for gaps. Don't shell out to `kubectl` when Freelens covers it.
 
 ## Ground rules
 
@@ -29,7 +29,8 @@ Prefer `freelens` MCP tools when connected; use the CLI for missing commands/scr
 
 - Discover: `freelens contexts list -o json`, `freelens schema --json`.
 - Read: `freelens get pods -n shop -o json`, `events`, `logs <pod> --tail 200`, `diagnose deploy/checkout`, `auth can-i <verb> <resource>`.
-- Stream/insights: `get pods -o ndjson -w --output-watch-events`, `events -w`, `cloud status`, `gitops status`, `gitops reconcile|sync|refresh <target> --yes` (plan-gated).
+- Stream/insights: `get pods -o ndjson -w --output-watch-events`, `events -w`, `cloud status`, `gitops status`.
+- GitOps writes: `freelens gitops reconcile kustomization|helmrelease NS/NAME`, `freelens gitops sync NS/NAME`, `freelens gitops refresh NS/NAME`. Add `--no-input`; on exit 6 stop for human approval.
 - Change: `freelens plan ... -o json` -> show diff -> user approves (`approvals wait/approve`) -> `freelens apply-plan <id> --approval-id <approval_id> -o json`.
 - Bridge/HTTP: `freelens daemon`, `freelens bridge status -o json`; `freelens mcp --transport http --bind 127.0.0.1:38471 --token-file PATH`.
 - Extensions/plugins: `freelens extensions list|install|ui|broker|run-wasm|verify|catalog|catalog-install`; `freelens plugin list|run` (mutating needs TTY/`--yes`).
@@ -38,11 +39,11 @@ Prefer `freelens` MCP tools when connected; use the CLI for missing commands/scr
 ## MCP essentials
 
 - Tools appear as `mcp__freelens__<tool>`.
-- Write tools return a plan or require out-of-band approval and never mutate without it.
-- Results include `summary`, `context`, `scope`, `truncated`, `next`; quote summary/context.
+- Write tools never mutate without out-of-band approval.
+- Results include `summary`, `context`, `scope`, `truncated`, `next`.
 - Resources: `freelens://docs/skill/freelens`, `docs/workflow/approvals`; prompts `diagnose_workload`, `plan_change`.
 - On `isError`, follow the hint; don't repeat the same failing call.
 
 ## Reporting
 
-State pinned context/cluster, namespace, query scope, observed vs inferred facts, gaps/truncation. For changes show plan diff, risks, approval steps; claim success only after applied result or re-read.
+State pinned context/cluster, namespace, query scope, observed vs inferred facts, gaps/truncation. Claim success only after applied result or re-read.

@@ -281,6 +281,69 @@ fn bundled_skill_agent_install_examples_preview_without_writing() {
 }
 
 #[test]
+fn bundled_skill_gitops_examples_parse_and_keep_human_approval() {
+    let skill = freelens_skills::find("freelens").expect("freelens skill");
+    let rule = skill
+        .content
+        .lines()
+        .find(|line| line.contains("gitops reconcile"))
+        .expect("GitOps guidance");
+    assert!(!rule.contains("--yes"), "agents must not self-approve");
+    for needle in ["`--no-input`", "exit 6", "human approval"] {
+        assert!(rule.contains(needle), "GitOps guidance missing: {needle}");
+    }
+
+    let home = tempfile::tempdir().expect("temp home");
+    let kubeconfig = home.path().join("config");
+    std::fs::write(
+        &kubeconfig,
+        SAMPLE_KUBECONFIG.replace("https://dev.example.invalid:6443", "https://127.0.0.1:1"),
+    )
+    .expect("write kubeconfig");
+    let mut actions = Vec::new();
+    for example in rule
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .filter(|span| span.starts_with("freelens gitops "))
+    {
+        let words: Vec<&str> = example.split_whitespace().skip(1).collect();
+        let alternatives = words
+            .iter()
+            .find(|word| word.contains('|'))
+            .copied()
+            .unwrap_or(words[1]);
+        for alternative in alternatives.split('|') {
+            let args: Vec<&str> = words
+                .iter()
+                .map(|word| match *word {
+                    "NS/NAME" => "demo/app",
+                    word if word == alternatives => alternative,
+                    word => word,
+                })
+                .chain(["--no-input"])
+                .collect();
+            let output = Command::new(binary())
+                .args(&args)
+                .env("HOME", home.path())
+                .env("KUBECONFIG", &kubeconfig)
+                .env("FREELENS_STATE_DIR", home.path().join("state"))
+                .output()
+                .expect("run freelens");
+            // Exit 1 means the arguments were accepted and only the closed port failed.
+            assert_eq!(
+                output.status.code(),
+                Some(1),
+                "{args:?}: {}",
+                String::from_utf8_lossy(&output.stderr)
+            );
+        }
+        actions.push(words[1]);
+    }
+    assert_eq!(actions, ["reconcile", "sync", "refresh"]);
+}
+
+#[test]
 fn tui_refuses_non_tty() {
     let output = Command::new(binary())
         .arg("tui")
