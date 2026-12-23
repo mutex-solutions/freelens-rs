@@ -1675,6 +1675,16 @@ pub async fn run_approvals(cli: &Cli, command: ApprovalsCommand) -> Result<i32, 
                     let envelope = Envelope::new(&plans, None)?;
                     print_envelope(&envelope, format)?;
                 }
+                OutputFormat::Name => {
+                    for plan in &plans {
+                        println!("{}", plan.plan_id);
+                    }
+                }
+                OutputFormat::Ndjson => {
+                    for plan in &plans {
+                        println!("{}", serde_json::to_string(plan)?);
+                    }
+                }
                 _ => {
                     let headers: Vec<String> =
                         ["PLAN", "STATUS", "RISK", "ACTION", "SUMMARY", "EXPIRES"]

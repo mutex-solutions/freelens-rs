@@ -25,6 +25,7 @@ use crate::{
 };
 
 pub async fn run(cli: Cli) -> Result<i32, CoreError> {
+    parse_output(cli.output.as_deref(), OutputFormat::Table)?;
     {
         let _accepted_global_flags = (
             cli.read_only,
@@ -1690,7 +1691,13 @@ fn run_agent(command: AgentCommand) -> Result<i32, CoreError> {
         "uninstall" => freelens_agent_install::uninstall(&request),
         _ => freelens_agent_install::status(&request),
     }
-    .map_err(|err| CoreError::Other(err.to_string()))?;
+    .map_err(|err| match err {
+        freelens_agent_install::InstallError::MissingProfile
+        | freelens_agent_install::InstallError::InvalidProfile(_) => {
+            CoreError::InvalidArgument(err.to_string())
+        }
+        _ => CoreError::Other(err.to_string()),
+    })?;
     if args.json {
         print_json(&report)?;
     } else {

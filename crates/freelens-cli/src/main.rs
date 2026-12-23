@@ -40,7 +40,7 @@ pub struct Cli {
     #[arg(short = 'A', long, global = true)]
     pub all_namespaces: bool,
 
-    /// Output format: table, wide, json, yaml, name, ndjson
+    /// Output format: table, text, wide, json, yaml, name, ndjson
     #[arg(short = 'o', long, global = true, value_name = "FORMAT")]
     pub output: Option<String>,
 

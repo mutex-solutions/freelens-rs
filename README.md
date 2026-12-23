@@ -47,7 +47,7 @@ cd formatduration-rs && cargo test
 
 ## CLI quick start
 
-Commands support `--output json|yaml|ndjson|table|wide|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
+Commands support `--output json|yaml|ndjson|table|text|wide|name`, `--context`, `--namespace`, `--all-namespaces`, `--kubeconfig`, `--read-only`, `--yes`, and `--dry-run`. stdout carries data; stderr carries progress and errors. Exit codes: `0` success, `1` runtime error, `2` usage/config, `3` auth, `4` not found, `5` conflict/precondition, `6` approval required or denied, `7` partial/truncated, `8` outcome unknown.
 
 ```sh
 # Read and inspect
