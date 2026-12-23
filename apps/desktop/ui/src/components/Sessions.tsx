@@ -189,6 +189,10 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
         return;
       if (cleanedRef.current) return;
       cleanedRef.current = true;
+      // Track the actual native deletion until it settles, independent of the
+      // unmount timer tracker. Closing the tab while this is in flight must
+      // still block disruptive update actions until the DELETE finishes.
+      s.beginNodeShellCleanup();
       try {
         await invoke("node_debug_cleanup", {
           context: session.context,
@@ -205,6 +209,8 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
         const message = errorMessage(cleanupError);
         if (active) set(`Node debug cleanup failed · ${message}`);
         d.notify(`Node debug Pod cleanup failed: ${message}`);
+      } finally {
+        s.endNodeShellCleanup();
       }
     };
     void (async () => {
