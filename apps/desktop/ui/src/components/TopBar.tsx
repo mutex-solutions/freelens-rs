@@ -86,6 +86,10 @@ export const TopBar = observer(function TopBar() {
       if (e.key === "Enter") resetEnter();
     };
     const keys = (e: KeyboardEvent) => {
+      if (s.updateExitBusy) {
+        e.preventDefault();
+        return;
+      }
       if (d.closing) return;
       const input = (e.target as HTMLElement)?.closest(
         "input,select,textarea,[contenteditable],.xterm,.monaco-editor",
@@ -271,18 +275,19 @@ export const TopBar = observer(function TopBar() {
         <button className="wide" title="Toggle light / dark" onClick={d.themeToggle}>
           {d.light ? <Moon /> : <Sun />}
         </button>
-        {s.updateState === "available" && s.updateInfo?.version && (
-          <button
-            className="btn btn-small update-chip"
-            title={`Update ${s.updateInfo.version} is available`}
-            onClick={() => {
-              d.setPrefsSection("Updates");
-              go("preferences");
-            }}
-          >
-            Update {s.updateInfo.version}
-          </button>
-        )}
+        {s.updateInfo?.version &&
+          ["available", "downloading", "verifying", "downloaded", "installing", "installed", "restarting"].includes(
+            s.updateState,
+          ) && (
+            <button
+              className="btn btn-small update-chip"
+              title={`Show update ${s.updateInfo.version}`}
+              aria-label={`Show update ${s.updateChipLabel}`}
+              onClick={() => s.revealUpdateCard()}
+            >
+              {s.updateChipLabel}
+            </button>
+          )}
         <button
           className="bell"
           title="Notifications"
@@ -407,6 +412,11 @@ export const TabStrip = observer(function TabStrip() {
   );
 });
 export const StatusBar = observer(function StatusBar() {
+  const hasUpdateAction =
+    Boolean(s.updateInfo?.version) &&
+    ["available", "downloading", "verifying", "downloaded", "installing", "installed", "restarting"].includes(
+      s.updateState,
+    );
   return (
     <footer className="statusbar">
       {!isTauriRuntime() && <strong>DEMO</strong>}
@@ -419,21 +429,22 @@ export const StatusBar = observer(function StatusBar() {
       <button onClick={toggleLive}>{s.autoRefresh ? d.watch || "Auto · 5s" : "Paused"}</button>
       <button onClick={() => go("approvals")}>Bridge · {s.bridgeLabel}</button>
       <button
-        title="Software updates"
+        title={hasUpdateAction ? `Show update ${s.updateChipLabel}` : "Software updates"}
+        aria-label={hasUpdateAction ? `Show update ${s.updateChipLabel}` : "Software updates"}
         onClick={() => {
+          if (hasUpdateAction) {
+            s.revealUpdateCard();
+            return;
+          }
           d.setPrefsSection("Updates");
           s.setView("preferences");
-          if (
-            s.updateState !== "available" &&
-            s.updateState !== "installed" &&
-            s.updateState !== "installing" &&
-            s.updateState !== "checking"
-          )
+          if (s.updateState !== "checking" && s.updateState !== "current") {
             void s.checkForUpdates();
+          }
         }}
       >
-        {s.updateState === "available" && s.updateInfo?.version
-          ? `Update v${s.updateInfo.version}`
+        {hasUpdateAction
+          ? s.updateChipLabel
           : `v${s.appVersion || s.updateInfo?.current_version || "…"} · Check updates`}
       </button>
       <button title="Open terminal" onClick={terminal}>

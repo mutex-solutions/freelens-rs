@@ -790,14 +790,99 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
         usage: null,
         truncated: false,
       };
-    case "update_check":
-      return { available: false, current_version: "0.1.8" };
+    case "update_check": {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("fail") === "check") throw Error("Simulated update check failure");
+      if (params.get("update") === "1") {
+        return {
+          available: true,
+          current_version: "0.1.9",
+          version: "0.1.10",
+          date: "2026-12-23",
+          body: "Friendlier update card\n• Direct Install / Download buttons right in the reminder\n• Download progress with verification status\n• Clear Restart now / Install & restart actions",
+          install_restarts_app: params.get("restart") === "1",
+        };
+      }
+      return {
+        available: false,
+        current_version: "0.1.9",
+        version: null,
+        date: null,
+        body: null,
+        install_restarts_app: params.get("restart") === "1",
+      };
+    }
     case "app_version":
-      return "0.1.8";
-    case "update_install":
-      return { installed: false, up_to_date: true };
-    case "update_restart":
+      return "0.1.9";
+    case "update_download": {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("fail") === "download") return Promise.reject(Error("Simulated download failure"));
+      if (params.get("fail") === "changed") {
+        return Promise.reject(
+          Error(
+            "available update changed from 0.1.10 to 0.1.11; check for updates again",
+          ),
+        );
+      }
+      const version = String(a.expectedVersion ?? "0.1.10");
+      const total = params.get("total") === "unknown" ? null : 88 * 1024 * 1024;
+      const emitProgress = (detail: Record<string, unknown>) =>
+        window.dispatchEvent(new CustomEvent("update-progress", { detail }));
+      return new Promise((resolve) => {
+        const fractions = [0.08, 0.36, 0.72, 1];
+        let index = 0;
+        const tick = () => {
+          const fraction = fractions[index] ?? 1;
+          const downloaded = total
+            ? Math.round(total * fraction)
+            : Math.round(12 * 1024 * 1024 * fraction);
+          emitProgress({
+            downloaded,
+            total,
+            percent: total ? Math.round(fraction * 100) : null,
+            phase: "downloading",
+          });
+          index += 1;
+          if (index < fractions.length) {
+            window.setTimeout(tick, 120);
+          } else {
+            window.setTimeout(() => {
+              emitProgress({ downloaded, total, percent: total ? 100 : null, phase: "verifying" });
+              window.setTimeout(
+                () =>
+                  resolve({
+                    downloaded: true,
+                    version,
+                    previous_version: "0.1.9",
+                    size: downloaded,
+                    install_restarts_app: params.get("restart") === "1",
+                  }),
+                250,
+              );
+            }, 100);
+          }
+        };
+        window.setTimeout(tick, 120);
+      });
+    }
+    case "update_install": {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("fail") === "install") return Promise.reject(Error("Simulated install failure"));
+      const version = String(a.expectedVersion ?? "0.1.10");
+      if (params.get("restart") === "1") return new Promise(() => {});
+      return {
+        installed: true,
+        version,
+        previous_version: "0.1.9",
+        restart_required: true,
+        install_restarts_app: false,
+      };
+    }
+    case "update_restart": {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("fail") === "restart") return Promise.reject(Error("Simulated restart failure"));
       return null;
+    }
     case "set_interface_zoom":
       return null;
     case "clear_cluster_sessions":

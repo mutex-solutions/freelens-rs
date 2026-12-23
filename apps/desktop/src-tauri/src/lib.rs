@@ -21,6 +21,7 @@ pub fn run() {
         .setup(|app| {
             let bridge = commands::init_bridge(app.handle());
             app.manage(bridge);
+            app.manage(commands::update::UpdateDownloads::default());
             commands::init_sessions(app.handle());
             Ok(())
         })
@@ -102,6 +103,7 @@ pub fn run() {
             commands::marketplace::marketplace_install,
             commands::marketplace::extension_verify,
             commands::update::update_check,
+            commands::update::update_download,
             commands::update::update_install,
             commands::update::update_restart,
             commands::interface::set_interface_zoom,

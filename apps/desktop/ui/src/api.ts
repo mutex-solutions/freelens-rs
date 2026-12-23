@@ -666,6 +666,24 @@ export interface UpdateInfo {
   version?: string | null;
   date?: string | null;
   body?: string | null;
+  install_restarts_app?: boolean;
+}
+
+export interface UpdateDownloadResult {
+  downloaded: boolean;
+  up_to_date?: boolean;
+  version?: string;
+  previous_version?: string;
+  size?: number;
+  current_version?: string;
+  install_restarts_app?: boolean;
+}
+
+export interface UpdateProgressPayload {
+  downloaded?: number;
+  total?: number | null;
+  percent?: number | null;
+  phase?: "downloading" | "verifying";
 }
 
 export interface UpdateInstallResult {
@@ -674,14 +692,19 @@ export interface UpdateInstallResult {
   version?: string;
   previous_version?: string;
   restart_required?: boolean;
+  install_restarts_app?: boolean;
 }
 
 export async function apiUpdateCheck(): Promise<UpdateInfo> {
   return invoke<UpdateInfo>("update_check");
 }
 
-export async function apiUpdateInstall(expectedVersion?: string | null): Promise<UpdateInstallResult> {
-  return invoke<UpdateInstallResult>("update_install", { expectedVersion: expectedVersion ?? null });
+export async function apiUpdateDownload(expectedVersion: string): Promise<UpdateDownloadResult> {
+  return invoke<UpdateDownloadResult>("update_download", { expectedVersion });
+}
+
+export async function apiUpdateInstall(expectedVersion: string): Promise<UpdateInstallResult> {
+  return invoke<UpdateInstallResult>("update_install", { expectedVersion });
 }
 
 export async function apiUpdateRestart(): Promise<void> {

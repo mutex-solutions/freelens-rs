@@ -29,7 +29,7 @@ import { ExtensionsView } from "./components/ExtensionsView";
 import { PluginsView } from "./components/PluginsView";
 import { DetailPanel } from "./components/DetailPanel";
 import { ChangeDialog } from "./components/ChangeDialog";
-import { Toast } from "./components/Toast";
+import { ToastRail, UpdateBusyDialog } from "./components/Update";
 import { ErrorState } from "./components/StateViews";
 
 
@@ -214,7 +214,8 @@ export const App = observer(function App() {
       </div>
       <StatusBar />
       {/* ChangeDialog renders the toast in the top layer while it is open. */}
-      {store.actionDialog || store.approvalPlan ? <ChangeDialog /> : <Toast />}
+      {store.actionDialog || store.approvalPlan ? <ChangeDialog /> : <ToastRail />}
+      <UpdateBusyDialog />
     </div>
   );
 });

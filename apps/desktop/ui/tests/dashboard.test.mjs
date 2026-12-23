@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { deploymentReadiness, namespaceHealth, usageTotals } from "../src/dashboard.ts";
+import { updateDisruptiveBlockReason } from "../src/update.ts";
 
 test("rolling-update surplus does not cancel another deployment's deficit", () => {
   assert.deepEqual(deploymentReadiness([{ ready: "4/3" }, { ready: "1/2" }, { ready: "0/0" }]), {
@@ -53,4 +54,31 @@ test("usage totals convert millicores and bytes and distinguish zero from unavai
     cpu: null,
     memory: null,
   });
+});
+
+test("update disruptive gating blocks only open dialogs, edited drafts and node shells", () => {
+  assert.equal(
+    updateDisruptiveBlockReason("install", { hasOpenDialog: false, editedYamlDrafts: 0, nodeShells: 0 }),
+    null,
+  );
+  assert.equal(
+    updateDisruptiveBlockReason("restart", { hasOpenDialog: true, editedYamlDrafts: 2, nodeShells: 1 }),
+    "Finish or cancel the open dialog before continuing.",
+  );
+  assert.equal(
+    updateDisruptiveBlockReason("install", { hasOpenDialog: false, editedYamlDrafts: 1, nodeShells: 0 }),
+    "Export or copy your 1 edited YAML draft, then close it to continue.",
+  );
+  assert.equal(
+    updateDisruptiveBlockReason("restart", { hasOpenDialog: false, editedYamlDrafts: 2, nodeShells: 0 }),
+    "Export or copy your 2 edited YAML drafts, then close them to continue.",
+  );
+  assert.equal(
+    updateDisruptiveBlockReason("restart", { hasOpenDialog: false, editedYamlDrafts: 0, nodeShells: 1 }),
+    "Close node shells and wait for cleanup before restarting.",
+  );
+  assert.equal(
+    updateDisruptiveBlockReason("install", { hasOpenDialog: false, editedYamlDrafts: 0, nodeShells: 2 }),
+    "Close node shells and wait for cleanup before installing & restarting.",
+  );
 });

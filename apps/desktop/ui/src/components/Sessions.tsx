@@ -172,6 +172,7 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
     if (cleanupTimerRef.current !== undefined) {
       clearTimeout(cleanupTimerRef.current);
       cleanupTimerRef.current = undefined;
+      s.endNodeShellCleanup();
     }
     cleanedRef.current = false;
     let active = true;
@@ -275,11 +276,18 @@ const Console = observer(function Console({ session, nodeName }: { session: Sess
       terminal.current?.dispose();
       terminal.current = null;
       if (session.host) {
-        if (cleanupTimerRef.current !== undefined) clearTimeout(cleanupTimerRef.current);
+        if (cleanupTimerRef.current !== undefined) {
+          clearTimeout(cleanupTimerRef.current);
+          cleanupTimerRef.current = undefined;
+          s.endNodeShellCleanup();
+        }
+        s.beginNodeShellCleanup();
         cleanupTimerRef.current = window.setTimeout(
           () => {
             cleanupTimerRef.current = undefined;
-            void cleanupNodePod(false);
+            void cleanupNodePod(false).finally(() => {
+              s.endNodeShellCleanup();
+            });
           },
           stop ? 0 : 800,
         );

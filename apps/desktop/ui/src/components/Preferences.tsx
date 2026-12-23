@@ -9,6 +9,7 @@ import { desk as d, label, palette, routes, type Preferences, type Theme } from 
 import { store } from "../store";
 import { invoke, apiAssistantLlmTest, apiAssistantValidateEndpoint, errorMessage } from "../api";
 import { fail, download } from "../live";
+import { UpdatePreferences } from "./Update";
 const sections: Record<string, [keyof Preferences, string, number?, number?][]> = {
   Updates: [],
   App: [
@@ -468,44 +469,32 @@ export const PreferencesView = observer(function PreferencesView() {
           {section === "Updates" && (
             <>
               <p>
-                Current version: <strong>v{store.appVersion || store.updateInfo?.current_version || "—"}</strong>
+                Current version:{" "}
+                <strong>v{store.appVersion || store.updateInfo?.current_version || "—"}</strong>
               </p>
+              <UpdatePreferences />
               <div className="tools">
                 <button
-                  className="btn btn-primary"
-                  disabled={store.updateState === "checking" || store.updateState === "installing"}
+                  className="btn"
+                  disabled={[
+                    "checking",
+                    "downloading",
+                    "verifying",
+                    "downloaded",
+                    "installing",
+                    "installed",
+                    "restarting",
+                  ].includes(store.updateState)}
                   onClick={() => void store.checkForUpdates()}
                 >
                   {store.updateState === "checking" ? "Checking…" : "Check for updates"}
                 </button>
-                {store.updateState === "available" && (
-                  <button className="btn" onClick={() => void store.installUpdate()}>
-                    Install {store.updateInfo?.version ?? "update"}
-                  </button>
-                )}
-                {store.updateState === "installing" && <span>Downloading and verifying update…</span>}
-                {store.updateState === "installed" && (
-                  <button className="btn" onClick={() => void store.restartForUpdate()}>
-                    Restart now
-                  </button>
-                )}
-                {store.updateState === "available" && store.updateInfo?.version && (
-                  <span>Update v{store.updateInfo.version} ready</span>
-                )}
               </div>
-              {store.updateState === "current" && <p>You are running the latest version.</p>}
-              {store.updateState === "available" && store.updateInfo?.version && (
-                <p>
-                  Version {store.updateInfo.version} is available
-                  {store.updateInfo.date ? ` (${store.updateInfo.date})` : ""}.
-                  {store.updateInfo.body ? ` ${store.updateInfo.body}` : ""}
-                </p>
-              )}
-              {store.updateState === "installed" && <p>Update installed. Restart the app to finish applying it.</p>}
-              {store.updateError && <p className="error-text">{store.updateError}</p>}
               <p className="subtle">
-                Updates are checked once on startup from GitHub Releases and are signature-verified before
-                install. On Windows the installer may close the app; finish or save open dock drafts first.
+                Updates are checked once on startup from GitHub Releases and are signature-verified
+                before install. Downloads are verified and staged first; Windows requires Install &amp;
+                restart because the installer closes the app, while macOS/Linux need an explicit Restart
+                now. Save or close edited YAML drafts and node shells before the disruptive step.
               </p>
             </>
           )}

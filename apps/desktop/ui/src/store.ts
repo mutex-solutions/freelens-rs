@@ -4,7 +4,8 @@
  */
 import { makeAutoObservable, runInAction } from "mobx";
 import { listen } from "@tauri-apps/api/event";
-import { desk } from "./workspace";
+import { desk, edited } from "./workspace";
+import { updateDisruptiveBlockReason } from "./update";
 import * as api from "./api";
 import { errorMessage } from "./api";
 import type {
@@ -182,9 +183,33 @@ export class AppStore {
   authFailure: { context: string; message: string } | null = null;
 
   // ---- updates -------------------------------------------------------------
-  updateState: "idle" | "checking" | "available" | "current" | "installing" | "installed" | "error" = "idle";
+  updateState:
+    | "idle"
+    | "checking"
+    | "available"
+    | "downloading"
+    | "verifying"
+    | "downloaded"
+    | "installing"
+    | "installed"
+    | "restarting"
+    | "current"
+    | "error" = "idle";
   updateInfo: api.UpdateInfo | null = null;
   updateError: string | null = null;
+  updateProgress: {
+    phase: "downloading" | "verifying" | "installing";
+    downloaded: number;
+    total: number | null;
+    percent: number | null;
+  } | null = null;
+  updateCardDismissed = false;
+  updateDismissedVersion: string | null = null;
+  updateOfferChanged = false;
+  updateCardRevealSeq = 0;
+  updateRevealPending = false;
+  updateReturnFocus: HTMLElement | null = null;
+  updateAttemptSeq = 0;
 
   // ---- bridge daemon / background refresh ----------------------------------
   bridgeStatus: BridgeStatus | null = null;
@@ -283,6 +308,7 @@ export class AppStore {
   diagnoseError: string | null = null;
 
   nodeShellPending: string | null = null;
+  nodeShellCleanupPending = 0;
   podNodeFilter = "";
 
   // ---- approval modal ------------------------------------------------------
@@ -330,6 +356,8 @@ export class AppStore {
         bridgeListenStarted: false,
         brokerSeq: false,
         extensionUiSeq: false,
+        updateReturnFocus: false,
+        updateAttemptSeq: false,
       } as never,
       { autoBind: true },
     );
@@ -1898,6 +1926,14 @@ export class AppStore {
     }
   }
 
+  beginNodeShellCleanup(): void {
+    this.nodeShellCleanupPending += 1;
+  }
+
+  endNodeShellCleanup(): void {
+    this.nodeShellCleanupPending = Math.max(0, this.nodeShellCleanupPending - 1);
+  }
+
   async cleanupNodeDebugPod(
     context: string,
     namespace: string,
@@ -1905,10 +1941,15 @@ export class AppStore {
     uid: string,
     node: string,
   ): Promise<void> {
+    this.beginNodeShellCleanup();
     try {
       await api.apiNodeDebugCleanup(context, namespace, pod, uid, node);
     } catch (err) {
       this.showToast(`Node debug Pod cleanup failed: ${errorMessage(err)}`, "error");
+    } finally {
+      runInAction(() => {
+        this.endNodeShellCleanup();
+      });
     }
   }
 
@@ -2137,8 +2178,97 @@ export class AppStore {
     });
   }
 
+  get updateCardVisible(): boolean {
+    if (!this.updateInfo?.version || this.updateCardDismissed) return false;
+    return [
+      "available",
+      "downloading",
+      "verifying",
+      "downloaded",
+      "installing",
+      "installed",
+      "restarting",
+    ].includes(this.updateState);
+  }
+
+  get updateExitBusy(): boolean {
+    return this.updateState === "installing" && Boolean(this.updateInfo?.install_restarts_app);
+  }
+
+  get updateChipLabel(): string {
+    const version = this.updateInfo?.version;
+    if (!version) return "";
+    switch (this.updateState) {
+      case "downloading":
+        return this.updateProgress?.percent != null
+          ? `Update ${this.updateProgress.percent}%`
+          : "Downloading update…";
+      case "verifying":
+        return "Verifying update…";
+      case "downloaded":
+        return "Ready to install";
+      case "installing":
+        return "Installing update…";
+      case "installed":
+        return "Restart to update";
+      case "restarting":
+        return "Restarting…";
+      default:
+        return `Update v${version}`;
+    }
+  }
+
+  updateDisruptiveBlock(action: "install" | "restart"): string | null {
+    return updateDisruptiveBlockReason(action, {
+      hasOpenDialog: Boolean(
+        this.actionDialog || this.approvalPlan || this.actionCreating || desk.closing,
+      ),
+      editedYamlDrafts: desk.tools.filter((tool) => tool.type === "yaml" && edited(tool)).length,
+      nodeShells:
+        desk.tools.filter((tool) => Boolean(tool.nodeShell)).length +
+        (this.nodeShellPending ? 1 : 0) +
+        this.nodeShellCleanupPending,
+    });
+  }
+
+  revealUpdateCard(): void {
+    this.updateReturnFocus =
+      typeof document !== "undefined" && document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    this.updateCardDismissed = false;
+    this.updateRevealPending = true;
+    this.updateCardRevealSeq += 1;
+  }
+
+  consumeUpdateRevealFocus(): boolean {
+    if (!this.updateRevealPending) return false;
+    this.updateRevealPending = false;
+    return true;
+  }
+
+  dismissUpdateCard(): void {
+    this.updateCardDismissed = true;
+    this.updateDismissedVersion = this.updateInfo?.version ?? null;
+  }
+
   async checkForUpdates(silent = false): Promise<void> {
-    if (this.updateState === "checking" || this.updateState === "installing") return;
+    if (
+      [
+        "checking",
+        "downloading",
+        "verifying",
+        "downloaded",
+        "installing",
+        "installed",
+        "restarting",
+      ].includes(this.updateState)
+    ) {
+      return;
+    }
+    const previousState = this.updateState;
+    const previousInfo = this.updateInfo;
+    const previousError = this.updateError;
     runInAction(() => {
       this.updateState = "checking";
       this.updateError = null;
@@ -2148,53 +2278,222 @@ export class AppStore {
       runInAction(() => {
         this.updateInfo = info;
         if (info.current_version) this.appVersion = info.current_version;
-        this.updateState = info.available ? "available" : "current";
+        this.updateProgress = null;
+        this.updateOfferChanged = false;
+        this.updateError = null;
+        if (info.available && info.version) {
+          this.updateState = "available";
+          if (!silent || this.updateDismissedVersion !== info.version) {
+            // A fresh explicit check or a newly offered version resurfaces
+            // the update card; a silent startup check respects Later.
+            this.updateCardDismissed = false;
+          }
+          desk.notify(`Update ${info.version} is available`);
+        } else {
+          this.updateState = "current";
+          this.updateDismissedVersion = null;
+          this.updateCardDismissed = false;
+        }
       });
-      if (info.available && info.version) {
-        this.showToast(`Update ${info.version} is available. Open Preferences → Updates to install.`, "info");
-      } else if (!silent) {
+      if (!info.available && !silent) {
         this.showToast("Freelens Rust is up to date.", "success");
       }
     } catch (err) {
+      const message = errorMessage(err);
       runInAction(() => {
-        this.updateState = "error";
-        this.updateError = errorMessage(err);
+        this.updateProgress = null;
+        if (silent) {
+          // Offline startup checks stay quiet and restore the previous state.
+          this.updateState = previousState === "checking" ? "idle" : previousState;
+          this.updateInfo = previousInfo;
+          this.updateError = previousError;
+        } else {
+          this.updateError = message;
+          if (previousInfo?.available && previousState === "available") {
+            this.updateState = "available";
+            this.updateCardDismissed = false;
+          } else {
+            this.updateState = "error";
+          }
+        }
       });
-      if (!silent) this.showToast(`Update check failed: ${errorMessage(err)}`, "error");
+      if (!silent) this.showToast(`Update check failed: ${message}`, "error");
     }
   }
 
   async installUpdate(): Promise<void> {
-    if (this.updateState === "installing" || this.updateState === "checking") return;
+    if (
+      ["checking", "downloading", "verifying", "installing", "restarting", "installed"].includes(
+        this.updateState,
+      )
+    ) {
+      return;
+    }
+    const version = this.updateInfo?.version?.trim() ?? "";
+    if (!version) return;
+    if (this.updateState === "downloaded") {
+      await this.installStagedUpdate(version);
+      return;
+    }
+    if (this.updateState !== "available" && this.updateState !== "error") return;
+    if (this.updateOfferChanged) {
+      await this.checkForUpdates();
+      return;
+    }
+    this.updateAttemptSeq += 1;
+    const attempt = this.updateAttemptSeq;
+    runInAction(() => {
+      this.updateState = "downloading";
+      this.updateError = null;
+      this.updateOfferChanged = false;
+      this.updateCardDismissed = false;
+      this.updateProgress = { phase: "downloading", downloaded: 0, total: null, percent: null };
+    });
+    let unsubscribe: (() => void) | undefined;
+    try {
+      unsubscribe = await api.subscribe<api.UpdateProgressPayload>("update-progress", (payload) => {
+        if (attempt !== this.updateAttemptSeq) return;
+        if (this.updateState !== "downloading" && this.updateState !== "verifying") return;
+        runInAction(() => {
+          const phase = payload.phase === "verifying" ? "verifying" : "downloading";
+          const downloaded =
+            typeof payload.downloaded === "number" && Number.isFinite(payload.downloaded)
+              ? Math.max(0, payload.downloaded)
+              : 0;
+          const total =
+            typeof payload.total === "number" && Number.isFinite(payload.total) && payload.total > 0
+              ? payload.total
+              : null;
+          const percent =
+            typeof payload.percent === "number" && Number.isFinite(payload.percent)
+              ? Math.max(0, Math.min(100, Math.round(payload.percent)))
+              : total
+                ? Math.round((Math.min(downloaded, total) / total) * 100)
+                : null;
+          this.updateProgress = { phase, downloaded, total, percent };
+          if (phase === "verifying" && this.updateState === "downloading") {
+            this.updateState = "verifying";
+          }
+        });
+      });
+    } catch {
+      unsubscribe = undefined;
+    }
+    try {
+      const result = await api.apiUpdateDownload(version);
+      unsubscribe?.();
+      unsubscribe = undefined;
+      if (attempt !== this.updateAttemptSeq) return;
+      if (!result.downloaded) {
+        this.updateAttemptSeq += 1;
+        runInAction(() => {
+          this.updateState = "current";
+          this.updateProgress = null;
+          this.updateError = null;
+          this.updateOfferChanged = false;
+          this.updateCardDismissed = false;
+          this.updateDismissedVersion = null;
+          if (this.updateInfo) {
+            this.updateInfo = {
+              ...this.updateInfo,
+              available: false,
+              version: null,
+              date: null,
+              body: null,
+            };
+          }
+        });
+        this.showToast("Freelens Rust is up to date.", "info");
+        return;
+      }
+      runInAction(() => {
+        this.updateProgress = null;
+        this.updateError = null;
+        this.updateCardDismissed = false;
+      });
+      if (this.updateInfo?.install_restarts_app) {
+        runInAction(() => {
+          this.updateState = "downloaded";
+        });
+        desk.notify(`Update ${version} downloaded and verified; ready to install`);
+        return;
+      }
+      await this.installStagedUpdate(version);
+    } catch (err) {
+      unsubscribe?.();
+      unsubscribe = undefined;
+      if (attempt !== this.updateAttemptSeq) return;
+      const message = errorMessage(err);
+      const offerChanged = message.includes("available update changed from");
+      runInAction(() => {
+        this.updateProgress = null;
+        this.updateError = message;
+        this.updateState = "available";
+        this.updateOfferChanged = offerChanged;
+        this.updateCardDismissed = false;
+      });
+      desk.notify(`Update download failed: ${message}`);
+    }
+  }
+
+  async installStagedUpdate(version: string): Promise<void> {
+    if (this.updateState === "installing" || this.updateState === "restarting") return;
+    const restartsApp = Boolean(this.updateInfo?.install_restarts_app);
+    if (restartsApp && this.updateDisruptiveBlock("install")) {
+      this.updateCardDismissed = false;
+      return;
+    }
+    this.updateAttemptSeq += 1;
     runInAction(() => {
       this.updateState = "installing";
       this.updateError = null;
+      this.updateCardDismissed = false;
+      this.updateProgress = { phase: "installing", downloaded: 0, total: null, percent: null };
     });
     try {
-      const result = await api.apiUpdateInstall(this.updateInfo?.version ?? null);
+      const result = await api.apiUpdateInstall(version);
       runInAction(() => {
+        this.updateProgress = null;
+        this.updateError = null;
         this.updateState = result.installed ? "installed" : "current";
+        this.updateCardDismissed = false;
+        if (result.installed) {
+          desk.notify(`Update ${version} installed; restart Freelens to finish`);
+        }
       });
-      this.showToast(
-        result.installed
-          ? `Update ${result.version ?? ""} installed. Restart to finish.`
-          : "Freelens Rust is up to date.",
-        result.installed ? "success" : "info",
-      );
     } catch (err) {
+      const message = errorMessage(err);
       runInAction(() => {
-        this.updateState = "error";
-        this.updateError = errorMessage(err);
+        this.updateProgress = null;
+        this.updateError = message;
+        this.updateState = "downloaded";
+        this.updateCardDismissed = false;
       });
-      this.showToast(`Update install failed: ${errorMessage(err)}`, "error");
+      desk.notify(`Update install failed: ${message}`);
     }
   }
 
   async restartForUpdate(): Promise<void> {
+    if (this.updateState !== "installed") return;
+    if (this.updateDisruptiveBlock("restart")) {
+      this.updateCardDismissed = false;
+      return;
+    }
+    runInAction(() => {
+      this.updateState = "restarting";
+      this.updateError = null;
+      this.updateCardDismissed = false;
+    });
     try {
       await api.apiUpdateRestart();
     } catch (err) {
-      this.showToast(`Restart failed: ${errorMessage(err)}`, "error");
+      const message = errorMessage(err);
+      runInAction(() => {
+        this.updateState = "installed";
+        this.updateError = message;
+        this.updateCardDismissed = false;
+      });
+      desk.notify(`Restart failed: ${message}`);
     }
   }
 
