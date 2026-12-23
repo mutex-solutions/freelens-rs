@@ -26,6 +26,9 @@ importers:
       lucide-react:
         specifier: 1.94.0
         version: 1.94.0(@types/react@19.3.4)(react@19.3.1)
+      marked:
+        specifier: 18.4.4
+        version: 18.4.4
       mobx:
         specifier: 7.1.8
         version: 7.1.8
@@ -450,6 +453,11 @@ packages:
     engines: {node: '>= 18'}
     hasBin: true
 
+  marked@18.4.4:
+    resolution: {integrity: sha512-ckL5Z3LCJOwBqkBvc8CyXeLTQEuudO3UPs7aqAt//ffRQX8vsX/T5aIHmyl4ppMXUwQbZCRzGCQVtlYRgPbGkA==}
+    engines: {node: '>= 20'}
+    hasBin: true
+
   mobx-react-lite@5.1.4:
     resolution: {integrity: sha512-05czVT1a+xN/ngy1zxhKH5dhXh3F/9ER6Ioh2ysZYzIm/mPDXWVj8AkiPsjnXtDYLNdn/etxCB0cX2bRZGOKsw==}
     peerDependencies:
@@ -784,6 +792,8 @@ snapshots:
       '@types/react': 19.3.4
 
   marked@14.0.0: {}
+
+  marked@18.4.4: {}
 
   mobx-react-lite@5.1.4(mobx@7.1.8)(react@19.3.1):
     dependencies:

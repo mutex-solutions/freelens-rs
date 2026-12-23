@@ -785,7 +785,33 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       };
     case "assistant_llm_send":
       return {
-        content: "Demo model response: verify cluster state before acting.",
+        content: [
+          "## Summary",
+          "",
+          "At the level of detail provided, **nothing is clearly unhealthy** — but the evidence is thin.",
+          "",
+          "**What looks healthy:**",
+          "- **Nodes:** 6/6 Ready",
+          "- **Pods:** 284 Running, 0 Pending, 0 Failed",
+          "- **Namespaces:** 46",
+          "",
+          "**Suggested read-only next steps:**",
+          "1. List warning events: `kubectl get events -A --field-selector type=Warning`",
+          "2. Check non-running pod phases:",
+          "",
+          "```bash",
+          "kubectl get pods -A --field-selector status.phase!=Running",
+          "```",
+          "",
+          "> I have not executed anything and cannot change the cluster.",
+          "",
+          "See [Kubernetes docs](https://kubernetes.io/docs/) — do not open [unsafe](javascript:alert(1)).",
+          "",
+          "| Check | Status |",
+          "| --- | --- |",
+          "| Nodes Ready | 6/6 |",
+          "| Warning events | 15 |",
+        ].join("\n"),
         model: a.model || "demo-model",
         usage: null,
         truncated: false,
@@ -796,8 +822,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       if (params.get("update") === "1") {
         return {
           available: true,
-          current_version: "0.1.9",
-          version: "0.1.10",
+          current_version: "0.1.11",
+          version: "0.1.11",
           date: "2026-12-23",
           body: "Friendlier update card\n• Direct Install / Download buttons right in the reminder\n• Download progress with verification status\n• Clear Restart now / Install & restart actions",
           install_restarts_app: params.get("restart") === "1",
@@ -805,7 +831,7 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       }
       return {
         available: false,
-        current_version: "0.1.9",
+        current_version: "0.1.11",
         version: null,
         date: null,
         body: null,
@@ -813,18 +839,18 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
       };
     }
     case "app_version":
-      return "0.1.9";
+      return "0.1.10";
     case "update_download": {
       const params = new URLSearchParams(window.location.search);
       if (params.get("fail") === "download") return Promise.reject(Error("Simulated download failure"));
       if (params.get("fail") === "changed") {
         return Promise.reject(
           Error(
-            "available update changed from 0.1.10 to 0.1.11; check for updates again",
+            "available update changed from 0.1.11 to 0.1.12; check for updates again",
           ),
         );
       }
-      const version = String(a.expectedVersion ?? "0.1.10");
+      const version = String(a.expectedVersion ?? "0.1.11");
       const total = params.get("total") === "unknown" ? null : 88 * 1024 * 1024;
       const emitProgress = (detail: Record<string, unknown>) =>
         window.dispatchEvent(new CustomEvent("update-progress", { detail }));
@@ -853,7 +879,7 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
                   resolve({
                     downloaded: true,
                     version,
-                    previous_version: "0.1.9",
+                    previous_version: "0.1.10",
                     size: downloaded,
                     install_restarts_app: params.get("restart") === "1",
                   }),
@@ -868,12 +894,12 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     case "update_install": {
       const params = new URLSearchParams(window.location.search);
       if (params.get("fail") === "install") return Promise.reject(Error("Simulated install failure"));
-      const version = String(a.expectedVersion ?? "0.1.10");
+      const version = String(a.expectedVersion ?? "0.1.11");
       if (params.get("restart") === "1") return new Promise(() => {});
       return {
         installed: true,
         version,
-        previous_version: "0.1.9",
+        previous_version: "0.1.10",
         restart_required: true,
         install_restarts_app: false,
       };

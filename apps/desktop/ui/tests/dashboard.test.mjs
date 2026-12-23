@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { deploymentReadiness, namespaceHealth, usageTotals } from "../src/dashboard.ts";
 import { updateDisruptiveBlockReason } from "../src/update.ts";
+import { lexMarkdown, safeMarkdownHref } from "../src/markdown.ts";
 
 test("rolling-update surplus does not cancel another deployment's deficit", () => {
   assert.deepEqual(deploymentReadiness([{ ready: "4/3" }, { ready: "1/2" }, { ready: "0/0" }]), {
@@ -81,4 +82,19 @@ test("update disruptive gating blocks only open dialogs, edited drafts and node 
     updateDisruptiveBlockReason("install", { hasOpenDialog: false, editedYamlDrafts: 0, nodeShells: 2 }),
     "Close node shells and wait for cleanup before installing & restarting.",
   );
+});
+
+test("assistant markdown allows only safe links and tokenizes GFM", () => {
+  assert.equal(safeMarkdownHref("https://nodejs.org"), "https://nodejs.org");
+  assert.equal(safeMarkdownHref("http://example.invalid/path"), "http://example.invalid/path");
+  assert.equal(safeMarkdownHref("mailto:ops@example.invalid"), "mailto:ops@example.invalid");
+  assert.equal(safeMarkdownHref("javascript:alert(1)"), null);
+  assert.equal(safeMarkdownHref("  JavaScript:alert(1)"), null);
+  assert.equal(safeMarkdownHref("data:text/html,<script>"), null);
+  assert.equal(safeMarkdownHref("file:///etc/passwd"), null);
+  assert.equal(safeMarkdownHref("https://ok.invalid/\u0000x"), null);
+  const tokens = lexMarkdown("## Summary\n\n**bold** and `code`\n\n- item");
+  assert.equal(tokens[0].type, "heading");
+  assert.equal(tokens[0].depth, 2);
+  assert.ok(tokens.some((token) => token.type === "list"));
 });

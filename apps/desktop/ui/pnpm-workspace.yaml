@@ -1,4 +1,6 @@
 packages:
   - "."
+minimumReleaseAgeExclude:
+  - marked@18.4.4
 overrides:
   dompurify@3.4.17: 3.5.0

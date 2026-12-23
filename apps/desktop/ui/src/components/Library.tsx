@@ -26,6 +26,7 @@ import { fail, useQuery, copy } from "../live";
 import { KIND_QUERY_BY_KIND } from "../views";
 import { newYaml } from "./TopBar";
 import { Fields } from "./Inspect";
+import { Markdown } from "./Markdown";
 
 const DEMO_KUBECONFIG = `apiVersion: v1
 kind: Config
@@ -873,7 +874,9 @@ export const Assistant = observer(function Assistant() {
                   Assistant · {turn.result.model}
                   {turn.result.truncated ? " · response truncated" : ""} · untrusted AI output
                 </div>
-                <div className="assistant-answer">{turn.result.content}</div>
+                <div className="assistant-answer">
+                  <Markdown content={turn.result.content} />
+                </div>
                 <div className="tools">
                   <button
                     type="button"
