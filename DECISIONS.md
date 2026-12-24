@@ -8,7 +8,7 @@ The desktop application uses a Tauri 2 shell over the shared Rust core with a Re
 
 The desktop UI uses a custom design system rather than copying Electron renderer code: Inter variable font, bundled icons, Monaco for YAML editing/diffs, xterm for terminal sessions, CSS custom properties for eight built-in palettes plus light/dark variants and custom theme YAML, and a keyboard-first workspace with command palette, hotbar/favorites, recent navigation tabs, resizable dock, and responsive narrow layout.
 
-The desktop shell starts the bridge daemon in-process (`BridgeConfig::default_paths()`), stores the handle in managed state, forwards bridge events to the frontend, and shuts the daemon down on app exit. If another bridge is already listening, startup reports it as an external daemon instead of failing.
+The desktop shell starts the bridge daemon in-process (`BridgeConfig::default_paths()`), stores the handle in managed state, forwards bridge events to the frontend, and shuts the daemon down on app exit. If another bridge is already listening, startup reports it as an external daemon instead of failing. The process-wide rustls provider (`aws-lc-rs`) is installed before any of this, because dependencies enable two providers and rustls cannot choose between them.
 
 ## CLI surface and exit codes
 

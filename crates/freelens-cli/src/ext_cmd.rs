@@ -130,7 +130,11 @@ pub async fn dispatch(cli: &Cli, command: Command) -> Option<Result<i32, CoreErr
 }
 
 fn ext_err(err: freelens_extensions::ExtensionError) -> CoreError {
-    CoreError::Other(err.to_string())
+    match err {
+        freelens_extensions::ExtensionError::Core(err) => err,
+        freelens_extensions::ExtensionError::NotFound(what) => CoreError::NotFound(what),
+        _ => CoreError::Other(err.to_string()),
+    }
 }
 
 async fn run_extensions(cli: &Cli, command: ExtensionsCommand) -> Result<i32, CoreError> {

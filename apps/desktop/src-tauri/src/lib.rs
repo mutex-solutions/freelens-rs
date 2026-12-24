@@ -7,8 +7,16 @@ use tauri::Manager;
 
 mod commands;
 
+/// Select the process-wide rustls provider. Dependencies enable both `ring` and
+/// `aws-lc-rs`, so rustls cannot choose one and the first TLS client would panic.
+pub fn install_tls_provider() {
+    // An error only means a provider is already installed.
+    let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
+}
+
 /// Build and run the Tauri application.
 pub fn run() {
+    install_tls_provider();
     // The desktop app is a GUI process; keep kube-rs exec credential plugins
     // from flashing console windows on Windows. Browser-based SSO prompts and
     // the plugin's own stderr/stdout capture still work.

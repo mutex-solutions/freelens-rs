@@ -1,18 +1,24 @@
 //! Optional OpenAI-compatible LLM endpoint for the Assistant.
 //!
-//! Security boundary: the API key is held only in process memory for this
-//! session (never returned, logged, or stored in preferences). Requests are
-//! built from an allowlisted, redacted payload; cluster identifiers, events
-//! and logs are opt-in. Redirects are refused so credentials cannot be
+//! Security boundary: the API key is stored in a private 0600 file in the
+//! Freelens config directory next to preferences (never in preferences.json,
+//! never returned to the UI, never logged) and is bound to the validated
+//! endpoint origin. Requests
+//! are built from an allowlisted, redacted payload; cluster identifiers,
+//! events and logs are opt-in. Redirects are refused so credentials cannot be
 //! forwarded to another host. Non-loopback endpoints must use HTTPS.
 
-use std::sync::{LazyLock, Mutex, OnceLock};
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
 use std::time::{Duration, Instant};
 
 use regex::Regex;
 use reqwest::redirect::Policy;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
+
+use freelens_core::{CoreError, write_private_file};
 
 use crate::commands::{ApiError, ApiResult, util};
 
@@ -31,64 +37,163 @@ const MAX_PAYLOAD_BYTES: usize = 64 * 1024;
 const MAX_RESPONSE_BYTES: usize = 512 * 1024;
 const MAX_ANSWER_CHARS: usize = 48_000;
 
-#[derive(Clone)]
-struct SessionKey {
-    key: String,
+const KEY_FILE_NAME: &str = "assistant-key.json";
+const KEY_RECORD_VERSION: u32 = 1;
+const MAX_KEY_BYTES: usize = 16 * 1024;
+const MAX_KEY_RECORD_BYTES: usize = 64 * 1024;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct StoredKeyRecord {
+    version: u32,
     origin: String,
+    key: String,
 }
 
-static SESSION_KEY: OnceLock<Mutex<Option<SessionKey>>> = OnceLock::new();
-
-fn key_cell() -> &'static Mutex<Option<SessionKey>> {
-    SESSION_KEY.get_or_init(|| Mutex::new(None))
+fn key_file_path(root: &Path) -> PathBuf {
+    root.join(KEY_FILE_NAME)
 }
 
-fn configured_key_for(endpoint: &ValidatedEndpoint) -> Option<String> {
-    key_cell()
-        .lock()
-        .ok()
-        .and_then(|guard| guard.clone())
-        .filter(|stored| stored.origin == endpoint.origin)
-        .map(|stored| stored.key)
+/// Store the key next to preferences.json so it survives restarts/updates on
+/// every platform where endpoint/model preferences persist.
+fn key_root_dir() -> PathBuf {
+    crate::commands::preferences::preferences_path()
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| crate::commands::state_paths().root)
 }
 
-/// Set (or clear) the OpenAI-compatible API key for this app session only.
-/// A saved key is bound to the validated endpoint origin; changing providers
-/// requires re-entering it. The key is never persisted, returned, or logged.
+fn invalid_key_record(reason: &str) -> ApiError {
+    util::other(format!(
+        "stored LLM key {reason}; save the API key again in Preferences → Assistant"
+    ))
+}
+
+fn load_stored_key_record_at(root: &Path) -> ApiResult<Option<StoredKeyRecord>> {
+    let path = key_file_path(root);
+    match fs::symlink_metadata(&path) {
+        Ok(meta) if meta.file_type().is_symlink() => {
+            return Err(util::other(
+                "stored LLM key path is a symlink; refusing to read it; save the API key again in Preferences → Assistant",
+            ));
+        }
+        Ok(_) => {}
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(err) => return Err(CoreError::Io(err).into()),
+    }
+    let bytes = match fs::read(&path) {
+        Ok(bytes) => bytes,
+        Err(err) if err.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+        Err(err) => return Err(CoreError::Io(err).into()),
+    };
+    if bytes.len() > MAX_KEY_RECORD_BYTES {
+        return Err(invalid_key_record("record is too large"));
+    }
+    let record: StoredKeyRecord =
+        serde_json::from_slice(&bytes).map_err(|_| invalid_key_record("record is invalid"))?;
+    if record.version != KEY_RECORD_VERSION
+        || record.origin.trim().is_empty()
+        || record.key.trim().is_empty()
+    {
+        return Err(invalid_key_record("record is invalid"));
+    }
+    Ok(Some(record))
+}
+
+fn configured_key_for_at(root: &Path, endpoint: &ValidatedEndpoint) -> ApiResult<Option<String>> {
+    let Some(record) = load_stored_key_record_at(root)? else {
+        return Ok(None);
+    };
+    if record.origin != endpoint.origin {
+        return Ok(None);
+    }
+    Ok(Some(record.key))
+}
+
+fn set_llm_key_at(
+    root: &Path,
+    key: Option<String>,
+    endpoint: Option<&str>,
+    allow_insecure_http: bool,
+) -> ApiResult<Value> {
+    let key = key
+        .map(|value| value.trim().to_string())
+        .filter(|value| !value.is_empty());
+    match key {
+        None => {
+            match fs::remove_file(key_file_path(root)) {
+                Ok(()) => {}
+                Err(err) if err.kind() == std::io::ErrorKind::NotFound => {}
+                Err(err) => return Err(CoreError::Io(err).into()),
+            }
+            Ok(json!({ "configured": false }))
+        }
+        Some(key) => {
+            if key.len() > MAX_KEY_BYTES {
+                return Err(util::invalid_argument("LLM API key is too long"));
+            }
+            if key.chars().any(char::is_control) {
+                return Err(util::invalid_argument(
+                    "LLM API key must not contain control characters",
+                ));
+            }
+            let raw_endpoint = endpoint
+                .map(str::trim)
+                .filter(|value| !value.is_empty())
+                .ok_or_else(|| {
+                    util::invalid_argument("LLM endpoint is required when saving an API key")
+                })?;
+            let validated = validate_llm_endpoint(raw_endpoint, allow_insecure_http)?;
+            let path = key_file_path(root);
+            if let Ok(meta) = fs::symlink_metadata(&path)
+                && meta.file_type().is_symlink()
+            {
+                return Err(util::other(
+                    "stored LLM key path is a symlink; refusing to overwrite it",
+                ));
+            }
+            let record = StoredKeyRecord {
+                version: KEY_RECORD_VERSION,
+                origin: validated.origin,
+                key,
+            };
+            let bytes = serde_json::to_vec(&record)
+                .map_err(|_| util::other("failed to serialize stored LLM key"))?;
+            write_private_file(&path, &bytes)?;
+            Ok(json!({ "configured": true }))
+        }
+    }
+}
+
+fn key_configured_at(
+    root: &Path,
+    endpoint: Option<&str>,
+    allow_insecure_http: bool,
+) -> ApiResult<bool> {
+    match endpoint.map(str::trim).filter(|value| !value.is_empty()) {
+        Some(raw) => {
+            let validated = validate_llm_endpoint(raw, allow_insecure_http)?;
+            Ok(configured_key_for_at(root, &validated)?.is_some())
+        }
+        None => Ok(false),
+    }
+}
+
+/// Save (or clear) the OpenAI-compatible API key privately in app state.
+/// The key is bound to the validated endpoint origin, written with private
+/// permissions (0600) and never returned or logged; Clear removes the file.
 #[tauri::command]
 pub fn assistant_set_llm_key(
     key: Option<String>,
     endpoint: Option<String>,
     allow_insecure_http: Option<bool>,
 ) -> ApiResult<Value> {
-    let key = key
-        .map(|value| value.trim().to_string())
-        .filter(|value| !value.is_empty());
-    let mut guard = key_cell()
-        .lock()
-        .map_err(|_| util::other("LLM key state lock poisoned"))?;
-    match key {
-        None => {
-            *guard = None;
-            Ok(json!({ "configured": false }))
-        }
-        Some(key) => {
-            let raw_endpoint = endpoint
-                .as_deref()
-                .map(str::trim)
-                .filter(|value| !value.is_empty())
-                .ok_or_else(|| {
-                    util::invalid_argument("LLM endpoint is required when saving a session key")
-                })?;
-            let validated =
-                validate_llm_endpoint(raw_endpoint, allow_insecure_http.unwrap_or(false))?;
-            *guard = Some(SessionKey {
-                key,
-                origin: validated.origin,
-            });
-            Ok(json!({ "configured": true }))
-        }
-    }
+    let root = key_root_dir();
+    set_llm_key_at(
+        &root,
+        key,
+        endpoint.as_deref(),
+        allow_insecure_http.unwrap_or(false),
+    )
 }
 
 #[tauri::command]
@@ -96,17 +201,12 @@ pub fn assistant_llm_key_status(
     endpoint: Option<String>,
     allow_insecure_http: Option<bool>,
 ) -> ApiResult<Value> {
-    let configured = match endpoint
-        .as_deref()
-        .map(str::trim)
-        .filter(|value| !value.is_empty())
-    {
-        Some(raw) => {
-            let validated = validate_llm_endpoint(raw, allow_insecure_http.unwrap_or(false))?;
-            configured_key_for(&validated).is_some()
-        }
-        None => key_cell().lock().ok().is_some_and(|guard| guard.is_some()),
-    };
+    let root = key_root_dir();
+    let configured = key_configured_at(
+        &root,
+        endpoint.as_deref(),
+        allow_insecure_http.unwrap_or(false),
+    )?;
     Ok(json!({ "configured": configured }))
 }
 
@@ -153,7 +253,7 @@ pub(crate) fn validate_llm_endpoint(
         .map_err(|_| endpoint_invalid("LLM endpoint must be a valid URL"))?;
     if !url.username().is_empty() || url.password().is_some() {
         return Err(endpoint_invalid(
-            "LLM endpoint must not contain credentials; use the session API key field",
+            "LLM endpoint must not contain credentials; use the API key field",
         ));
     }
     if url.query().is_some() || url.fragment().is_some() {
@@ -619,7 +719,8 @@ async fn send_chat(
         "temperature": 0.2,
     });
     let mut request = client.post(&endpoint.chat_url).json(&body);
-    if let Some(key) = configured_key_for(endpoint) {
+    let key_root = key_root_dir();
+    if let Some(key) = configured_key_for_at(&key_root, endpoint)? {
         request = request.bearer_auth(key);
     }
     let mut response = request
@@ -825,27 +926,124 @@ mod tests {
     }
 
     #[test]
-    fn session_key_is_bound_to_endpoint_origin_and_not_returned() {
+    fn stored_key_is_private_origin_bound_and_not_returned() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
         let endpoint = "https://api.a.example/v1";
-        let set = assistant_set_llm_key(
-            Some("sk-test-secret-value".to_string()),
-            Some(endpoint.to_string()),
-            None,
+        assert!(!key_configured_at(root, Some(endpoint), false).unwrap());
+        let set = set_llm_key_at(
+            root,
+            Some("  sk-test-secret-value  ".to_string()),
+            Some(endpoint),
+            false,
         )
         .unwrap();
         assert_eq!(set["configured"], json!(true));
-        let status = assistant_llm_key_status(Some(endpoint.to_string()), None).unwrap();
-        assert_eq!(status["configured"], json!(true));
-        assert!(!status.to_string().contains("sk-test-secret-value"));
-        // A different provider origin must not receive the stored key.
-        let other =
-            assistant_llm_key_status(Some("https://api.b.example/v1".to_string()), None).unwrap();
-        assert_eq!(other["configured"], json!(false));
-        assistant_set_llm_key(None, None, None).unwrap();
+        assert!(!set.to_string().contains("sk-test-secret-value"));
+        let status = key_configured_at(root, Some(endpoint), false).unwrap();
+        assert!(status);
+        let other = key_configured_at(root, Some("https://api.b.example/v1"), false).unwrap();
+        assert!(!other);
+        let validated = validate_llm_endpoint(endpoint, false).unwrap();
         assert_eq!(
-            assistant_llm_key_status(Some(endpoint.to_string()), None).unwrap()["configured"],
-            json!(false)
+            configured_key_for_at(root, &validated).unwrap().as_deref(),
+            Some("sk-test-secret-value")
         );
+        // Stored privately as a 0600 file in state, not in preferences.
+        let stored_path = key_file_path(root);
+        let raw = fs::read_to_string(&stored_path).expect("read key record");
+        assert!(raw.contains("https://api.a.example"));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let mode = fs::metadata(&stored_path)
+                .expect("meta")
+                .permissions()
+                .mode()
+                & 0o777;
+            assert_eq!(mode, 0o600);
+        }
+        // Missing endpoint is not configured.
+        assert!(!key_configured_at(root, None, false).unwrap());
+        // Clearing removes the file.
+        let cleared = set_llm_key_at(root, None, None, false).unwrap();
+        assert_eq!(cleared["configured"], json!(false));
+        assert!(!stored_path.exists());
+        assert!(!key_configured_at(root, Some(endpoint), false).unwrap());
+    }
+
+    #[test]
+    fn invalid_or_symlinked_key_record_errors_without_leaking_secret() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        let stored_path = key_file_path(root);
+        fs::create_dir_all(root).expect("dir");
+        fs::write(&stored_path, b"{not-json sk-secret-marker").expect("write corrupt");
+        let err = load_stored_key_record_at(root).expect_err("corrupt rejected");
+        assert!(!err.message.contains("sk-secret-marker"));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::symlink;
+            let target = root.join("target.json");
+            fs::write(
+                &target,
+                serde_json::to_vec(&StoredKeyRecord {
+                    version: KEY_RECORD_VERSION,
+                    origin: "https://api.a.example".to_string(),
+                    key: "sk-symlink-secret-marker".to_string(),
+                })
+                .unwrap(),
+            )
+            .unwrap();
+            let link = root.join("link-state");
+            fs::create_dir_all(&link).expect("link state");
+            symlink(&target, key_file_path(&link)).expect("symlink");
+            let err = load_stored_key_record_at(&link).expect_err("symlink rejected");
+            assert!(!err.message.contains("sk-symlink-secret-marker"));
+            let err = set_llm_key_at(
+                &link,
+                Some("sk-new-secret".to_string()),
+                Some("https://api.a.example/v1"),
+                false,
+            )
+            .expect_err("symlink overwrite rejected");
+            assert!(!err.message.contains("sk-new-secret"));
+        }
+    }
+
+    #[test]
+    fn key_input_rejects_empty_control_and_oversized_values() {
+        let dir = tempfile::tempdir().expect("tempdir");
+        let root = dir.path();
+        assert!(
+            set_llm_key_at(
+                root,
+                Some("sk-a\nsk-b".to_string()),
+                Some("https://api.a.example/v1"),
+                false
+            )
+            .is_err()
+        );
+        assert!(
+            set_llm_key_at(
+                root,
+                Some("x".repeat(MAX_KEY_BYTES + 1)),
+                Some("https://api.a.example/v1"),
+                false
+            )
+            .is_err()
+        );
+        // Whitespace-only key clears instead of writing.
+        set_llm_key_at(
+            root,
+            Some("sk-valid".to_string()),
+            Some("https://api.a.example/v1"),
+            false,
+        )
+        .unwrap();
+        assert!(key_file_path(root).exists());
+        set_llm_key_at(root, Some("   ".to_string()), None, false).unwrap();
+        assert!(!key_file_path(root).exists());
     }
 
     #[test]

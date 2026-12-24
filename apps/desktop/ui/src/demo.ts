@@ -160,6 +160,7 @@ const audit = [
 let forwards: Record<string, unknown>[] = [];
 let themes: Record<string, unknown>[] = [];
 let saved: Record<string, unknown>[] = [];
+let kubeconfigSeq = 0;
 let templates = [
   {
     id: "config",
@@ -569,8 +570,8 @@ export function demo(cmd: string, a: Record<string, unknown>): unknown {
     case "kubeconfig_notices":
       return [];
     case "kubeconfig_add": {
-      const seq = saved.length + 1;
-      const id = `d${String(seq).padStart(11, "0")}`;
+      // Keep the counter in the first six characters: the UI shows only those.
+      const id = `d${String(++kubeconfigSeq).padStart(5, "0")}000000`;
       const source = String(a.filename ?? "demo-kubeconfig.yaml");
       const attached: ContextInfo = {
         name: `fl-managed-${id}-0-demo-attached`,
