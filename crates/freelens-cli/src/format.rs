@@ -21,14 +21,14 @@ pub fn parse_output(value: Option<&str>, default: OutputFormat) -> Result<Output
         return Ok(default);
     };
     match value.trim().to_ascii_lowercase().as_str() {
-        "table" => Ok(OutputFormat::Table),
+        "table" | "text" => Ok(OutputFormat::Table),
         "wide" => Ok(OutputFormat::Wide),
         "json" => Ok(OutputFormat::Json),
         "yaml" | "yml" => Ok(OutputFormat::Yaml),
         "name" => Ok(OutputFormat::Name),
         "ndjson" => Ok(OutputFormat::Ndjson),
         other => Err(CoreError::InvalidArgument(format!(
-            "unsupported output format {other:?}; expected table, wide, json, yaml, name or ndjson"
+            "unsupported output format {other:?}; expected table, text, wide, json, yaml, name or ndjson"
         ))),
     }
 }
@@ -331,6 +331,10 @@ mod tests {
         assert_eq!(
             parse_output(Some("ndjson"), OutputFormat::Table).unwrap(),
             OutputFormat::Ndjson
+        );
+        assert_eq!(
+            parse_output(Some("text"), OutputFormat::Table).unwrap(),
+            OutputFormat::Table
         );
         assert!(parse_output(Some("xml"), OutputFormat::Table).is_err());
     }

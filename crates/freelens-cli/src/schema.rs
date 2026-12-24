@@ -34,7 +34,7 @@ pub fn schema_json() -> Value {
             "143": "SIGTERM"
         },
         "output": {
-            "formats": ["table", "wide", "json", "yaml", "name", "ndjson"],
+            "formats": ["table", "text", "wide", "json", "yaml", "name", "ndjson"],
             "resource_verbs": "faithful Kubernetes API shapes for -o json|yaml",
             "workflow_verbs": "freelens.cli/v1 envelope (ok/data/warnings/truncated/next/context/coverage)",
             "stdout": "data only",
@@ -45,7 +45,8 @@ pub fn schema_json() -> Value {
             "-A/--all-namespaces", "-o/--output <FORMAT>", "--read-only",
             "--no-input", "-y/--yes", "-q/--quiet", "--log-level <LEVEL>",
             "--no-color", "--request-timeout <DURATION>", "--as <USER>",
-            "--as-group <GROUP>", "--as-uid <UID>", "--config <PATH>"
+            "--as-group <GROUP>", "--as-uid <UID>", "--config <PATH>",
+            "--dry-run <client|server>"
         ],
         "commands": [
             {"name": "contexts list", "risk": "read", "summary": "List kubeconfig contexts", "output": "table|json|yaml|name|ndjson"},
@@ -69,7 +70,7 @@ pub fn schema_json() -> Value {
             {"name": "port-forward", "risk": "network", "summary": "Forward local port to pod/service/workload; optional command wrapper", "args": ["POD|SERVICE|WORKLOAD", "LOCAL:REMOTE", "--address", "-- COMMAND..."], "output": "text"},
             {"name": "helm list|history|values|manifest", "risk": "read", "summary": "Helm release reads via helm CLI wrapper", "args": ["-n", "-A"], "output": "table|json|yaml"},
             {"name": "helm install|upgrade|rollback|uninstall", "risk": "write/destructive", "summary": "Helm writes through plan/approval with rendered-template diff", "args": ["RELEASE CHART|REVISION", "--version", "--repo", "-f", "--set", "--wait", "--create-namespace"], "output": "text|json|yaml"},
-            {"name": "approvals list|show|approve|deny", "risk": "approval", "summary": "Inspect plans and record one-shot human approvals/denials", "args": ["[plan_id]", "--yes", "--reason"], "output": "table|json|yaml"},
+            {"name": "approvals list|show|approve|deny", "risk": "approval", "summary": "Inspect plans and record one-shot human approvals/denials", "args": ["[plan_id]", "--yes", "--reason"], "output": "table|json|yaml", "list_output": "table|json|yaml|name|ndjson"},
             {"name": "audit tail|export", "risk": "read", "summary": "Inspect/export append-only redacted audit JSONL", "args": ["--limit"], "output": "table|json|yaml|ndjson"},
             {"name": "describe", "risk": "read", "summary": "Detailed resource state, conditions, containers and events", "args": ["resource/[name]", "[name]", "--raw"], "output": "text|json|yaml"},
             {"name": "logs", "risk": "read", "summary": "Pod / workload logs", "args": ["[pod]", "-c/--container", "-f/--follow", "--tail", "--since", "-p/--previous", "--timestamps", "--all-containers", "-l/--selector", "--grep", "--max-bytes"], "output": "text|json|yaml"},
