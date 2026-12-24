@@ -210,6 +210,44 @@ mod tests {
     }
 
     #[test]
+    fn freelens_skill_treats_full_resource_output_as_private() {
+        let freelens = find("freelens").expect("freelens skill");
+        let rule = freelens
+            .content
+            .lines()
+            .find(|line| line.starts_with("- **Protect secrets.**"))
+            .expect("secrets rule");
+        for promise in ["Freelens redacts", "withholds", "stay hidden"] {
+            assert!(
+                !freelens.content.contains(promise),
+                "skill must not promise CLI redaction: {promise}"
+            );
+        }
+        for needle in [
+            "MCP tools return summarized, redacted",
+            "CLI `get` output is Kubernetes-shaped",
+            "don't rely on redaction in any output or watch mode",
+            "Treat all full resource output as private",
+            "redact sensitive excerpts",
+            "never pass `--show-secrets`",
+        ] {
+            assert!(rule.contains(needle), "secrets rule missing: {needle}");
+        }
+    }
+
+    #[test]
+    fn freelens_skill_requires_human_approval_for_mutating_plugins() {
+        let freelens = find("freelens").expect("freelens skill");
+        let rule = freelens
+            .content
+            .lines()
+            .find(|line| line.contains("`freelens plugin "))
+            .expect("plugin guidance");
+        assert!(!rule.contains("--yes"), "agents must not self-approve");
+        assert!(rule.contains("mutating needs human approval"));
+    }
+
+    #[test]
     fn sha256_matches_known_vector() {
         assert_eq!(
             sha256_hex("abc"),
