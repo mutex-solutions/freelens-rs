@@ -1300,7 +1300,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-bridge"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "chrono",
  "freelens-core",
@@ -1317,7 +1317,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-core"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "chrono",
  "crossterm",
@@ -1345,7 +1345,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-desktop"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "chrono",
  "freelens-bridge",
@@ -1371,7 +1371,7 @@ dependencies = [
 
 [[package]]
 name = "freelens-extensions"
-version = "0.1.10"
+version = "0.1.11"
 dependencies = [
  "chrono",
  "ed25519-dalek",
